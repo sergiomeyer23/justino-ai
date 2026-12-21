@@ -25,10 +25,11 @@ def _stems(text: str) -> set[str]:
     return {_n(t)[:5] for t in re.findall(r"[\wÀ-ÿ]+", text) if len(t) > 2}
 
 
-def coverage(q: str, text: str) -> float:
-    """Fração dos termos da pergunta (sem stopwords) presentes no texto (comparação por radical de 5 letras)."""
+def coverage(q: str, text: str, cobertos: set[str] = frozenset()) -> float:
+    """Fração dos termos da pergunta (sem stopwords) presentes no texto (comparação por radical de 5 letras).
+    `cobertos`: radicais já atendidos sem aparecer no texto (ver Gate.termos_citados)."""
     qs = {_n(t)[:5] for t in query_tokens(q)}
-    return len(qs & _stems(text)) / len(qs) if qs else 0.0
+    return len(qs & (_stems(text) | cobertos)) / len(qs) if qs else 0.0
 
 
 class Gate:
@@ -62,6 +63,34 @@ class Gate:
 
     def reason(self, q: str, hits: list[Hit] | None = None) -> str | None:
         return self.check(q, hits)["motivo"]
+
+    def _citadas(self, parsed: R.Parsed) -> tuple[list[tuple[R.NormRef, Resolucao]], list[tuple[R.ArtRef, Resolucao]]]:
+        """Normas da pergunta que o acervo tem, sem ambiguidade, e os artigos ligados a elas (mesma regra da busca direta)."""
+        normas = [(n, r) for n in parsed.normas
+                  if (r := self.resolver.resolve(n)).presenca in ("integral", "parcial") and r.norm_ids and not r.ambigua]
+        por_span = {n.span: r for n, r in normas}
+        arts = []
+        for a in parsed.artigos:
+            r = por_span.get(a.norma.span) if a.norma else (normas[0][1] if len(normas) == 1 else None)
+            if r:
+                arts.append((a, r))
+        return normas, arts
+
+    def termos_citados(self, q: str, unit_id: str) -> set[str]:
+        """Radicais da própria referência (sigla, nome, "art. N") quando o trecho é da norma citada: o texto da lei não
+        repete a sigla dela. Se a pergunta cita artigo, o trecho tem de ser um dos artigos citados."""
+        u = self.c.unit(unit_id)
+        parsed = R.parse(q, self.aliases)
+        normas, arts = self._citadas(parsed)
+        refs = [n.bruto for n, r in normas if u and u["norm_id"] in r.norm_ids]
+        if refs and parsed.artigos:
+            do_trecho = [a.bruto for a, r in arts if unit_id.split("#")[0] in _ids_artigo(a, r)]
+            refs = refs + do_trecho if do_trecho else []
+        return {_n(t)[:5] for ref in refs for t in query_tokens(ref)}
+
+
+def _ids_artigo(a: R.ArtRef, r: Resolucao) -> list[str]:
+    return [f"{nid}:art.{a.artigo.replace('-', '')}" for nid in r.norm_ids]
 
 
 def unit_warnings(u: dict, st: dict | None) -> list[str]:
@@ -105,7 +134,8 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
                       "status_juridico": ({k: st[k] for k in ("classe", "vigencia", "fonte", "verificado_em")} if st else None), "contexto": describe_unit(u)})
     abstain = reason is not None
     if not abstain and min_cov is not None and cites:
-        abstain = coverage(q, cites[0]["trecho"] + " " + cites[0]["norma"]) < min_cov
+        cobertos = gate.termos_citados(q, cites[0]["unit_id"]) if gate else frozenset()
+        abstain = coverage(q, cites[0]["trecho"] + " " + cites[0]["norma"], cobertos) < min_cov
         if abstain:
             reason = "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo."
     if not cites:
