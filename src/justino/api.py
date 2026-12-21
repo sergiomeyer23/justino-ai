@@ -13,7 +13,7 @@ from fastapi import FastAPI, HTTPException, Query
 from .answer import Gate, answer
 from .retrieval import Corpus, Lexical
 
-app = FastAPI(title="JUSTINO (protótipo local)", version="0.2.0")
+app = FastAPI(title="JUSTINO (protótipo local)", version="0.3.0")
 MIN_COV = float(os.environ.get("JUSTINO_MIN_COVERAGE", "0.35"))  # limiar escolhido no conjunto dev (ver docs/phase2-report.md)
 
 

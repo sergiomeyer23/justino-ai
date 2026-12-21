@@ -11,13 +11,21 @@ def make_norms_units():
     lei_rev = seg.Norm("FED-LEI-2", "Lei 2/2000 (teste)", "lei", "federal", 4, "t.md", revogada="sim")
     stj = seg.Norm("STJ-SUM", "Súmulas do STJ (teste)", "sumula", "tribunal", 9, "t.md")
     stf = seg.Norm("STF-SV", "Súmulas Vinculantes (teste)", "sumula", "tribunal", 9, "t.md")
-    norms = [cf, lei, lei_rev, stj, stf]
+    lei_inc = seg.Norm("CAS-LEI-7001-2026", "Lei Ordinária Municipal (Cascavel/PR) nº 7001/2026", "Lei Ordinária", "municipal", 4, "t.md", numero="7001", data="2026-03-01",
+                       extra={"sem_texto_integral": True})
+    lc = seg.Norm("CAS-LC-139", "Lei Complementar Municipal (Cascavel/PR) nº 139", "Lei Complementar", "municipal", 3, "t.md", numero="139", data="2026-01-10")
+    cdc = seg.Norm("FED-LEI-8078", "Lei nº 8.078 de 11/09/1990", "Lei Ordinária", "federal", 4, "t.md", numero="8078", data="1990-09-11")
+    norms = [cf, lei, lei_rev, stj, stf, lei_inc, lc, cdc]
     units = [
         seg.Unit("FED-CF-1988:art.5", "FED-CF-1988", "artigo", "Art. 5º", "", "Art. 5º Todos são iguais perante a lei, sem distinção de qualquer natureza."),
         seg.Unit("FED-CF-1988:art.6", "FED-CF-1988", "artigo", "Art. 6º", "", "Art. 6º São direitos sociais a educação, a saúde, a alimentação e o trabalho."),
         seg.Unit("CAS-LEI-1:art.1", "CAS-LEI-1", "artigo", "Art. 1º", "", "Art. 1º Fica instituída a contribuição para custeio da iluminação pública."),
         seg.Unit("FED-LEI-2:art.1", "FED-LEI-2", "artigo", "Art. 1º", "", "Art. 1º O prazo de prescrição é de cinco anos. (Redação dada pela Lei 9/2001)"),
         seg.Unit("FED-LEI-2:art.2", "FED-LEI-2", "artigo", "Art. 2º", "", "Art. 2º (Revogado pela Lei 9/2001)"),
+        seg.Unit("CAS-LEI-1:art.2", "CAS-LEI-1", "artigo", "Art. 2º", "", "Art. 2º As contratações do Município observarão a Lei nº 14.133, de 1º de abril de 2021, e a Lei Complementar nº 139."),
+        seg.Unit("CAS-LEI-7001-2026:ementa", "CAS-LEI-7001-2026", "ementa", "Ementa", "", "Institui o programa de coleta seletiva de resíduos."),
+        seg.Unit("CAS-LC-139:art.1", "CAS-LC-139", "artigo", "Art. 1º", "", "Art. 1º Fica criado o conselho municipal de transporte."),
+        seg.Unit("FED-LEI-8078:art.6", "FED-LEI-8078", "artigo", "Art. 6º", "", "Art. 6º São direitos básicos do consumidor a proteção da vida, saúde e segurança."),
         seg.Unit("STJ-SUM:1", "STJ-SUM", "sumula", "Súmula 1", "", "A prescrição intercorrente se aplica.", meta={"cancelada": False}),
         seg.Unit("STJ-SUM:2", "STJ-SUM", "sumula", "Súmula 2", "", "Enunciado antigo cancelado.", meta={"cancelada": True}),
         seg.Unit("STF-SV:1", "STF-SV", "sumula", "Súmula Vinculante 1", "", "Ofende a garantia constitucional do ato jurídico perfeito.", meta={"vinculante": True}),

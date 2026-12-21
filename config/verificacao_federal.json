@@ -1,0 +1,786 @@
+{
+  "fonte": "https://legis.senado.leg.br/dadosabertos (Senado Federal, dados abertos)",
+  "consultado_em": "2026-12-21T12:46:28-03:00",
+  "normas": {
+    "BR-DL-2848": {
+      "consulta": {
+        "tipo": "DEL",
+        "numero": "2848",
+        "ano": "1940"
+      },
+      "id_fonte": "527942",
+      "nome_oficial": "Decreto-Lei nº 2.848 de 07/12/1940",
+      "apelidos_oficiais": [
+        "Código Penal (1940) (CP)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+      "publicacao_original": "Diário Oficial da União  de 31/12/1940",
+      "relacoes": {
+        "n_relacoes": 166,
+        "dispositivos_alterados": 554,
+        "dispositivos_revogados": 40,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-11-18",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 122,
+          "Declaração de Legislação Correlata": 40,
+          "Declaração de Regulamentação Permanente de Norma": 2,
+          "Declaração de Ressalva Permanente da Norma no todo": 1,
+          "Declaração de Recepção pela Constituição": 1
+        },
+        "tipos_item": {
+          "Alteração": 371,
+          "Acréscimo": 182,
+          "Dispositivo Correlato": 138,
+          "Revogação": 24,
+          "Revogação de Parte do Texto": 12,
+          "Acréscimo Vetado": 11,
+          "Declaração de Interpretação conforme a Constituição": 7,
+          "Encerramento de Vigência": 4,
+          "Declarado Não Recepcionado pela Constituição": 4,
+          "Regulamentado": 2,
+          "Alteração Vetada": 2,
+          "Dispositivo Recepcionado pela Constituição": 1,
+          "Renumeração": 1
+        }
+      }
+    },
+    "BR-DL-3689": {
+      "consulta": {
+        "tipo": "DEL",
+        "numero": "3689",
+        "ano": "1941"
+      },
+      "id_fonte": "528776",
+      "nome_oficial": "Decreto-Lei nº 3.689 de 03/10/1941",
+      "apelidos_oficiais": [
+        "Código de Processo Penal (1941) (CPP)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+      "publicacao_original": "Diário Oficial da União  de 13/10/1941",
+      "relacoes": {
+        "n_relacoes": 114,
+        "dispositivos_alterados": 265,
+        "dispositivos_revogados": 34,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-08-06",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 79,
+          "Declaração de Legislação Correlata": 22,
+          "Declaração de Constitucionalidade": 11,
+          "Declaração de Regulamentação Permanente de Norma": 1,
+          "Declaração de Recepção pela Constituição": 1
+        },
+        "tipos_item": {
+          "Alteração": 177,
+          "Acréscimo": 85,
+          "Declaração de Interpretação conforme a Constituição": 85,
+          "Dispositivo Declarado Constitucional": 38,
+          "Revogação": 23,
+          "Declaração de Inconstitucionalidade de Parte do Texto": 20,
+          "Declaração de Inconstitucionalidade": 16,
+          "Revogação de Parte do Texto": 11,
+          "Acréscimo Vetado": 4,
+          "Renumeração": 3,
+          "Dispositivo Correlato": 2,
+          "Parte do Texto Declarado Não Recepcionado pela Constituição": 2,
+          "Regulamentado": 1,
+          "Supressão": 1,
+          "Declarado Não Recepcionado pela Constituição": 1,
+          "Dispositivo Recepcionado pela Constituição": 1
+        }
+      }
+    },
+    "BR-DL-5452": {
+      "consulta": {
+        "tipo": "DEL",
+        "numero": "5452",
+        "ano": "1943"
+      },
+      "id_fonte": "530547",
+      "nome_oficial": "Decreto-Lei nº 5.452 de 01/05/1943",
+      "apelidos_oficiais": [
+        "Consolidação das Leis do Trabalho (CLT)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1943-05-01;5452",
+      "publicacao_original": "Diário Oficial da União  de 09/08/1943",
+      "relacoes": {
+        "n_relacoes": 474,
+        "dispositivos_alterados": 1550,
+        "dispositivos_revogados": 320,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-09-23",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 255,
+          "Declaração de Alteração Provisória": 104,
+          "Declaração de Legislação Correlata": 100,
+          "Declaração de Regulamentação Permanente de Norma": 7,
+          "Declaração de Constitucionalidade": 6,
+          "Declaração de Recepção pela Constituição": 1,
+          "Declaração de Inconstitucionalidade por Omissão": 1
+        },
+        "tipos_item": {
+          "Alteração": 1202,
+          "Acréscimo": 342,
+          "Revogação": 140,
+          "Encerramento de Vigência": 103,
+          "Revogação de Parte do Texto": 77,
+          "Ressalva": 76,
+          "Declaração de Interpretação conforme a Constituição": 44,
+          "Dispositivo Declarado Constitucional": 40,
+          "Dispositivo Correlato": 26,
+          "Regulamentado": 14,
+          "Declaração de Inconstitucionalidade": 11,
+          "Declaração de Inconstitucionalidade de Parte do Texto": 8,
+          "Renumeração": 6,
+          "Supressão": 5,
+          "Revigoração de Parte do Texto": 3,
+          "Revogação Vetada": 3,
+          "Acréscimo Vetado": 2,
+          "Dispositivo Declarado Inconstitucional por Omissão": 2,
+          "Suspensão de Execução por Inconstitucionalidade": 1,
+          "Dispositivo Recepcionado pela Constituição": 1
+        }
+      }
+    },
+    "BR-LC-123": {
+      "consulta": {
+        "tipo": "LCP",
+        "numero": "123",
+        "ano": "2006"
+      },
+      "id_fonte": "572878",
+      "nome_oficial": "Lei Complementar nº 123 de 14/12/2006",
+      "apelidos_oficiais": [
+        "Lei do Supersimples (2006)",
+        "Estatuto da Micro e Pequena Empresa (2006)",
+        "Estatuto Nacional da Microempresa e da Empresa de Pequeno Porte (2006)",
+        "Lei do Simples Nacional (2006)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2006-12-14;123",
+      "publicacao_original": "Diário Oficial da União  de 15/12/2006",
+      "relacoes": {
+        "n_relacoes": 35,
+        "dispositivos_alterados": 243,
+        "dispositivos_revogados": 52,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-10-21",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 15,
+          "Declaração de Legislação Correlata": 9,
+          "Declaração de Regulamentação Permanente de Norma": 8,
+          "Declaração de Novo Tratamento Permanente da Matéria": 2,
+          "Declaração de Constitucionalidade": 1
+        },
+        "tipos_item": {
+          "Alteração": 160,
+          "Acréscimo": 81,
+          "Revogação": 51,
+          "Acréscimo Vetado": 24,
+          "Regulamentado": 18,
+          "Dispositivo Correlato": 16,
+          "Dispositivo Declarado Constitucional": 3,
+          "Com Novo Tratamento da Matéria": 2,
+          "Renumeração": 2,
+          "Revogação de Parte do Texto": 1
+        }
+      }
+    },
+    "BR-LEI-10406": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "10406",
+        "ano": "2002"
+      },
+      "id_fonte": "552282",
+      "nome_oficial": "Lei nº 10.406 de 10/01/2002",
+      "apelidos_oficiais": [
+        "Código Civil (2002) (CC)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+      "publicacao_original": "Diário Oficial da União  de 11/01/2002",
+      "relacoes": {
+        "n_relacoes": 75,
+        "dispositivos_alterados": 251,
+        "dispositivos_revogados": 117,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-12-09",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 60,
+          "Declaração de Alteração Provisória": 13,
+          "Declaração de Legislação Correlata": 2
+        },
+        "tipos_item": {
+          "Acréscimo": 143,
+          "Revogação": 113,
+          "Alteração": 106,
+          "Ressalva": 27,
+          "Alteração Vetada": 12,
+          "Revogação Vetada": 8,
+          "Acréscimo Vetado": 6,
+          "Revogação de Parte do Texto": 4,
+          "Dispositivo Correlato": 3,
+          "Renumeração": 2
+        }
+      }
+    },
+    "BR-LEI-10741": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "10741",
+        "ano": "2003"
+      },
+      "id_fonte": "552617",
+      "nome_oficial": "Lei nº 10.741 de 01/10/2003",
+      "apelidos_oficiais": [
+        "Lei do Idoso (2003)",
+        "Estatuto da Pessoa Idosa (2003)",
+        "Estatuto do Idoso (2003)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2003-10-01;10741",
+      "publicacao_original": "Diário Oficial da União  de 03/10/2003",
+      "relacoes": {
+        "n_relacoes": 21,
+        "dispositivos_alterados": 110,
+        "dispositivos_revogados": 0,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2025-07-03",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 12,
+          "Declaração de Legislação Correlata": 5,
+          "Declaração de Regulamentação Permanente de Norma": 4
+        },
+        "tipos_item": {
+          "Alteração": 97,
+          "Acréscimo": 12,
+          "Dispositivo Correlato": 3,
+          "Regulamentado": 2,
+          "Renumeração": 1
+        }
+      }
+    },
+    "BR-LEI-11340": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "11340",
+        "ano": "2006"
+      },
+      "id_fonte": "572125",
+      "nome_oficial": "Lei nº 11.340 de 07/08/2006",
+      "apelidos_oficiais": [
+        "Lei Maria da Penha (2006)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2006-08-07;11340",
+      "publicacao_original": "Diário Oficial da União  de 08/08/2006",
+      "relacoes": {
+        "n_relacoes": 38,
+        "dispositivos_alterados": 57,
+        "dispositivos_revogados": 1,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-07-29",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 27,
+          "Declaração de Legislação Correlata": 8,
+          "Declaração de Regulamentação Permanente de Norma": 2,
+          "Declaração de Constitucionalidade": 1
+        },
+        "tipos_item": {
+          "Acréscimo": 45,
+          "Alteração": 12,
+          "Acréscimo Vetado": 6,
+          "Dispositivo Correlato": 4,
+          "Dispositivo Declarado Constitucional": 3,
+          "Regulamentado": 2,
+          "Declaração de Interpretação conforme a Constituição": 1,
+          "Revogação": 1
+        }
+      }
+    },
+    "BR-LEI-12965": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "12965",
+        "ano": "2014"
+      },
+      "id_fonte": "584776",
+      "nome_oficial": "Lei nº 12.965 de 23/04/2014",
+      "apelidos_oficiais": [
+        "Marco Civil da Internet (2014)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2014-04-23;12965",
+      "publicacao_original": "Diário Oficial da União  de 24/04/2014",
+      "relacoes": {
+        "n_relacoes": 7,
+        "dispositivos_alterados": 12,
+        "dispositivos_revogados": 7,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2025-09-17",
+        "tipos_relacao": {
+          "Declaração de Legislação Correlata": 3,
+          "Declaração de Regulamentação Permanente de Norma": 1,
+          "Declaração de Alteração Permanente": 1,
+          "Declaração de Alteração Provisória": 1,
+          "Declaração de Constitucionalidade": 1
+        },
+        "tipos_item": {
+          "Acréscimo": 9,
+          "Revogação": 7,
+          "Alteração": 3,
+          "Dispositivo Correlato": 1,
+          "Dispositivo Declarado Constitucional": 1
+        }
+      }
+    },
+    "BR-LEI-13105": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "13105",
+        "ano": "2015"
+      },
+      "id_fonte": "584917",
+      "nome_oficial": "Lei nº 13.105 de 16/03/2015",
+      "apelidos_oficiais": [
+        "Código de Processo Civil (2015) (CPC)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+      "publicacao_original": "Diário Oficial da União  de 17/03/2015",
+      "relacoes": {
+        "n_relacoes": 20,
+        "dispositivos_alterados": 49,
+        "dispositivos_revogados": 18,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2025-11-04",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 19,
+          "Declaração de Legislação Correlata": 1
+        },
+        "tipos_item": {
+          "Acréscimo": 26,
+          "Alteração": 23,
+          "Revogação": 18,
+          "Ressalva": 3,
+          "Dispositivo Correlato": 1
+        }
+      }
+    },
+    "BR-LEI-13709": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "13709",
+        "ano": "2018"
+      },
+      "id_fonte": "27457334",
+      "nome_oficial": "Lei nº 13.709 de 14/08/2018",
+      "apelidos_oficiais": [
+        "Lei Geral de Proteção de Dados (2018) (LGPD)",
+        "Lei Geral de Proteção de Dados Pessoais (2018) (LGPDP)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2018-08-14;13709",
+      "publicacao_original": "Diário Oficial da União  de 15/08/2018",
+      "relacoes": {
+        "n_relacoes": 18,
+        "dispositivos_alterados": 113,
+        "dispositivos_revogados": 15,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-02-25",
+        "tipos_relacao": {
+          "Declaração de Legislação Correlata": 7,
+          "Declaração de Alteração Permanente": 6,
+          "Declaração de Alteração Provisória": 4,
+          "Declaração de Regulamentação Permanente de Norma": 1
+        },
+        "tipos_item": {
+          "Acréscimo": 70,
+          "Alteração": 43,
+          "Revogação": 15,
+          "Veto": 11,
+          "Acréscimo Vetado": 11,
+          "Alteração Vetada": 1
+        }
+      }
+    },
+    "BR-LEI-13874": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "13874",
+        "ano": "2019"
+      },
+      "id_fonte": "31412289",
+      "nome_oficial": "Lei nº 13.874 de 20/09/2019",
+      "apelidos_oficiais": [
+        "Lei de Liberdade Econômica (2019)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2019-09-20;13874",
+      "publicacao_original": "Diário Oficial da União - Edição Extra  de 20/09/2019 - nº 183-B",
+      "relacoes": {
+        "n_relacoes": 9,
+        "dispositivos_alterados": 3,
+        "dispositivos_revogados": 4,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-12-02",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 4,
+          "Declaração de Alteração Provisória": 2,
+          "Declaração de Legislação Correlata": 2,
+          "Declaração de Constitucionalidade": 1
+        },
+        "tipos_item": {
+          "Veto": 5,
+          "Dispositivo Declarado Constitucional": 4,
+          "Revogação": 2,
+          "Acréscimo": 2,
+          "Revogação de Parte do Texto": 2,
+          "Dispositivo Correlato": 1,
+          "Alteração": 1
+        }
+      }
+    },
+    "BR-LEI-5172": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "5172",
+        "ano": "1966"
+      },
+      "id_fonte": "547034",
+      "nome_oficial": "Lei nº 5.172 de 25/10/1966",
+      "apelidos_oficiais": [
+        "Código Tributário Nacional (1966) (CTN)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1966-10-25;5172",
+      "publicacao_original": "Diário Oficial da União  de 27/10/1966",
+      "relacoes": {
+        "n_relacoes": 284,
+        "dispositivos_alterados": 111,
+        "dispositivos_revogados": 27,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-09-04",
+        "tipos_relacao": {
+          "Declaração de Legislação Correlata": 238,
+          "Declaração de Alteração Permanente": 29,
+          "Declaração de Regulamentação Permanente de Norma": 8,
+          "Declaração Permanente de Vigência Determinada da Norma no Todo": 4,
+          "Declaração Provisória de Vigência Determinada da Norma no Todo": 2,
+          "Declaração de Regulamentação Provisória de Norma": 1,
+          "Declaração de Novo Tratamento Permanente da Matéria": 1,
+          "Declaração de Constitucionalidade": 1
+        },
+        "tipos_item": {
+          "Acréscimo": 63,
+          "Alteração": 45,
+          "Revogação": 25,
+          "Dispositivo Correlato": 20,
+          "Acréscimo Vetado": 13,
+          "Com Novo Tratamento da Matéria": 4,
+          "Declarado Não Recepcionado pela Constituição": 4,
+          "Ressalva": 3,
+          "Renumeração": 3,
+          "Revogação de Parte do Texto": 2,
+          "Alteração Vetada": 2,
+          "Regulamentado": 1,
+          "Dispositivo Declarado Constitucional": 1
+        }
+      }
+    },
+    "BR-LEI-8069": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "8069",
+        "ano": "1990"
+      },
+      "id_fonte": "549945",
+      "nome_oficial": "Lei nº 8.069 de 13/07/1990",
+      "apelidos_oficiais": [
+        "Estatuto da Criança e do Adolescente (1990) (ECA)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-07-13;8069",
+      "publicacao_original": "Diário Oficial da União  de 16/07/1990",
+      "relacoes": {
+        "n_relacoes": 70,
+        "dispositivos_alterados": 322,
+        "dispositivos_revogados": 10,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-11-26",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 55,
+          "Declaração de Legislação Correlata": 12,
+          "Declaração de Alteração Provisória": 1,
+          "Declaração de Regulamentação Permanente de Norma": 1,
+          "Declaração de Constitucionalidade": 1
+        },
+        "tipos_item": {
+          "Alteração": 189,
+          "Acréscimo": 127,
+          "Revogação": 9,
+          "Dispositivo Declarado Constitucional": 7,
+          "Renumeração": 6,
+          "Acréscimo Vetado": 5,
+          "Dispositivo Correlato": 3,
+          "Revogação de Parte do Texto": 1,
+          "Declaração de Inconstitucionalidade de Parte do Texto": 1,
+          "Alteração Vetada": 1
+        }
+      }
+    },
+    "BR-LEI-8078": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "8078",
+        "ano": "1990"
+      },
+      "id_fonte": "549954",
+      "nome_oficial": "Lei nº 8.078 de 11/09/1990",
+      "apelidos_oficiais": [
+        "Código de Proteção e Defesa do Consumidor (CPDC)",
+        "Código de Defesa do Consumidor (1990) (CDC)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-09-11;8078",
+      "publicacao_original": "Diário Oficial da União - Suplemento  de 12/09/1990",
+      "relacoes": {
+        "n_relacoes": 117,
+        "dispositivos_alterados": 138,
+        "dispositivos_revogados": 0,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-10-09",
+        "tipos_relacao": {
+          "Declaração de Alteração Provisória": 78,
+          "Declaração de Alteração Permanente": 20,
+          "Declaração de Regulamentação Permanente de Norma": 11,
+          "Declaração de Legislação Correlata": 7,
+          "Declaração de Ressalva Permanente da Norma no todo": 1
+        },
+        "tipos_item": {
+          "Acréscimo": 94,
+          "Alteração": 41,
+          "Ressalva": 10,
+          "Regulamentado": 9,
+          "Acréscimo Vetado": 7,
+          "Renumeração": 3,
+          "Dispositivo Correlato": 3
+        }
+      }
+    },
+    "BR-LEI-8245": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "8245",
+        "ano": "1991"
+      },
+      "id_fonte": "550121",
+      "nome_oficial": "Lei nº 8.245 de 18/10/1991",
+      "apelidos_oficiais": [
+        "Lei de Locações dos Imóveis Urbanos (1991)",
+        "Lei do Inquilinato (1991)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1991-10-18;8245",
+      "publicacao_original": "Diário Oficial da União  de 21/10/1991",
+      "relacoes": {
+        "n_relacoes": 20,
+        "dispositivos_alterados": 22,
+        "dispositivos_revogados": 1,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2021-10-07",
+        "tipos_relacao": {
+          "Declaração de Legislação Correlata": 11,
+          "Declaração de Alteração Permanente": 8,
+          "Declaração de Alteração Provisória": 1
+        },
+        "tipos_item": {
+          "Alteração": 21,
+          "Ressalva": 12,
+          "Dispositivo Correlato": 6,
+          "Acréscimo": 1,
+          "Encerramento de Vigência": 1
+        }
+      }
+    },
+    "BR-LEI-9099": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "9099",
+        "ano": "1995"
+      },
+      "id_fonte": "550975",
+      "nome_oficial": "Lei nº 9.099 de 26/09/1995",
+      "apelidos_oficiais": [
+        "Lei dos Juizados Especiais Cíveis e Criminais (1995)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1995-09-26;9099",
+      "publicacao_original": "Diário Oficial da União  de 27/09/1995",
+      "relacoes": {
+        "n_relacoes": 14,
+        "dispositivos_alterados": 18,
+        "dispositivos_revogados": 0,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2021-11-22",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 12,
+          "Declaração de Legislação Correlata": 1,
+          "Declaração de Constitucionalidade": 1
+        },
+        "tipos_item": {
+          "Alteração": 11,
+          "Acréscimo": 6,
+          "Dispositivo Declarado Constitucional": 2,
+          "Renumeração": 1
+        }
+      }
+    },
+    "BR-LEI-9279": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "9279",
+        "ano": "1996"
+      },
+      "id_fonte": "551155",
+      "nome_oficial": "Lei nº 9.279 de 14/05/1996",
+      "apelidos_oficiais": [
+        "Lei de Patentes (1996)",
+        "Código de Propriedade Industrial (1996)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1996-05-14;9279",
+      "publicacao_original": "Diário Oficial da União  de 15/05/1996",
+      "relacoes": {
+        "n_relacoes": 25,
+        "dispositivos_alterados": 90,
+        "dispositivos_revogados": 2,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-01-22",
+        "tipos_relacao": {
+          "Declaração de Alteração Provisória": 15,
+          "Declaração de Alteração Permanente": 6,
+          "Declaração de Regulamentação Permanente de Norma": 2,
+          "Declaração de Legislação Correlata": 2
+        },
+        "tipos_item": {
+          "Alteração": 46,
+          "Acréscimo": 44,
+          "Regulamentado": 8,
+          "Acréscimo Vetado": 4,
+          "Revogação": 2,
+          "Dispositivo Correlato": 2,
+          "Ressalva": 1,
+          "Declaração de Inconstitucionalidade": 1
+        }
+      }
+    },
+    "BR-LEI-9503": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "9503",
+        "ano": "1997"
+      },
+      "id_fonte": "551379",
+      "nome_oficial": "Lei nº 9.503 de 23/09/1997",
+      "apelidos_oficiais": [
+        "Código de Trânsito Brasileiro (1997) (CTB)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1997-09-23;9503",
+      "publicacao_original": "Diário Oficial da União  de 24/09/1997",
+      "relacoes": {
+        "n_relacoes": 78,
+        "dispositivos_alterados": 491,
+        "dispositivos_revogados": 50,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-09-14",
+        "tipos_relacao": {
+          "Declaração de Alteração Permanente": 54,
+          "Declaração de Alteração Provisória": 12,
+          "Declaração de Constitucionalidade": 6,
+          "Declaração de Legislação Correlata": 4,
+          "Declaração de Regulamentação Permanente de Norma": 2
+        },
+        "tipos_item": {
+          "Alteração": 246,
+          "Acréscimo": 235,
+          "Revogação": 49,
+          "Acréscimo Vetado": 37,
+          "Dispositivo Declarado Constitucional": 13,
+          "Renumeração": 10,
+          "Alteração Vetada": 6,
+          "Dispositivo Correlato": 4,
+          "Regulamentado": 3,
+          "Supressão": 2,
+          "Declaração de Inconstitucionalidade de Parte do Texto": 2,
+          "Alteração de Parte do Texto": 2,
+          "Declaração de Inconstitucionalidade": 1,
+          "Dispositivo com Parte de Texto Declarado Constitucional": 1,
+          "Adiamento de Início de Vigência": 1,
+          "Revogação de Parte do Texto": 1
+        }
+      }
+    },
+    "BR-LEI-9605": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "9605",
+        "ano": "1998"
+      },
+      "id_fonte": "551481",
+      "nome_oficial": "Lei nº 9.605 de 12/02/1998",
+      "apelidos_oficiais": [
+        "Lei da Natureza (1998)",
+        "Lei dos Crimes contra o Meio Ambiente (1998)",
+        "Lei dos Crimes Ambientais (1998)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1998-02-12;9605",
+      "publicacao_original": "Diário Oficial da União  de 13/02/1998",
+      "relacoes": {
+        "n_relacoes": 67,
+        "dispositivos_alterados": 87,
+        "dispositivos_revogados": 5,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-12-15",
+        "tipos_relacao": {
+          "Declaração de Alteração Provisória": 43,
+          "Declaração de Alteração Permanente": 15,
+          "Declaração de Legislação Correlata": 7,
+          "Declaração de Regulamentação Permanente de Norma": 2
+        },
+        "tipos_item": {
+          "Alteração": 64,
+          "Acréscimo": 18,
+          "Renumeração": 5,
+          "Revogação": 5,
+          "Acréscimo Vetado": 3,
+          "Declaração de Interpretação conforme a Constituição": 2,
+          "Dispositivo Correlato": 1
+        }
+      }
+    },
+    "BR-LEI-9610": {
+      "consulta": {
+        "tipo": "LEI",
+        "numero": "9610",
+        "ano": "1998"
+      },
+      "id_fonte": "551486",
+      "nome_oficial": "Lei nº 9.610 de 19/02/1998",
+      "apelidos_oficiais": [
+        "Lei dos Direitos Autorais (1998)",
+        "Lei de Direito Autoral (1998)"
+      ],
+      "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1998-02-19;9610",
+      "publicacao_original": "Diário Oficial da União  de 20/02/1998",
+      "relacoes": {
+        "n_relacoes": 12,
+        "dispositivos_alterados": 12,
+        "dispositivos_revogados": 1,
+        "revogacao_total_registrada": [],
+        "ultima_relacao_em": "2026-01-22",
+        "tipos_relacao": {
+          "Declaração de Regulamentação Permanente de Norma": 4,
+          "Declaração de Legislação Correlata": 4,
+          "Declaração de Alteração Permanente": 2,
+          "Declaração de Alteração Provisória": 2
+        },
+        "tipos_item": {
+          "Acréscimo": 7,
+          "Alteração": 5,
+          "Regulamentado": 2,
+          "Dispositivo Correlato": 1,
+          "Revogação": 1
+        }
+      }
+    }
+  }
+}

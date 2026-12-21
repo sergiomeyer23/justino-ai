@@ -15,6 +15,8 @@ import sqlite3
 import time
 from pathlib import Path
 
+from . import integrity
+from . import ocr_ingest as oi
 from . import segment as seg
 from .legal import annotate_unit, norm_short_name
 
@@ -134,32 +136,49 @@ def apply_stj_official(data: str, stj_units: list[seg.Unit]) -> tuple[list[seg.U
     return out, audit
 
 
+def _ocr_for(data: str, doc_id: str, pdf_rel: str, nid: str, label: str):
+    """Unidades + metadados vindos do pipeline de OCR, ou None se não houver OCR utilizável."""
+    doc = oi.read_doc(f"{data}/ocr", doc_id)
+    if doc is None or len(doc.texto.strip()) <= 300:
+        return None
+    return oi.units_from_ocr(nid, doc, label), oi.norm_extra(doc, pdf_rel), doc
+
+
 def load_supplementary(data: str):
-    """Complementos coletados em fontes oficiais (SAPL, Câmara de Cascavel). Registrados com proveniência."""
+    """Complementos coletados em fontes oficiais (SAPL, Câmara, Diário Oficial de Cascavel), com proveniência.
+
+    O texto dos PDFs vem do pipeline de OCR (`ocr.py`, texto nativo antes do OCR, página de origem por unidade).
+    Se `data/ocr` não existir, cai para a camada de texto simples (comportamento da Fase 2).
+    """
     norms: list[seg.Norm] = []
     units: list[seg.Unit] = []
     S = f"{data}/supplementary/legislation"
-    # 1) SAPL: metadados de todas as leis ordinárias de 2026 (ementa como unidade) + texto das que não estavam no acervo
+    SR = "supplementary/legislation"
     existing_ids = set()
-    jf = glob.glob(f"{S}/cascavel-sapl/sapl_2026_p*.json")
-    for f in sorted(jf):
+    # 1) SAPL: metadados de todas as leis ordinárias de 2026 (ementa como unidade) + texto das que não estavam no acervo
+    for f in sorted(glob.glob(f"{S}/cascavel-sapl/sapl_2026_p*.json")):
         for r in json.load(open(f))["results"]:
             if not r["__str__"].startswith("Lei Ordin"):
                 continue
             n = int(r["numero"])
             nid = f"CAS-LEI-{n}-2026"
             existing_ids.add(nid)
-            txtf = f"{S}/cascavel-sapl/pdf/lei-{n}-2026.txt"
-            norms.append(seg.Norm(nid, f"Lei Ordinária Municipal (Cascavel/PR) nº {n}/2026", "Lei Ordinária", "municipal", 4, "supplementary/sapl", str(n), r["data"],
-                                  (r["ementa"] or "").strip(), f"https://sapl.cascavel.pr.leg.br{r['link_detail_backend']}", "2026-12-21", "cadastro oficial SAPL (API)",
-                                  extra={"pdf": r["texto_integral"], "origem": "sapl_api"}))
+            extra = {"pdf": r["texto_integral"], "origem": "sapl_api"}
             em = re.sub(r"\s+", " ", (r["ementa"] or "").strip())
-            units.append(seg.Unit(f"{nid}:ementa", nid, "ementa", "Ementa", "", em or f"Lei Ordinária nº {n}/2026"))
-            if os.path.exists(txtf):
-                t = read(txtf)
-                if len(t.strip()) > 300:
-                    units += [u for u in seg.units_from_lines(nid, t.split("\n"), "Texto do PDF (camada de texto)")]
-    # 2) Câmara: 15 leis ausentes no SAPL (PDF escaneado, sem camada de texto): só a ementa do portal
+            nunits = [seg.Unit(f"{nid}:ementa", nid, "ementa", "Ementa", "", em or f"Lei Ordinária nº {n}/2026")]
+            got = _ocr_for(data, f"pdf__lei-{n}-2026", f"{SR}/cascavel-sapl/pdf/lei-{n}-2026.pdf", nid, "Texto do PDF (OCR/camada de texto)")
+            if got:
+                nunits += got[0]
+                extra.update(got[1])
+            else:
+                txtf = f"{S}/cascavel-sapl/pdf/lei-{n}-2026.txt"
+                if os.path.exists(txtf) and len(read(txtf).strip()) > 300:
+                    nunits += seg.units_from_lines(nid, read(txtf).split("\n"), "Texto do PDF (camada de texto)")
+            norms.append(seg.Norm(nid, f"Lei Ordinária Municipal (Cascavel/PR) nº {n}/2026", "Lei Ordinária", "municipal", 4, "supplementary/sapl", str(n), r["data"],
+                                  (r["ementa"] or "").strip(), f"https://sapl.cascavel.pr.leg.br{r['link_detail_backend']}", "2026-12-21",
+                                  "cadastro oficial SAPL (API); texto do PDF por OCR" if got else "cadastro oficial SAPL (API)", extra=extra))
+            units += nunits
+    # 2) Câmara: 15 leis ausentes no SAPL (PDF escaneado). Com OCR passam a ter texto; sem OCR, só a ementa do portal.
     lst = f"{S}/cascavel-camara/camara_list_2025_2026.json"
     if os.path.exists(lst):
         for r in json.load(open(lst)):
@@ -169,18 +188,82 @@ def load_supplementary(data: str):
             m = re.search(r"\d{2}/\d{2}/\d{4} \d{2}:\d{2} (.*)$", r["bloco"])
             ementa = (m.group(1) if m else "").strip()
             ementa = re.split(r"Lei Ordinária Nº", ementa)[0].strip()
+            extra = {"origem": "camara_portal"}
+            nunits = [seg.Unit(f"{nid}:ementa", nid, "ementa", "Ementa (portal da Câmara)", "", ementa or f"Lei Ordinária nº {r['numero']}/2026")]
+            got = _ocr_for(data, f"cascavel-pdf__lei-{r['numero']}-2026-camara", f"{SR}/cascavel-pdf/lei-{r['numero']}-2026-camara.pdf", nid, "Texto do PDF (OCR)")
+            if got:
+                nunits += got[0]
+                extra.update(got[1])
+            else:
+                extra["sem_texto_integral"] = True
             norms.append(seg.Norm(nid, f"Lei Ordinária Municipal (Cascavel/PR) nº {r['numero']}/2026", "Lei Ordinária", "municipal", 4, "supplementary/camara", str(r["numero"]), "",
-                                  ementa, r["url"], "2026-12-21", "portal da Câmara (listagem); PDF é imagem sem texto, não transcrito",
-                                  extra={"origem": "camara_portal", "sem_texto_integral": True}))
-            units.append(seg.Unit(f"{nid}:ementa", nid, "ementa", "Ementa (portal da Câmara)", "", ementa or f"Lei Ordinária nº {r['numero']}/2026"))
-    # 3) Emendas à Lei Orgânica 29–32 (SAPL)
+                                  ementa, r["url"], "2026-12-21",
+                                  "portal da Câmara (listagem); PDF escaneado, texto por OCR" if got else "portal da Câmara (listagem); PDF é imagem sem texto, não transcrito", extra=extra))
+            units += nunits
+    # 3) Emendas à Lei Orgânica 29-32 (SAPL) e Leis Complementares municipais 139/140
     for f in sorted(glob.glob(f"{S}/cascavel-lom/Emenda_*.txt")):
         n = re.search(r"n_(\d+)\.txt", f).group(1)
         nid = f"CAS-ELO-{n}"
+        stem = os.path.basename(f)[:-4]
+        extra = {"altera": "CAS-LOM-1990"}
+        got = _ocr_for(data, f"cascavel-lom__{stem}", f"{SR}/cascavel-lom/{stem}.pdf", nid, "Texto (OCR/camada de texto)")
+        if got:
+            nu = got[0]; extra.update(got[1])
+        else:
+            nu = seg.units_from_lines(nid, read(f).split("\n"), "Texto"); extra["ocr_ruidoso"] = True
         norms.append(seg.Norm(nid, f"Emenda à Lei Orgânica de Cascavel nº {n}", "Emenda à Lei Orgânica", "municipal", 2, f, n, "", "", "SAPL Cascavel", "2026-12-21",
-                              "PDF oficial SAPL (texto)", extra={"altera": "CAS-LOM-1990", "ocr_ruidoso": True}))
-        units += seg.units_from_lines(nid, read(f).split("\n"), "Texto")
+                              "PDF oficial SAPL (texto)", extra=extra))
+        units += nu
+    for n in ("139", "140"):
+        nid = f"CAS-LC-{n}"
+        got = _ocr_for(data, f"cascavel-lom__Lei_Complementar_n_{n}", f"{SR}/cascavel-lom/Lei_Complementar_n_{n}.pdf", nid, "Texto (OCR)")
+        if not got:
+            continue
+        m = re.search(r"LEI COMPLEMENTAR\s+N[ºO°o]?\s*" + n + r"\s*,?\s*DE\s+(\d{1,2})\s*[ºO°o]?\s+DE\s+(\w+)\s+DE\s+(\d{4})", got[2].texto, re.I)
+        data_lei = ""
+        if m:
+            mes = oi_months().get(m.group(2).lower())
+            data_lei = f"{m.group(3)}-{mes:02d}-{int(m.group(1)):02d}" if mes else ""
+        norms.append(seg.Norm(nid, f"Lei Complementar Municipal (Cascavel/PR) nº {n}", "Lei Complementar", "municipal", 3, f"{SR}/cascavel-lom/Lei_Complementar_n_{n}.pdf", n, data_lei, "",
+                              "SAPL Cascavel", "2026-12-21", "PDF oficial SAPL; texto por OCR", extra=got[1]))
+        units += got[0]
+    # 4) Atos publicados no Diário Oficial de Cascavel (edição inteira em PDF; recorta-se a lei)
+    prov_f = f"{S}/cascavel-diario/provenance.json"
+    if os.path.exists(prov_f):
+        prov = json.load(open(prov_f))
+        for ed in prov.get("edicoes", []):
+            stem = ed["arquivo"][:-4]
+            doc = oi.read_doc(f"{data}/ocr", f"cascavel-diario__{stem}")
+            if doc is None:
+                continue
+            for ato in ed.get("atos", []):
+                m = re.match(r"Lei nº ([\d.]+), de (\d\d)/(\d\d)/(\d{4})", ato["ato"])
+                if not m:
+                    continue
+                num = m.group(1).replace(".", "")
+                nid = f"CAS-LEI-{num}-{m.group(4)}"
+                if nid in existing_ids:
+                    continue
+                ex = oi.extract_act(doc, num)
+                if not ex:
+                    continue
+                pgs = {p["pagina"]: p for p in doc.pages}
+                confs = [pgs[k]["confianca"] for k in range(ex["pagina_inicio"], ex["pagina_fim"] + 1) if k in pgs and pgs[k]["confianca"] is not None]
+                us = seg.units_from_lines(nid, ex["linhas"], "Texto (recorte do Diário Oficial, OCR)")
+                for u in us:
+                    u.meta = {"ocr_doc": doc.doc_id, "pagina_inicio": ex["pagina_inicio"], "pagina_fim": ex["pagina_fim"], "metodo": "ocr" if confs else "nativo",
+                              "confianca_min": round(min(confs), 1) if confs else None, "revisar": True}
+                extra = oi.norm_extra(doc, f"{SR}/cascavel-diario/{ed['arquivo']}")
+                extra.update({"origem": "diario_oficial", "extrato_de_edicao": True, "edicao": ed["edicao"], "data_edicao": ed["data"], "pdf_sha256": ed["sha256"]})
+                norms.append(seg.Norm(nid, f"Lei Ordinária Municipal (Cascavel/PR) nº {int(num)}/{m.group(4)}", "Lei Ordinária", "municipal", 4, f"{SR}/cascavel-diario/{ed['arquivo']}", num,
+                                      f"{m.group(4)}-{m.group(3)}-{m.group(2)}", "", prov["portal"], "2026-12-21",
+                                      f"recorte do Diário Oficial de Cascavel, edição {ed['edicao']} ({ed['data']}); OCR", extra=extra))
+                units += us
     return norms, units
+
+
+def oi_months() -> dict:
+    return {m: i + 1 for i, m in enumerate("janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split())} | {"marco": 3}
 
 
 def build(data: str, db_path: str, with_supplementary: bool = True) -> dict:
@@ -200,6 +283,8 @@ def build(data: str, db_path: str, with_supplementary: bool = True) -> dict:
             added.add(n.norm_id)
         units += [u for u in su if u.norm_id in added]
     con = write_db(norms, units, db_path)
+    integ = integrity.apply_to_db(con, norms)
+    integ_units = integrity.apply_unit_status(con)
     # proveniência dos arquivos
     for root in (f"{data}/raw", f"{data}/supplementary"):
         for p in sorted(glob.glob(f"{root}/**/*", recursive=True)):
@@ -213,6 +298,8 @@ def build(data: str, db_path: str, with_supplementary: bool = True) -> dict:
         "trechos": con.execute("SELECT COUNT(*) FROM chunks").fetchone()[0],
         "segundos": round(time.time() - t0, 2),
         "stj": stj_audit,
+        "classes_normativas": integ,
+        "classes_unidades": integ_units,
     }
     con.close()
     return stats

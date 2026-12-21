@@ -1,0 +1,15 @@
+JUSTINO AI
+Copyright 2026 JUSTINO AI contributors
+
+O código original deste repositório (src/, scripts/, eval/, tests/, config/ de metadados e a documentação em docs/)
+é licenciado sob a Apache License 2.0 (arquivo LICENSE).
+
+A licença NÃO se aplica a, e este repositório NÃO distribui:
+  - o acervo jurídico (legislação, súmulas, extratos de Diário Oficial e demais textos de terceiros);
+  - conversas recuperadas do NotebookLM e a personalidade original do JUSTINO (config/personality.md, privado);
+  - bancos de dados, índices e saídas de OCR gerados a partir do acervo (data/).
+Os textos normativos pertencem às suas fontes oficiais e seguem as condições de uso dessas fontes.
+
+This repository's original code and documentation are licensed under the Apache License 2.0. The license does not cover,
+and the repository does not distribute, the legal corpus, the recovered conversations or private persona, or any database,
+index or OCR output derived from the corpus.

@@ -4,15 +4,17 @@
 
 Protótipo de pesquisa para **recuperar e citar** legislação (municipal, estadual, federal) e súmulas brasileiras, com avisos de vigência e capacidade de dizer "não encontrei". **Não é aconselhamento jurídico.** Toda saída deve ser conferida por profissional habilitado.
 
-## Estado (Fase 2, 21/12/2026)
+## Estado (Fase 3, 21/12/2026)
 
-- Banco SQLite estruturado (241 normas, 10.079 unidades citáveis, 16.065 trechos) com índice FTS5.
-- Três abordagens comparadas: **A** lexical (BM25), **B** semântica (embeddings multilíngues leves), **C** híbrida (RRF).
-- Dataset de 100 perguntas, dividido em `dev` e `test`; referências conferidas por programa, **ainda sem revisão de jurista**.
-- Resultado, resumido (detalhes e ressalvas em [`docs/phase2-report.md`](docs/phase2-report.md)):
-  - no dataset principal, **A foi a melhor** (MRR@10 0,705); B ficou pior com folga estatística; C com MiniLM empatou com A (MRR@10 0,659; R@10 0,928 contra 0,883; intervalos incluem zero);
-  - num conjunto pequeno em linguagem leiga (20 perguntas), B/C com MiniLM ficaram à frente de A, mas todos com desempenho baixo;
-  - decisão provisória: **A como padrão**; embeddings não estão justificados por enquanto.
+**Não é validado juridicamente.** Não houve revisão de jurista nem conjunto de perguntas independente. Detalhes e ressalvas em [`docs/phase3-report.md`](docs/phase3-report.md).
+
+- Banco SQLite (245 normas, 10.237 unidades citáveis, 16.299 trechos), com FTS5 como linha de base.
+- **OCR** de PDFs digitalizados (Tesseract, português): texto nativo primeiro, confiança registrada, nenhuma correção automática. 181 documentos, 555 páginas, 0 falhas; 33 documentos pedem revisão humana.
+- **Integridade normativa:** presença no acervo e vigência são coisas separadas; nada é "vigente" só por estar no acervo. Vigência confirmada só para 20 normas federais; as demais ficam "não verificada".
+- **Busca por referência** (lei, súmula, artigo) e **abstenção** com categorias: integral, parcial, apenas mencionada, ausente. A Lei 14.133 (só citada em outras normas) não é tratada como disponível.
+- Em linguagem natural, **nenhuma alternativa superou a busca lexical de forma significativa** (MRR@10 0,703; híbrida 0,653, diferença não significativa; semântica pura 0,504, pior).
+- **Agente com modelo de linguagem local** (Ollama, interface independente de provedor), com validação e abstenção antes do modelo. Avaliado só com `qwen2.5:1.5b`, que **provavelmente não é adequado** para uso jurídico (71% das respostas passam no validador; isso não mede correção jurídica). O segundo modelo local não carregou na memória disponível.
+- Testes de segurança (21 casos, escritos pelo autor): 0 falhas, o que **não prova** segurança.
 - **Atualidade não provada.** Não se afirma que o acervo esteja atualizado até 31/12/2026.
 
 ## O que o repositório contém (e o que não contém)
@@ -37,9 +39,9 @@ Avaliação: ver [`docs/environment.md`](docs/environment.md) e `eval/`.
 
 ## Documentação
 
-[`docs/phase2-report.md`](docs/phase2-report.md) (relatório comparativo) · [`docs/phase2-evaluation-results.md`](docs/phase2-evaluation-results.md) (tabelas geradas) · [`docs/architecture-decisions.md`](docs/architecture-decisions.md) · [`docs/legal-sources-audit.md`](docs/legal-sources-audit.md) · [`docs/limitations.md`](docs/limitations.md) · [`docs/phase1-diagnosis.md`](docs/phase1-diagnosis.md) · [`docs/migration-report.md`](docs/migration-report.md)
+[`docs/phase3-report.md`](docs/phase3-report.md) (relatório da Fase 3) · [`docs/phase3-integrity-report.md`](docs/phase3-integrity-report.md) · [`docs/phase2-report.md`](docs/phase2-report.md) (relatório comparativo) · [`docs/phase2-evaluation-results.md`](docs/phase2-evaluation-results.md) (tabelas geradas) · [`docs/architecture-decisions.md`](docs/architecture-decisions.md) · [`docs/legal-sources-audit.md`](docs/legal-sources-audit.md) · [`docs/limitations.md`](docs/limitations.md) · [`docs/phase1-diagnosis.md`](docs/phase1-diagnosis.md) · [`docs/migration-report.md`](docs/migration-report.md)
 
-Licença: ainda não definida (sem licença, todos os direitos reservados por padrão).
+Licença: [Apache 2.0](LICENSE), **só para o código original** deste repositório. O acervo jurídico, as conversas e a personalidade do projeto original não são cobertos nem distribuídos (ver [`NOTICE`](NOTICE)).
 
 ---
 
@@ -47,16 +49,18 @@ Licença: ainda não definida (sem licença, todos os direitos reservados por pa
 
 Research prototype to **retrieve and cite** Brazilian legislation (municipal, state, federal) and court precedents ("súmulas"), with validity warnings and the ability to say "not found". **It is not legal advice.** A qualified professional must check every output.
 
-### Status (Phase 2, 2026-12-21)
+### Status (Phase 3, 2026-12-21)
 
-- Structured SQLite database (241 norms, 10,079 citable units, 16,065 chunks) with an FTS5 index.
-- Three approaches compared: **A** lexical (BM25), **B** semantic (light multilingual embeddings), **C** hybrid (RRF).
-- 100-question dataset split into `dev`/`test`; references verified by program, **not yet reviewed by a lawyer**.
-- Summary of results (details and caveats in [`docs/phase2-report.md`](docs/phase2-report.md), written in Portuguese):
-  - on the main dataset **A was best** (MRR@10 0.705); B was clearly worse; C with MiniLM tied with A (MRR@10 0.659; R@10 0.928 vs 0.883; confidence intervals include zero);
-  - on a small lay-language set (20 questions) B/C with MiniLM were ahead of A, but all performed poorly;
-  - provisional decision: **A is the default**; embeddings are not justified yet.
-- **Currency is not proven.** The corpus is not claimed to be up to date through 2026-12-31.
+**Not legally validated.** No lawyer review and no independent question set yet. Details (in Portuguese): [`docs/phase3-report.md`](docs/phase3-report.md).
+
+- SQLite database (245 norms, 10,237 citable units, 16,299 chunks), FTS5 as the baseline.
+- **OCR** for scanned PDFs (Tesseract, Portuguese): native text first, confidence recorded, no automatic correction. 181 documents, 555 pages, 0 failures; 33 documents need human review.
+- **Normative integrity:** presence in the corpus and legal validity are separate; nothing is "in force" just because it is in the corpus. Validity confirmed for only 20 federal norms.
+- **Reference lookup** (law, súmula, article) and **abstention** with explicit categories (full, partial, only mentioned, absent).
+- On natural language, **no alternative beat lexical search significantly** (MRR@10 0.703; hybrid 0.653, not significant; pure semantic 0.504, worse).
+- **Local LLM agent** (Ollama, provider-independent interface) with validation and abstention before the model. Evaluated with `qwen2.5:1.5b` only, which is **probably not adequate** for legal use (71% of answers pass the validator; that does not measure legal correctness). The second local model could not load in the available memory.
+- Security tests (21 author-written cases): 0 failures, which **does not prove** security.
+- **Currency is not proven.**
 
 ### What the repository contains (and does not)
 
@@ -68,6 +72,6 @@ Obtain the corpus from the official sources and place it under `data/raw/` and `
 
 ### Run
 
-Same commands as above. Answers are **extractive** (verbatim excerpts with citations and warnings); no text-generating model is used, and **no corpus text is sent to external services** (embedding models are downloaded once and run locally).
+Same commands as above. Answers are either **extractive** (verbatim excerpts with citations and warnings) or, optionally, generated by a **local** model (loopback only). **No corpus text is sent to external services** (embedding models are downloaded once and run locally).
 
-License: not defined yet (all rights reserved by default).
+License: [Apache 2.0](LICENSE), **original code only**. The legal corpus, the original conversations and the personality are not covered or distributed (see [`NOTICE`](NOTICE)).

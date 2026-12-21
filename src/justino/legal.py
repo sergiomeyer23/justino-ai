@@ -61,6 +61,15 @@ def annotate_unit(norm, unit) -> tuple[str, list[str]]:
         flags.append("dispositivo_alterado")
     if norm.extra.get("ocr") or norm.extra.get("ocr_ruidoso"):
         flags.append("texto_com_ruido_ocr")
+    if norm.extra.get("texto_ocr"):
+        flags.append("texto_ocr")
+        meta = getattr(unit, "meta", None) or {}
+        c = meta.get("confianca_min")
+        if meta.get("revisar") or (c is not None and c < 80):
+            flags.append("texto_com_ruido_ocr")
+            flags.append("revisar_transcricao")
+    if norm.extra.get("extrato_de_edicao"):
+        flags.append("extrato_de_diario_oficial")
     if norm.extra.get("sem_texto_integral"):
         flags.append("somente_ementa")
     if norm.esfera == "municipal" and "LOM" not in norm.norm_id:

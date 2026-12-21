@@ -9,8 +9,12 @@ from __future__ import annotations
 import re
 import unicodedata
 
+from . import refs as R
+from .integrity import unit_legal_status, warnings_for
 from .legal import describe
-from .retrieval import Corpus, Hit, query_tokens, structured_refs
+from .presence import NormResolver, Resolucao, sumula_presence
+from .refs import load_aliases
+from .retrieval import Corpus, Hit, query_tokens
 
 
 def _n(s: str) -> str:
@@ -27,33 +31,42 @@ def coverage(q: str, text: str) -> float:
     return len(qs & _stems(text)) / len(qs) if qs else 0.0
 
 
-RE_LEI = re.compile(r"\bLei(?:\s+Complementar|\s+Municipal|\s+Estadual|\s+Ordin[áa]ria)?\s*(?:n[º°o.]*\s*)?(\d{1,2}\.?\d{3})\b", re.I)
-
-
 class Gate:
-    """Verificações estruturais baratas (heurísticas, não decisão jurídica)."""
+    """Verificações estruturais baratas (heurísticas, não decisão jurídica).
 
-    def __init__(self, corpus: Corpus):
+    Para cada norma ou súmula citada na pergunta, diz se está no acervo (integral/parcial), se é só
+    mencionada por outros documentos, ou se está ausente. Abstém quando o que a pergunta cita não está
+    disponível: uma norma só mencionada NÃO tem o conteúdo no acervo.
+    """
+
+    def __init__(self, corpus: Corpus, aliases: list | None = None):
         self.c = corpus
-        self.titulos = " ".join(_n(t or "") .replace(".", "") for (t,) in corpus.con.execute("SELECT titulo FROM norms"))
-        self.units = {r[0] for r in corpus.con.execute("SELECT unit_id FROM units WHERE kind='sumula'")}
+        self.aliases = aliases if aliases is not None else load_aliases()
+        self.resolver = NormResolver(corpus.con)
 
-    def reason(self, q: str, hits: list[Hit]) -> str | None:
-        refs = structured_refs(q)
-        for n in refs["sumulas"]:
-            uid = ("STF-SV:" if refs["vinculante"] else "STJ-SUM:") + str(n)
-            if uid not in self.units:
-                return f"A súmula {'vinculante ' if refs['vinculante'] else ''}{n} não consta do acervo (STJ vai até a 676; STF-SV segundo o acervo)."
-        top_text = " ".join(self.c.unit(h.unit_id)["text"] for h in hits[:3] if self.c.unit(h.unit_id)).replace(".", "")
-        for m in RE_LEI.finditer(q):
-            num = m.group(1).replace(".", "")
-            if num not in self.titulos and num not in top_text:
-                return f"A Lei {m.group(1)} não consta do acervo e não é mencionada nos trechos mais próximos."
-        return None
+    def check(self, q: str, hits: list[Hit] | None = None) -> dict:
+        parsed = R.parse(q, self.aliases)
+        refs_out: list[Resolucao] = [sumula_presence(self.c.con, s) for s in parsed.sumulas]
+        refs_out += [self.resolver.resolve(n) for n in parsed.normas]
+        motivo = None
+        for r in refs_out:
+            if r.presenca == "ausente":
+                motivo = f"{r.referencia} não consta do acervo ({r.observacao})."
+                break
+            if r.presenca == "apenas_mencionada":
+                motivo = (f"{r.referencia} não está no acervo como documento; é apenas citada em {r.n_mencoes} trecho(s) de outras normas, "
+                          "o que não permite dizer o que ela estabelece.")
+                break
+        return {"referencias": [r.as_dict() for r in refs_out], "motivo": motivo,
+                "artigos": [a.bruto for a in parsed.artigos]}
+
+    def reason(self, q: str, hits: list[Hit] | None = None) -> str | None:
+        return self.check(q, hits)["motivo"]
 
 
 def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, min_cov: float | None = None, top_n: int = 3) -> dict:
-    reason = gate.reason(q, hits) if gate else None
+    chk = gate.check(q, hits) if gate else {"referencias": [], "motivo": None}
+    reason = chk["motivo"]
     cites = []
     for h in hits[:top_n]:
         u = corpus.unit(h.unit_id)
@@ -73,7 +86,12 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
             warn.append("Só a ementa está disponível; o texto integral não foi transcrito.")
         if "vigencia_nao_verificada" in flags:
             warn.append("Vigência não verificada contra a fonte oficial.")
-        cites.append({"unit_id": u["unit_id"], "norma": u["norma"], "rotulo": u["label"], "trecho": u["text"][:700], "avisos": warn, "contexto": describe_unit(u)})
+        st = unit_legal_status(corpus.con, u["unit_id"])
+        for w in warnings_for(st):
+            if w not in warn:
+                warn.append(w)
+        cites.append({"unit_id": u["unit_id"], "norma": u["norma"], "rotulo": u["label"], "trecho": u["text"][:700], "avisos": warn,
+                      "status_juridico": ({k: st[k] for k in ("classe", "vigencia", "fonte", "verificado_em")} if st else None), "contexto": describe_unit(u)})
     abstain = reason is not None
     if not abstain and min_cov is not None and cites:
         abstain = coverage(q, cites[0]["trecho"] + " " + cites[0]["norma"]) < min_cov
@@ -81,7 +99,8 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
             reason = "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo."
     if not cites:
         abstain, reason = True, reason or "Nada recuperado."
-    return {"pergunta": q, "abstem": abstain, "motivo_abstencao": reason, "citacoes": [] if abstain else cites,
+    return {"pergunta": q, "abstem": abstain, "motivo_abstencao": reason, "status_referencias": chk["referencias"],
+            "citacoes": [] if abstain else cites,
             "aviso": "Resposta extrativa, não é parecer jurídico. Revisão por profissional habilitado necessária."}
 
 

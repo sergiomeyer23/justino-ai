@@ -1,4 +1,4 @@
-# Decisões de arquitetura (Fase 2)
+# Decisões de arquitetura (Fases 2 e 3)
 
 Formato: decisão, motivo, evidência medida, o que fica em aberto.
 
@@ -42,8 +42,28 @@ O pedido indicou quatro livros. **O que foi efetivamente consultado:** as págin
 - Cada arquivo bruto tem SHA-256 na tabela `sources`; cada coleta oficial guarda URL, data e hash. Ingestão determinística (verificado). Ligação com a biblioteca (kleppmann-ddia, só pela linha do catálogo: dados confiáveis e rastreáveis).
 - Limite: a leitura do capítulo não foi feita; nada além do princípio de guardar origem e hash é atribuído ao livro.
 
-## D9. Interface de modelo de linguagem independente de provedor
-- **Não implementada** nesta fase: não há geração. A API devolve resposta extrativa. Quando houver geração, será uma interface única (`generate(prompt) -> texto`) com provedor trocável, e deverá passar pela avaliação humana descrita em `phase2-report.md` seção 8.
+## D9. Interface de modelo de linguagem independente de provedor (Fase 3)
+- Implementada em `src/justino/llm.py`: `generate(prompt) -> texto` com provedor trocável. Provedores: um falso (para testes) e `OllamaProvider`, que **recusa servidor fora do próprio computador**. O acervo nunca sai da máquina.
+- O modelo é só uma etapa: a abstenção vem antes, a validação depois.
 
-## D10. O que não foi decidido
-Servidor e deploy; frontend (Fase 5); modelo de linguagem; escolha final entre A e C; uso de OCR.
+## D10. Presença e vigência em eixos separados
+- `presenca` (integral, parcial) e `vigencia` (vigente confirmada, revogada, não verificada), com a classe exibida por precedência. Nada é "vigente" por estar no acervo.
+- Vigência confirmada só com fonte oficial consultada (Senado, 20 normas), com data e URL.
+
+## D11. Categorias de presença e abstenção antes do modelo
+- Integral, parcial, apenas mencionada, ausente. Lei só citada por outra norma não é tratada como disponível.
+- Uma referência com ano só casa com norma de ano desconhecido se a pergunta disse a esfera (corrige a confusão entre LC 139/2011 federal e LC 139 municipal).
+
+## D12. Validador que falha fechado
+- Resposta sem citação válida, com citação inexistente, referência sem suporte, eco da pergunta, ou que afirma vigência sobre evidência revogada, é descartada.
+- Avisos de status são inseridos pelo código, não pelo modelo.
+- O validador é salvaguarda de estrutura, **não** juiz de correção jurídica. Duas regras foram adicionadas depois de ler respostas do conjunto de teste; isso está declarado em `phase3-report.md`.
+
+## D13. OCR sem correção automática
+- Texto nativo primeiro; OCR só em páginas digitalizadas; confiança registrada; trechos duvidosos sinalizados para revisão. Nenhum modelo gerador reescreve texto jurídico.
+
+## D14. Licença
+- Apache 2.0 só para o código original (`LICENSE`, `NOTICE`). Acervo, conversas e personalidade ficam fora do repositório.
+
+## D15. O que não foi decidido
+Servidor e deploy (não autorizado); frontend; qual modelo de linguagem usar (nenhum avaliado serve com segurança); escolha final entre A e C (sem diferença significativa); atualização dos seis textos federais possivelmente desatualizados.

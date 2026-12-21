@@ -1,0 +1,848 @@
+{
+ "fonte": "https://legis.senado.leg.br/dadosabertos (Senado Federal, dados abertos)",
+ "consultado_em": "2026-12-21T13:03:10-03:00",
+ "observacao": "normas NÃO presentes no acervo; só metadados oficiais (nome, apelido, relações). O texto delas não foi coletado.",
+ "normas": {
+  "BR-EC-132": {
+   "consulta": {
+    "tipo": "ec",
+    "numero": "132"
+   },
+   "id_fonte": "37959796",
+   "nome_oficial": "Emenda Constitucional nº 132 de 20/12/2023",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:emenda.constitucional:2023-12-20;132",
+   "ementa": "Altera o Sistema Tributário Nacional.",
+   "relacoes": {
+    "n_relacoes": 1,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2025-01-16",
+    "tipos_relacao": {
+     "Declaração de Legislação Correlata": 1
+    },
+    "tipos_item": {
+     "Dispositivo Correlato": 1
+    }
+   }
+  },
+  "BR-LEI-11689": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "11689"
+   },
+   "id_fonte": "582111",
+   "nome_oficial": "Lei nº 11.689 de 09/06/2008",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2008-06-09;11689",
+   "ementa": "Altera dispositivos do Decreto-Lei nº 3.689, de 3 de outubro de 1941 - Código de Processo Penal, relativos ao Tribunal do Júri, e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-DL-229": {
+   "consulta": {
+    "tipo": "dl",
+    "numero": "229"
+   },
+   "situacao_fonte": "ambigua_sem_ano",
+   "n_resultados": 2
+  },
+  "BR-LEI-13467": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "13467"
+   },
+   "id_fonte": "17728053",
+   "nome_oficial": "Lei nº 13.467 de 13/07/2017",
+   "apelidos_oficiais": [
+    "Reforma Trabalhista (2017)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2017-07-13;13467",
+   "ementa": "Altera a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, e as Leis nºs 6.019, de 3 de janeiro de 1974, 8.036, de 11 de maio de 1990, e 8.212, de 24 de julho de 1991, a fim de adequar a legislação às novas relações de trabalho.",
+   "relacoes": {
+    "n_relacoes": 1,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2017-11-14",
+    "tipos_relacao": {
+     "Declaração de Legislação Correlata": 1
+    },
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-12010": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "12010"
+   },
+   "id_fonte": "580233",
+   "nome_oficial": "Lei nº 12.010 de 03/08/2009",
+   "apelidos_oficiais": [
+    "Lei de Convivência Familiar e Comunitária (2009)",
+    "Lei Nacional de Adoção (2009)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2009-08-03;12010",
+   "ementa": "Dispõe sobre adoção; altera as Leis nºs 8.069, de 13 de julho de 1990 - Estatuto da Criança e do Adolescente, 8.560, de 29 de dezembro de 1992; revoga dispositivos da Lei nº 10.406, de 10 de janeiro de 2002 - Código Civil, e da Consolidação das Leis do Trabalho - CLT, aprovada pelo Decreto- Lei nº 5.452, de ;1º de maio de 1943; e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-7209": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "7209"
+   },
+   "id_fonte": "549085",
+   "nome_oficial": "Lei nº 7.209 de 11/07/1984",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1984-07-11;7209",
+   "ementa": "Altera dispositivos do Decreto-lei nº 2.848, de 7 de dezembro de 1940 - Código Penal, e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LC-147": {
+   "consulta": {
+    "tipo": "lc",
+    "numero": "147"
+   },
+   "id_fonte": "572902",
+   "nome_oficial": "Lei Complementar nº 147 de 07/08/2014",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2014-08-07;147",
+   "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006, e as Leis nºs 5.889, de 8 de junho de 1973, 11.101, de 9 de fevereiro de 2005, 9.099, de 26 de setembro de 1995, 11.598, de 3 de dezembro de 2007, 8.934, de 18 de novembro de 1994, 10.406, de 10 de janeiro de 2002, e 8.666, de 21 de junho de 1993; e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-14071": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "14071"
+   },
+   "id_fonte": "32865511",
+   "nome_oficial": "Lei nº 14.071 de 13/10/2020",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2020-10-13;14071",
+   "ementa": "Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para modificar a composição do Conselho Nacional de Trânsito e ampliar o prazo de validade das habilitações; e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 1,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2020-10-13",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 1
+    },
+    "tipos_item": {
+     "Veto": 1
+    }
+   }
+  },
+  "BR-EC-45": {
+   "consulta": {
+    "tipo": "ec",
+    "numero": "45"
+   },
+   "id_fonte": "540648",
+   "nome_oficial": "Emenda Constitucional nº 45 de 08/12/2004",
+   "apelidos_oficiais": [
+    "PEC DA REFORMA DO JUDICIÁRIO"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:emenda.constitucional:2004-12-08;45",
+   "ementa": "Altera dispositivos dos arts. 5º, 36, 52, 92, 93, 95, 98, 99, 102, 103, 104, 105, 107, 109, 111, 112, 114, 115, 125, 126, 127, 128, 129, 134 e 168 da Constituição Federal, e acrescenta os arts. 103-A, 103-B, 111-A e 130-A, e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 3,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2023-09-11",
+    "tipos_relacao": {
+     "Declaração de Constitucionalidade": 2,
+     "Declaração de Legislação Correlata": 1
+    },
+    "tipos_item": {
+     "Dispositivo com Parte de Texto Declarado Constitucional": 2
+    }
+   }
+  },
+  "BR-LEI-14423": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "14423"
+   },
+   "id_fonte": "36111502",
+   "nome_oficial": "Lei nº 14.423 de 22/07/2022",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2022-07-22;14423",
+   "ementa": "Altera a Lei nº 10.741, de 1º de outubro de 2003, para substituir, em toda a Lei, as expressões \"idoso\" e \"idosos\" pelas expressões \"pessoa idosa\" e \"pessoas idosas\", respectivamente.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LC-214": {
+   "consulta": {
+    "tipo": "lc",
+    "numero": "214"
+   },
+   "id_fonte": "40180341",
+   "nome_oficial": "Lei Complementar nº 214 de 16/01/2025",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2025-01-16;214",
+   "ementa": "Institui o Imposto sobre Bens e Serviços (IBS), a Contribuição Social sobre Bens e Serviços (CBS) e o Imposto Seletivo (IS); cria o Comitê Gestor do IBS e altera a legislação tributária.",
+   "relacoes": {
+    "n_relacoes": 10,
+    "dispositivos_alterados": 203,
+    "dispositivos_revogados": 37,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-12-15",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 4,
+     "Declaração de Legislação Correlata": 4,
+     "Declaração de Regulamentação Permanente de Norma": 1,
+     "Declaração de Delegação de Competência": 1
+    },
+    "tipos_item": {
+     "Acréscimo": 120,
+     "Alteração": 81,
+     "Revogação": 37,
+     "Veto": 36,
+     "Alteração Vetada": 6,
+     "Acréscimo Vetado": 5,
+     "Supressão": 5,
+     "Renumeração": 2,
+     "Ressalva": 2,
+     "Veto de Parte do Texto": 1,
+     "Dispositivo com Competência Delegada": 1,
+     "Dispositivo Correlato": 1
+    }
+   }
+  },
+  "BR-LEI-6514": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "6514"
+   },
+   "id_fonte": "548390",
+   "nome_oficial": "Lei nº 6.514 de 22/12/1977",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1977-12-22;6514",
+   "ementa": "Altera o Capítulo V do Título II da Consolidação das Leis do Trabalho, relativo à segurança e medicina do trabalho, e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-14599": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "14599"
+   },
+   "id_fonte": "37200327",
+   "nome_oficial": "Lei nº 14.599 de 19/06/2023",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2023-06-19;14599",
+   "ementa": "Posterga a exigência do exame toxicológico periódico para obtenção e renovação da Carteira Nacional de Habilitação; e altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), a Lei nº 11.442, de 5 de janeiro de 2007, para dispor sobre seguro de cargas, e a Lei nº 11.539, de 8 de novembro de 2007, para dispor sobre a carreira de Analista de Infraestrutura e o cargo isolado de Especialista em Infraestrutura Sênior.",
+   "relacoes": {
+    "n_relacoes": 1,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2023-06-19",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 1
+    },
+    "tipos_item": {
+     "Veto": 1
+    }
+   }
+  },
+  "BR-DL-8737": {
+   "consulta": {
+    "tipo": "dl",
+    "numero": "8737"
+   },
+   "id_fonte": "533773",
+   "nome_oficial": "Decreto-Lei nº 8.737 de 19/01/1946",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1946-01-19;8737",
+   "ementa": "Altera disposições da Consolidação das Leis do Trabalho, referentes à   Justiça do Trabalho, e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 4,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "1946-04-12",
+    "tipos_relacao": {
+     "Declaração de Legislação Correlata": 4
+    },
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-6386": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "6386"
+   },
+   "id_fonte": "548262",
+   "nome_oficial": "Lei nº 6.386 de 09/12/1976",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1976-12-09;6386",
+   "ementa": "Altera dispositivos da Consolidação das Leis do Trabalho e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LC-155": {
+   "consulta": {
+    "tipo": "lc",
+    "numero": "155"
+   },
+   "id_fonte": "572910",
+   "nome_oficial": "Lei Complementar nº 155 de 27/10/2016",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2016-10-27;155",
+   "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006, para reorganizar e simplificar a metodologia de apuração do imposto devido por optantes pelo Simples Nacional; altera as Leis nºs 9.613, de 3 de março de 1998, 12.512, de 14 de outubro de 2011, e 7.998, de 11 de janeiro de 1990; e revoga dispositivo da Lei nº 8.212, de 24 de julho de 1991.",
+   "relacoes": {
+    "n_relacoes": 2,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2018-04-06",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 1,
+     "Declaração de Novo Tratamento Permanente da Matéria": 1
+    },
+    "tipos_item": {
+     "Veto": 4,
+     "Com Novo Tratamento da Matéria": 1
+    }
+   }
+  },
+  "BR-LEI-13281": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "13281"
+   },
+   "id_fonte": "602506",
+   "nome_oficial": "Lei nº 13.281 de 04/05/2016",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2016-05-04;13281",
+   "ementa": "Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), e a Lei nº 13.146, de 6 de julho de 2015.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-12403": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "12403"
+   },
+   "id_fonte": "585400",
+   "nome_oficial": "Lei nº 12.403 de 04/05/2011",
+   "apelidos_oficiais": [
+    "Lei das Prisões (2011)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2011-05-04;12403",
+   "ementa": "Altera dispositivos do Decreto-Lei nº 3.689, de 3 de outubro de 1941 - Código de Processo Penal, relativos à prisão processual, fiança, liberdade provisória, demais medidas cautelares, e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-13103": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "13103"
+   },
+   "id_fonte": "584915",
+   "nome_oficial": "Lei nº 13.103 de 02/03/2015",
+   "apelidos_oficiais": [
+    "Lei do Caminhoneiro (2015)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-02;13103",
+   "ementa": "Dispõe sobre o exercício da profissão de motorista; altera a Consolidação das Leis do Trabalho - CLT, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, e as Leis nºs 9.503, de 23 de setembro de 1997 - Código de Trânsito Brasileiro, e 11.442, de 5 de janeiro de 2007 (empresas e transportadores autônomos de carga), para disciplinar a jornada de trabalho e o tempo de direção do motorista profissional; altera a Lei nº 7.408, de 25 de novembro de 1985; revoga dispositivos da Lei nº 12.619, de 30 de abril de 2012; e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 4,
+    "dispositivos_alterados": 5,
+    "dispositivos_revogados": 1,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-08-05",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 2,
+     "Declaração de Regulamentação Permanente de Norma": 1,
+     "Declaração de Alteração Provisória": 1
+    },
+    "tipos_item": {
+     "Acréscimo Vetado": 10,
+     "Regulamentado": 6,
+     "Alteração": 3,
+     "Renumeração": 1,
+     "Acréscimo": 1,
+     "Alteração Vetada": 1,
+     "Revogação": 1
+    }
+   }
+  },
+  "BR-LEI-11719": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "11719"
+   },
+   "id_fonte": "582141",
+   "nome_oficial": "Lei nº 11.719 de 20/06/2008",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2008-06-20;11719",
+   "ementa": "Altera dispositivos do Decreto-Lei nº 3.689, de 3 de outubro de 1941 - Código de Processo Penal, relativos à suspensão do processo, emendatio libelli, mutatio libelli e aos procedimentos.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-EC-19": {
+   "consulta": {
+    "tipo": "ec",
+    "numero": "19"
+   },
+   "situacao_fonte": "ambigua_sem_ano",
+   "n_resultados": 3
+  },
+  "BR-LC-236": {
+   "consulta": {
+    "tipo": "lc",
+    "numero": "236"
+   },
+   "id_fonte": "43756276",
+   "nome_oficial": "Lei Complementar nº 236 de 04/09/2026",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei.complementar:2026-09-04;236",
+   "ementa": "Altera a Lei nº 5.172, de 25 de outubro de 1966 (Código Tributário Nacional), para dispor sobre normas gerais para solução de controvérsias, consensualidade e processo administrativo em matéria tributária e aduaneira, e revoga dispositivo da Lei nº 9.430, de 27 de dezembro de 1996.",
+   "relacoes": {
+    "n_relacoes": 1,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-09-04",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 1
+    },
+    "tipos_item": {
+     "Veto": 1
+    }
+   }
+  },
+  "BR-LEI-13964": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "13964"
+   },
+   "id_fonte": "31865675",
+   "nome_oficial": "Lei nº 13.964 de 24/12/2019",
+   "apelidos_oficiais": [
+    "Lei Anticrime (2019)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2019-12-24;13964",
+   "ementa": "Aperfeiçoa a legislação penal e processual penal.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-EC-103": {
+   "consulta": {
+    "tipo": "ec",
+    "numero": "103"
+   },
+   "id_fonte": "31727296",
+   "nome_oficial": "Emenda Constitucional nº 103 de 12/11/2019",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:emenda.constitucional:2019-11-12;103",
+   "ementa": "Altera o sistema de previdência social e estabelece regras de transição e disposições transitórias.",
+   "relacoes": {
+    "n_relacoes": 2,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-10-29",
+    "tipos_relacao": {
+     "Declaração de Legislação Correlata": 1,
+     "Declaração de Constitucionalidade": 1
+    },
+    "tipos_item": {
+     "Dispositivo Correlato": 1,
+     "Dispositivo Declarado Constitucional": 1
+    }
+   }
+  },
+  "BR-EC-136": {
+   "consulta": {
+    "tipo": "ec",
+    "numero": "136"
+   },
+   "id_fonte": "41412162",
+   "nome_oficial": "Emenda Constitucional nº 136 de 09/09/2025",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:emenda.constitucional:2025-09-09;136",
+   "ementa": "Altera a Constituição Federal, o Ato das Disposições Constitucionais Transitórias e a Emenda Constitucional nº 113, de 8 de dezembro de 2021, a fim de instituir limite para o pagamento de precatórios pelos Estados, pelo Distrito Federal e pelos Municípios e de estipular novo prazo de parcelamento especial de débitos dos Estados, dos Municípios e do Distrito Federal com seus regimes próprios de previdência social e dos Municípios com o Regime Geral de Previdência Social; e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 1,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-07-23",
+    "tipos_relacao": {
+     "Declaração de Legislação Correlata": 1
+    },
+    "tipos_item": {
+     "Dispositivo Correlato": 1
+    }
+   }
+  },
+  "BR-DL-1535": {
+   "consulta": {
+    "tipo": "dl",
+    "numero": "1535"
+   },
+   "situacao_fonte": "ambigua_sem_ano",
+   "n_resultados": 2
+  },
+  "BR-EC-109": {
+   "consulta": {
+    "tipo": "ec",
+    "numero": "109"
+   },
+   "id_fonte": "33324315",
+   "nome_oficial": "Emenda Constitucional nº 109 de 15/03/2021",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:emenda.constitucional:2021-03-15;109",
+   "ementa": "Altera os arts. 29-A, 37, 49, 84, 163, 165, 167, 168 e 169 da Constituição Federal e os arts. 101 e 109 do Ato das Disposições Constitucionais Transitórias; acrescenta à Constituição Federal os arts. 164-A, 167-A, 167-B, 167-C, 167-D, 167-E, 167-F e 167-G; revoga dispositivos do Ato das Disposições Constitucionais Transitórias e institui regras transitórias sobre redução de benefícios tributários; desvincula parcialmente o superávit financeiro de fundos públicos; e suspende condicionalidades para realização de despesas com concessão de auxílio emergencial residual para enfrentar as consequências sociais e econômicas da pandemia da Covid-19.",
+   "relacoes": {
+    "n_relacoes": 2,
+    "dispositivos_alterados": 5,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2022-12-22",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 2
+    },
+    "tipos_item": {
+     "Alteração": 3,
+     "Acréscimo": 2
+    }
+   }
+  },
+  "BR-LEI-13509": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "13509"
+   },
+   "id_fonte": "26288660",
+   "nome_oficial": "Lei nº 13.509 de 22/11/2017",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2017-11-22;13509",
+   "ementa": "Dispõe sobre adoção e altera a Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), a Consolidação das Leis do Trabalho (CLT), aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, e a Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil).",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-EC-62": {
+   "consulta": {
+    "tipo": "ec",
+    "numero": "62"
+   },
+   "id_fonte": "540665",
+   "nome_oficial": "Emenda Constitucional nº 62 de 09/12/2009",
+   "apelidos_oficiais": [],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:emenda.constitucional:2009-12-09;62",
+   "ementa": "Altera o art. 100 da Constituição Federal e acrescenta o art. 97 ao Ato das Disposições Constitucionais Transitórias, instituindo regime especial de pagamento de precatórios pelos Estados, Distrito Federal e Municípios.",
+   "relacoes": {
+    "n_relacoes": 0,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 0,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": null,
+    "tipos_relacao": {},
+    "tipos_item": {}
+   }
+  },
+  "BR-LEI-12619": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "12619"
+   },
+   "id_fonte": "589542",
+   "nome_oficial": "Lei nº 12.619 de 30/04/2012",
+   "apelidos_oficiais": [
+    "Lei do Descanso para Motoristas (2012)",
+    "Lei do Caminhoneiro (2012)",
+    "Estatuto do Motorista (2012)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2012-04-30;12619",
+   "ementa": "Dispõe sobre o exercício da profissão de motorista; altera a Consolidação das Leis do Trabalho - CLT, aprovada pelo Decreto- Lei nº 5.452, de 1º de maio de 1943, e as Leis nºs 9.503, de 23 de setembro de 1997, 10.233, de 5 de junho de 2001, 11.079, de 30 de dezembro de 2004, e 12.023, de 27 de agosto de 2009, para regular e disciplinar a jornada de trabalho e o tempo de direção do motorista profissional; e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 2,
+    "dispositivos_alterados": 0,
+    "dispositivos_revogados": 3,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2015-04-16",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 1,
+     "Declaração de Legislação Correlata": 1
+    },
+    "tipos_item": {
+     "Revogação": 3
+    }
+   }
+  },
+  "BR-LEI-14133": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "14133"
+   },
+   "id_fonte": "33382036",
+   "nome_oficial": "Lei nº 14.133 de 01/04/2021",
+   "apelidos_oficiais": [
+    "Lei de Licitações e Contratos (2021)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2021-04-01;14133",
+   "ementa": "Lei de Licitações e Contratos Administrativos.",
+   "relacoes": {
+    "n_relacoes": 30,
+    "dispositivos_alterados": 44,
+    "dispositivos_revogados": 1,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-07-20",
+    "tipos_relacao": {
+     "Declaração de Alteração Permanente": 13,
+     "Declaração de Legislação Correlata": 13,
+     "Declaração de Alteração Provisória": 3,
+     "Declaração de Ressalva Permanente da Norma no todo": 1
+    },
+    "tipos_item": {
+     "Dispositivo Correlato": 38,
+     "Acréscimo": 34,
+     "Veto": 27,
+     "Ressalva": 19,
+     "Acréscimo Vetado": 13,
+     "Alteração": 9,
+     "Alteração Vetada": 3,
+     "Revogação": 1,
+     "Renumeração": 1
+    }
+   }
+  },
+  "BR-LEI-8666": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "8666"
+   },
+   "id_fonte": "550542",
+   "nome_oficial": "Lei nº 8.666 de 21/06/1993",
+   "apelidos_oficiais": [
+    "Lei de Licitações e Contratos (1993)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1993-06-21;8666",
+   "ementa": "Regulamenta o art. 37, inciso XXI, da Constituição Federal, institui normas para licitações e contratos da Administração Pública e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 159,
+    "dispositivos_alterados": 251,
+    "dispositivos_revogados": 47,
+    "revogacao_total_registrada": [
+     {
+      "por": "Lei nº 14.133 de 01/04/2021",
+      "tipo": "Declaração de Revogação Permanente da Norma no Todo"
+     }
+    ],
+    "ultima_relacao_em": "2024-09-20",
+    "tipos_relacao": {
+     "Declaração de Alteração Provisória": 57,
+     "Declaração de Legislação Correlata": 38,
+     "Declaração de Alteração Permanente": 38,
+     "Declaração de Regulamentação Permanente de Norma": 18,
+     "Declaração de Ressalva Permanente da Norma no todo": 4,
+     "Declaração de Ressalva Provisória da Norma no Todo": 2,
+     "Declaração de Novo Tratamento Permanente da Matéria": 1,
+     "Declaração de Revogação Permanente da Norma no Todo": 1
+    },
+    "tipos_item": {
+     "Alteração": 222,
+     "Revogação": 38,
+     "Acréscimo": 29,
+     "Regulamentado": 25,
+     "Ressalva": 24,
+     "Dispositivo Correlato": 15,
+     "Encerramento de Vigência": 9,
+     "Com Novo Tratamento da Matéria": 3,
+     "Supressão": 1,
+     "Acréscimo Vetado": 1,
+     "Declaração de Interpretação conforme a Constituição": 1
+    }
+   }
+  },
+  "BR-LEI-8112": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "8112"
+   },
+   "id_fonte": "549988",
+   "nome_oficial": "Lei nº 8.112 de 11/12/1990",
+   "apelidos_oficiais": [
+    "Estatuto do Servidor Público Federal (1990)",
+    "Regime Jurídico Único dos Servidores Públicos Civis da União (1990) (RJU)",
+    "Lei dos Servidores Públicos (1990)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-12-11;8112",
+   "ementa": "Dispõe sobre o Regime Jurídico dos Servidores Públicos Civis da União, das autarquias e das fundações públicas federais",
+   "relacoes": {
+    "n_relacoes": 289,
+    "dispositivos_alterados": 2078,
+    "dispositivos_revogados": 364,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-09-23",
+    "tipos_relacao": {
+     "Declaração de Alteração Provisória": 174,
+     "Declaração de Alteração Permanente": 44,
+     "Declaração de Regulamentação Permanente de Norma": 36,
+     "Declaração de Legislação Correlata": 29,
+     "Declaração de Regulamentação Provisória de Norma": 3,
+     "Declaração de Constitucionalidade": 2,
+     "Declaração de Delegação de Competência": 1
+    },
+    "tipos_item": {
+     "Alteração": 1418,
+     "Acréscimo": 659,
+     "Revogação": 356,
+     "Regulamentado": 52,
+     "Dispositivo Correlato": 42,
+     "Ressalva": 42,
+     "Revogação de Parte do Texto": 6,
+     "Regulamentado Provisoriamente": 5,
+     "Dispositivo Declarado Constitucional": 4,
+     "Encerramento de Vigência": 2,
+     "Suspensão": 2,
+     "Alteração Vetada": 2,
+     "Dispositivo com Competência Delegada": 2,
+     "Revogação Vetada": 2,
+     "Declaração de Inconstitucionalidade Parcial sem Redução do Texto": 2,
+     "Renumeração": 1,
+     "Supressão": 1,
+     "Acréscimo Vetado": 1,
+     "Declaração de Inconstitucionalidade": 1,
+     "Declaração de Interpretação conforme a Constituição": 1
+    }
+   }
+  },
+  "BR-LEI-8429": {
+   "consulta": {
+    "tipo": "lei",
+    "numero": "8429"
+   },
+   "id_fonte": "550305",
+   "nome_oficial": "Lei nº 8.429 de 02/06/1992",
+   "apelidos_oficiais": [
+    "Lei do Enriquecimento Ilícito (1992)",
+    "Lei do Colarinho Branco (1992)",
+    "Lei da Improbidade Administrativa (LIA) (1992)"
+   ],
+   "url_oficial": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1992-06-02;8429",
+   "ementa": "Dispõe sobre as sanções aplicáveis em virtude da prática de atos de improbidade administrativa, de que trata o § 4º do art. 37 da Constituição Federal; e dá outras providências.",
+   "relacoes": {
+    "n_relacoes": 66,
+    "dispositivos_alterados": 106,
+    "dispositivos_revogados": 29,
+    "revogacao_total_registrada": [],
+    "ultima_relacao_em": "2026-07-01",
+    "tipos_relacao": {
+     "Declaração de Alteração Provisória": 42,
+     "Declaração de Alteração Permanente": 14,
+     "Declaração de Constitucionalidade": 4,
+     "Declaração de Regulamentação Permanente de Norma": 3,
+     "Declaração de Legislação Correlata": 3
+    },
+    "tipos_item": {
+     "Alteração": 72,
+     "Acréscimo": 34,
+     "Revogação": 29,
+     "Dispositivo Declarado Constitucional": 13,
+     "Declaração de Inconstitucionalidade Parcial sem Redução do Texto": 12,
+     "Acréscimo Vetado": 10,
+     "Declaração de Inconstitucionalidade de Parte do Texto": 4,
+     "Regulamentado": 3,
+     "Dispositivo Correlato": 1,
+     "Supressão": 1
+    }
+   }
+  }
+ }
+}

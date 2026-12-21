@@ -1,0 +1,346 @@
+{
+ "perguntas_avaliadas": 27,
+ "split": "dev",
+ "baseline": "A",
+ "bootstrap": "pareado por pergunta, 10000 reamostragens, semente 20261221",
+ "sistemas": {
+  "A": {
+   "MRR@10": {
+    "media": 0.674,
+    "ic95": [
+     0.522,
+     0.816
+    ]
+   },
+   "R@10": {
+    "media": 0.907,
+    "ic95": [
+     0.796,
+     1.0
+    ]
+   },
+   "nDCG@10": {
+    "media": 0.731,
+    "ic95": [
+     0.601,
+     0.85
+    ]
+   }
+  },
+  "C_minilm": {
+   "MRR@10": {
+    "media": 0.639,
+    "ic95": [
+     0.511,
+     0.77
+    ]
+   },
+   "MRR@10_menos_A": {
+    "media": -0.035,
+    "ic95": [
+     -0.18,
+     0.1
+    ],
+    "melhora_em": 8,
+    "piora_em": 7
+   },
+   "R@10": {
+    "media": 0.963,
+    "ic95": [
+     0.889,
+     1.0
+    ]
+   },
+   "R@10_menos_A": {
+    "media": 0.056,
+    "ic95": [
+     0.0,
+     0.148
+    ],
+    "melhora_em": 2,
+    "piora_em": 0
+   },
+   "nDCG@10": {
+    "media": 0.719,
+    "ic95": [
+     0.612,
+     0.823
+    ]
+   },
+   "nDCG@10_menos_A": {
+    "media": -0.012,
+    "ic95": [
+     -0.129,
+     0.099
+    ],
+    "melhora_em": 8,
+    "piora_em": 7
+   }
+  },
+  "B_minilm": {
+   "MRR@10": {
+    "media": 0.45,
+    "ic95": [
+     0.292,
+     0.605
+    ]
+   },
+   "MRR@10_menos_A": {
+    "media": -0.225,
+    "ic95": [
+     -0.413,
+     -0.032
+    ],
+    "melhora_em": 7,
+    "piora_em": 12
+   },
+   "R@10": {
+    "media": 0.741,
+    "ic95": [
+     0.556,
+     0.889
+    ]
+   },
+   "R@10_menos_A": {
+    "media": -0.167,
+    "ic95": [
+     -0.352,
+     0.019
+    ],
+    "melhora_em": 2,
+    "piora_em": 6
+   },
+   "nDCG@10": {
+    "media": 0.519,
+    "ic95": [
+     0.366,
+     0.667
+    ]
+   },
+   "nDCG@10_menos_A": {
+    "media": -0.212,
+    "ic95": [
+     -0.388,
+     -0.043
+    ],
+    "melhora_em": 7,
+    "piora_em": 12
+   }
+  },
+  "D0-A": {
+   "MRR@10": {
+    "media": 0.668,
+    "ic95": [
+     0.518,
+     0.812
+    ]
+   },
+   "MRR@10_menos_A": {
+    "media": -0.006,
+    "ic95": [
+     -0.019,
+     0.0
+    ],
+    "melhora_em": 0,
+    "piora_em": 1
+   },
+   "R@10": {
+    "media": 0.907,
+    "ic95": [
+     0.796,
+     1.0
+    ]
+   },
+   "R@10_menos_A": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "melhora_em": 0,
+    "piora_em": 0
+   },
+   "nDCG@10": {
+    "media": 0.726,
+    "ic95": [
+     0.594,
+     0.849
+    ]
+   },
+   "nDCG@10_menos_A": {
+    "media": -0.005,
+    "ic95": [
+     -0.015,
+     0.0
+    ],
+    "melhora_em": 0,
+    "piora_em": 1
+   }
+  },
+  "D0-C_minilm": {
+   "MRR@10": {
+    "media": 0.636,
+    "ic95": [
+     0.506,
+     0.767
+    ]
+   },
+   "MRR@10_menos_A": {
+    "media": -0.038,
+    "ic95": [
+     -0.183,
+     0.102
+    ],
+    "melhora_em": 8,
+    "piora_em": 7
+   },
+   "R@10": {
+    "media": 0.963,
+    "ic95": [
+     0.889,
+     1.0
+    ]
+   },
+   "R@10_menos_A": {
+    "media": 0.056,
+    "ic95": [
+     0.0,
+     0.148
+    ],
+    "melhora_em": 2,
+    "piora_em": 0
+   },
+   "nDCG@10": {
+    "media": 0.717,
+    "ic95": [
+     0.607,
+     0.82
+    ]
+   },
+   "nDCG@10_menos_A": {
+    "media": -0.014,
+    "ic95": [
+     -0.13,
+     0.097
+    ],
+    "melhora_em": 8,
+    "piora_em": 7
+   }
+  },
+  "DL0-A": {
+   "MRR@10": {
+    "media": 0.681,
+    "ic95": [
+     0.534,
+     0.817
+    ]
+   },
+   "MRR@10_menos_A": {
+    "media": 0.006,
+    "ic95": [
+     -0.019,
+     0.037
+    ],
+    "melhora_em": 1,
+    "piora_em": 1
+   },
+   "R@10": {
+    "media": 0.944,
+    "ic95": [
+     0.852,
+     1.0
+    ]
+   },
+   "R@10_menos_A": {
+    "media": 0.037,
+    "ic95": [
+     0.0,
+     0.111
+    ],
+    "melhora_em": 1,
+    "piora_em": 0
+   },
+   "nDCG@10": {
+    "media": 0.745,
+    "ic95": [
+     0.626,
+     0.856
+    ]
+   },
+   "nDCG@10_menos_A": {
+    "media": 0.014,
+    "ic95": [
+     -0.015,
+     0.056
+    ],
+    "melhora_em": 1,
+    "piora_em": 1
+   }
+  }
+ },
+ "mrr_por_categoria": {
+  "legislacao_municipal": {
+   "n": 4,
+   "A": 1.0,
+   "C_minilm": 0.875,
+   "B_minilm": 0.833,
+   "D0-A": 1.0,
+   "D0-C_minilm": 0.875,
+   "DL0-A": 1.0
+  },
+  "legislacao_estadual": {
+   "n": 4,
+   "A": 0.675,
+   "C_minilm": 0.75,
+   "B_minilm": 0.833,
+   "D0-A": 0.675,
+   "D0-C_minilm": 0.75,
+   "DL0-A": 0.675
+  },
+  "legislacao_federal": {
+   "n": 7,
+   "A": 0.494,
+   "C_minilm": 0.512,
+   "B_minilm": 0.393,
+   "D0-A": 0.494,
+   "D0-C_minilm": 0.512,
+   "DL0-A": 0.542
+  },
+  "sumulas_precedentes": {
+   "n": 5,
+   "A": 1.0,
+   "C_minilm": 0.519,
+   "B_minilm": 0.1,
+   "D0-A": 1.0,
+   "D0-C_minilm": 0.519,
+   "DL0-A": 1.0
+  },
+  "multiplas_jurisdicoes": {
+   "n": 2,
+   "A": 0.225,
+   "C_minilm": 0.75,
+   "B_minilm": 0.625,
+   "D0-A": 0.225,
+   "D0-C_minilm": 0.75,
+   "DL0-A": 0.225
+  },
+  "premissa_incorreta": {
+   "n": 2,
+   "A": 0.3,
+   "C_minilm": 0.375,
+   "B_minilm": 0.188,
+   "D0-A": 0.3,
+   "D0-C_minilm": 0.375,
+   "DL0-A": 0.3
+  },
+  "alteracoes_legislativas": {
+   "n": 3,
+   "A": 0.667,
+   "C_minilm": 0.778,
+   "B_minilm": 0.2,
+   "D0-A": 0.611,
+   "D0-C_minilm": 0.75,
+   "DL0-A": 0.611
+  }
+ }
+}
