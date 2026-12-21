@@ -319,6 +319,9 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
                 hits = e.directed.search(body.pergunta, k=10, esferas=esf)
                 r = answer(e.corpus, body.pergunta, hits, gate=e.gate, min_cov=MIN_COV, top_n=4)
                 fontes = [_fonte_unidade(e.corpus, c["unit_id"], f"E{i}", c["avisos"]) for i, c in enumerate(r["citacoes"], 1)]
+                for x in fontes:
+                    if x:
+                        x["direto"] = x["unit_id"] in e.directed.last.diretos
                 return {"modo": "trechos", "abstem": r["abstem"], "motivo_abstencao": r["motivo_abstencao"], "resposta": None, "fontes": [x for x in fontes if x],
                         "referencias_consultadas": _referencias(r["status_referencias"]), "validacao": None, "avisos": [], "limitacoes": [r["aviso"]],
                         "categoria_abstencao": _categoria(r["status_referencias"], r["motivo_abstencao"], False) if r["abstem"] else None,

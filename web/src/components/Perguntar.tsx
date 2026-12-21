@@ -1,0 +1,140 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { api, mensagemDeErro } from "@/lib/api";
+import * as hist from "@/lib/history";
+import type { Esfera, Resposta, StatusApi } from "@/lib/types";
+import { Feedback } from "./Feedback";
+import { FiltroEsferas } from "./FiltroEsferas";
+import { RespostaView } from "./RespostaView";
+
+const EXEMPLOS = ["O que diz o art. 5º da Constituição Federal?", "Súmula 528 do STJ", "Direitos do consumidor no Código de Defesa do Consumidor"];
+
+export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: Esfera[] } }) {
+  const [texto, setTexto] = useState(inicial?.consulta ?? "");
+  const [esferas, setEsferas] = useState<Esfera[]>(inicial?.esferas ?? []);
+  const [modo, setModo] = useState<"agente" | "trechos">("agente");
+  const [status, setStatus] = useState<StatusApi | null>(null);
+  const [falhaStatus, setFalhaStatus] = useState<string | null>(null);
+  const [carregando, setCarregando] = useState(false);
+  const [seg, setSeg] = useState(0);
+  const [resp, setResp] = useState<Resposta | null>(null);
+  const [consultaFeita, setConsultaFeita] = useState("");
+  const [erro, setErro] = useState<string | null>(null);
+  const ctl = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const c = new AbortController();
+    api.status(c.signal).then(
+      (s) => {
+        setStatus(s);
+        if (!s.modelo.disponivel) setModo("trechos");
+      },
+      (e) => !(e instanceof DOMException) && setFalhaStatus(mensagemDeErro(e)),
+    );
+    return () => c.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!carregando) return;
+    setSeg(0);
+    const t = setInterval(() => setSeg((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [carregando]);
+
+  const modeloOk = status?.modelo.disponivel === true;
+
+  async function enviar(e: React.FormEvent) {
+    e.preventDefault();
+    const q = texto.trim();
+    if (q.length < 2 || carregando) return;
+    setErro(null);
+    setResp(null);
+    setCarregando(true);
+    setConsultaFeita(q);
+    ctl.current = new AbortController();
+    try {
+      const r = await api.perguntar(q, esferas, modo, ctl.current.signal);
+      setResp(r);
+      hist.adicionar({
+        tipo: "pergunta", consulta: q, esferas, modo: r.modo, abstem: r.abstem, resposta: r.resposta, motivo: r.motivo_abstencao,
+        fontes: r.fontes.map((f) => ({ unit_id: f.unit_id, rotulo: f.rotulo, norma: f.norma })),
+      });
+    } catch (err) {
+      setErro(mensagemDeErro(err));
+    } finally {
+      setCarregando(false);
+    }
+  }
+
+  return (
+    <div>
+      <h1>Pergunte ao acervo</h1>
+      <p className="muted">
+        Respostas vêm de leis, súmulas e normas do acervo local, sempre com a fonte. Não é parecer jurídico.
+      </p>
+      {falhaStatus && <p role="alert" className="caixa critico">{falhaStatus}</p>}
+      {status && !modeloOk && (
+        <p role="status" className="caixa atencao">
+          O modelo de linguagem local não está disponível agora. Você ainda pode usar o modo “Só trechos do acervo”, que não precisa dele.
+        </p>
+      )}
+
+      <form onSubmit={enviar} className="cartao" aria-describedby="ajuda-form">
+        <label htmlFor="pergunta">Sua pergunta</label>
+        <textarea id="pergunta" value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={500} required aria-describedby="contador ajuda-form" />
+        <div id="contador" className="contador" aria-live="off">{texto.length}/500</div>
+        <p id="ajuda-form" className="muted pequeno">
+          Não digite dados pessoais de terceiros nem documentos sigilosos. A consulta é processada neste computador.
+        </p>
+        <div className="exemplos" aria-label="Exemplos">
+          {EXEMPLOS.map((x) => (
+            <button type="button" key={x} onClick={() => setTexto(x)}>{x}</button>
+          ))}
+        </div>
+        <FiltroEsferas nome="esferas" valor={esferas} onChange={setEsferas} />
+        <fieldset>
+          <legend>Tipo de resposta</legend>
+          <div className="opcoes">
+            <label className="opcao">
+              <input type="radio" name="modo" checked={modo === "agente"} onChange={() => setModo("agente")} disabled={!modeloOk} />
+              Resposta escrita pela IA local (mais lenta)
+            </label>
+            <label className="opcao">
+              <input type="radio" name="modo" checked={modo === "trechos"} onChange={() => setModo("trechos")} />
+              Só trechos do acervo (rápido)
+            </label>
+          </div>
+          {modo === "agente" && <p className="muted pequeno" style={{ margin: 0 }}>O modelo roda só no processador deste computador. Nos testes da Fase 3 levou de 18 s (mediana) a 58 s (máximo).</p>}
+        </fieldset>
+        <div className="acoes">
+          <button type="submit" disabled={carregando || texto.trim().length < 2}>{carregando ? "Consultando…" : "Perguntar"}</button>
+          {carregando && (
+            <button type="button" className="secundario" onClick={() => ctl.current?.abort()}>Cancelar</button>
+          )}
+        </div>
+      </form>
+
+      <div aria-live="polite">
+        {carregando && (
+          <div className="cartao espera" role="status">
+            <span className="pulso" aria-hidden="true" />
+            <span>
+              {modo === "agente" ? "Procurando as fontes e gerando a resposta" : "Procurando no acervo"}… {seg} s
+              {modo === "agente" && seg > 20 && " (o modelo local é lento; ainda está trabalhando)"}
+            </span>
+          </div>
+        )}
+        {erro && <p role="alert" className="caixa critico">{erro}</p>}
+      </div>
+
+      {resp && (
+        <section aria-label="Resultado">
+          <RespostaView r={resp} />
+          {status?.feedback.gravavel && (
+            <Feedback unitIds={resp.fontes.map((f) => f.unit_id)} abstem={resp.abstem} modo={resp.modo} consulta={consultaFeita} respostaId={resp.resposta_id} />
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

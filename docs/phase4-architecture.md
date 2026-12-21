@@ -1,5 +1,7 @@
 # Fase 4: interface web (auditoria da API e arquitetura)
 
+> Este documento é a proposta feita **antes** de implementar. O que foi de fato construído, medido e o que falhou está em [`phase4-report.md`](phase4-report.md). Diferenças: a porta da interface é 3210 (a 3000 estava ocupada por outro processo), e o backend ganhou três regras novas no validador depois de testes com o modelo real.
+
 Data: 21/12/2026. Escopo: uso **local**, em `127.0.0.1`. Nenhum deploy público.
 
 ## 1. Auditoria dos endpoints existentes (antes da Fase 4)
@@ -27,7 +29,7 @@ Os endpoints antigos (`/health`, `/search`, `/answer`) continuam, marcados como 
 
 ```mermaid
 flowchart LR
-  B[Navegador<br/>localhost:3000] -->|mesma origem| N[Next.js<br/>páginas + /api proxy]
+  B[Navegador<br/>127.0.0.1:3210] -->|mesma origem| N[Next.js<br/>páginas + /api proxy]
   N -->|só caminhos permitidos<br/>127.0.0.1:8000| F[FastAPI<br/>justino.api]
   F --> D[Directed + FTS5<br/>SQLite somente leitura]
   F --> A[Agente RAG<br/>validador + abstenção]
@@ -39,7 +41,7 @@ flowchart LR
 Decisões:
 
 1. **FastAPI continua sendo o único dono do acervo.** O frontend não lê o banco, não importa código Python e não conhece o caminho do banco.
-2. **Proxy no Next.js (Route Handler com lista de caminhos permitidos)**, em vez de CORS. O navegador só fala com a própria origem; o FastAPI não precisa aceitar origens de navegador. O proxy tem tempo limite de 180 s (o modelo local é lento), limite de tamanho do corpo e erro claro quando o backend está fora do ar.
+2. **Proxy no Next.js (Route Handler com lista de caminhos permitidos)**, em vez de CORS. O navegador só fala com a própria origem; o FastAPI não precisa aceitar origens de navegador. O proxy tem tempo limite de 190 s (o modelo local é lento), limite de tamanho do corpo e erro claro quando o backend está fora do ar.
 3. **Histórico fica no navegador** (`localStorage`), com apagar um item, apagar tudo e pausar a gravação. O servidor não guarda histórico.
 4. **Feedback fica em um SQLite local separado** (`data/feedback.db`, ignorado pelo git), nunca no banco do acervo, que é aberto como somente leitura.
 5. **Nenhuma resposta simulada.** Se o modelo local não estiver disponível, a interface diz isso e oferece o modo "só trechos do acervo", que é real (recuperação, sem geração). Os testes automatizados usam um provedor falso apenas como ferramenta de teste, nunca no aplicativo.

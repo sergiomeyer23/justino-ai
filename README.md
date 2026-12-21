@@ -4,9 +4,11 @@
 
 Protótipo de pesquisa para **recuperar e citar** legislação (municipal, estadual, federal) e súmulas brasileiras, com avisos de vigência e capacidade de dizer "não encontrei". **Não é aconselhamento jurídico.** Toda saída deve ser conferida por profissional habilitado.
 
-## Estado (Fase 3, 21/12/2026)
+## Estado (Fase 4, 21/12/2026)
 
-**Não é validado juridicamente.** Não houve revisão de jurista nem conjunto de perguntas independente. Detalhes e ressalvas em [`docs/phase3-report.md`](docs/phase3-report.md).
+**Não é validado juridicamente.** Não houve revisão de jurista nem conjunto de perguntas independente. Detalhes e ressalvas em [`docs/phase3-report.md`](docs/phase3-report.md) e, para a interface, [`docs/phase4-report.md`](docs/phase4-report.md).
+
+- **Interface web local (Fase 4)**, em `web/` (Next.js + TypeScript) ligada à API real: conversa, pesquisa direta no acervo, fontes rastreáveis (cada citação abre o dispositivo), filtro por esfera, avisos de vigência e de documento incompleto, tratamento de abstenção, feedback, histórico no navegador e painel de diagnóstico. Aviso fixo de que o projeto é **experimental, sem validação jurídica**. **Sem indicador de confiança** (não há metodologia validada). Só para uso local, sem deploy.
 
 - Banco SQLite (245 normas, 10.237 unidades citáveis, 16.299 trechos), com FTS5 como linha de base.
 - **OCR** de PDFs digitalizados (Tesseract, português): texto nativo primeiro, confiança registrada, nenhuma correção automática. 181 documentos, 555 páginas, 0 falhas; 33 documentos pedem revisão humana.
@@ -29,17 +31,27 @@ O acervo precisa ser obtido das fontes oficiais (Planalto, STF, STJ, Assembleia 
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements-lock.txt && .venv/bin/pip install -e . --no-deps
-.venv/bin/python -m pytest -q                       # testes (dados sintéticos; o teste do dataset é pulado sem acervo)
+.venv/bin/python -m pytest -q                       # testes (dados sintéticos; o teste do banco real é pulado sem acervo)
 .venv/bin/python -m justino.ingest --data data --db data/justino.db     # com o acervo em data/
 .venv/bin/python -m justino.embed minilm            # opcional: vetores (≈10 min em 8 CPUs)
-JUSTINO_DB=data/justino.db .venv/bin/uvicorn justino.api:app --host 127.0.0.1 --port 8000   # API local, sem autenticação
 ```
+
+### Interface web (local)
+
+Requisitos: Python do passo acima, Node 22+, banco `data/justino.db` (acervo obtido por você). Para respostas escritas por IA, o [Ollama](https://ollama.com) local com um modelo (padrão `qwen2.5:1.5b`); sem ele a interface funciona no modo "só trechos".
+
+```bash
+scripts/run_local.sh                # API em 127.0.0.1:8000 + interface em http://127.0.0.1:3210
+JUSTINO_LLM=none scripts/run_local.sh   # sem modelo de linguagem
+```
+
+Variáveis: `JUSTINO_DB`, `JUSTINO_LLM` (`ollama:<modelo>` ou `none`), `JUSTINO_FEEDBACK_DB`, `JUSTINO_WEB_PORT`, `JUSTINO_API_PORT`. Em `web/`: `npm ci`, `npm test`, `npm run typecheck`, `npm audit`. Tudo escuta só em `127.0.0.1`; **não exponha na internet** (sem autenticação). Um exemplo de configuração está em `web/.env.example`.
 
 Avaliação: ver [`docs/environment.md`](docs/environment.md) e `eval/`.
 
 ## Documentação
 
-[`docs/phase3-report.md`](docs/phase3-report.md) (relatório da Fase 3) · [`docs/phase3-integrity-report.md`](docs/phase3-integrity-report.md) · [`docs/phase2-report.md`](docs/phase2-report.md) (relatório comparativo) · [`docs/phase2-evaluation-results.md`](docs/phase2-evaluation-results.md) (tabelas geradas) · [`docs/architecture-decisions.md`](docs/architecture-decisions.md) · [`docs/legal-sources-audit.md`](docs/legal-sources-audit.md) · [`docs/limitations.md`](docs/limitations.md) · [`docs/phase1-diagnosis.md`](docs/phase1-diagnosis.md) · [`docs/migration-report.md`](docs/migration-report.md)
+[`docs/phase4-report.md`](docs/phase4-report.md) (interface) · [`docs/phase4-architecture.md`](docs/phase4-architecture.md) · [`docs/phase3-report.md`](docs/phase3-report.md) (relatório da Fase 3) · [`docs/phase3-integrity-report.md`](docs/phase3-integrity-report.md) · [`docs/phase2-report.md`](docs/phase2-report.md) (relatório comparativo) · [`docs/phase2-evaluation-results.md`](docs/phase2-evaluation-results.md) (tabelas geradas) · [`docs/architecture-decisions.md`](docs/architecture-decisions.md) · [`docs/legal-sources-audit.md`](docs/legal-sources-audit.md) · [`docs/limitations.md`](docs/limitations.md) · [`docs/phase1-diagnosis.md`](docs/phase1-diagnosis.md) · [`docs/migration-report.md`](docs/migration-report.md)
 
 Licença: [Apache 2.0](LICENSE), **só para o código original** deste repositório. O acervo jurídico, as conversas e a personalidade do projeto original não são cobertos nem distribuídos (ver [`NOTICE`](NOTICE)).
 
@@ -69,6 +81,9 @@ Research prototype to **retrieve and cite** Brazilian legislation (municipal, st
 | source code, tests, scripts, DB schema, evaluation dataset and results, documentation, sanitized source inventory | the legal **texts** (recovered or supplementary), databases and vectors built from them, the original project's conversations and personality instructions, credentials, local paths |
 
 Obtain the corpus from the official sources and place it under `data/raw/` and `data/supplementary/`. See [`docs/source-inventory.json`](docs/source-inventory.json) for expected files and SHA-256 hashes.
+
+### Web interface (Phase 4)
+A local Next.js + TypeScript UI in `web/`, connected to the real FastAPI backend: chat, direct corpus search, traceable sources, sphere filters, validity/incomplete-document warnings, abstention handling, feedback, browser-local history and a diagnostics panel. It is **experimental and not legally validated**; it shows **no confidence score** (no validated methodology). Local only, no deployment; run `scripts/run_local.sh`. See `docs/phase4-report.md` (Portuguese).
 
 ### Run
 

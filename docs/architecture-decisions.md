@@ -65,5 +65,28 @@ O pedido indicou quatro livros. **O que foi efetivamente consultado:** as págin
 ## D14. Licença
 - Apache 2.0 só para o código original (`LICENSE`, `NOTICE`). Acervo, conversas e personalidade ficam fora do repositório.
 
-## D15. O que não foi decidido
-Servidor e deploy (não autorizado); frontend; qual modelo de linguagem usar (nenhum avaliado serve com segurança); escolha final entre A e C (sem diferença significativa); atualização dos seis textos federais possivelmente desatualizados.
+## D15. O que não foi decidido (estado ao fim da Fase 3)
+Servidor e deploy (não autorizado); frontend (resolvido na Fase 4, ver D16 a D22); qual modelo de linguagem usar (nenhum avaliado serve com segurança); escolha final entre A e C (sem diferença significativa); atualização dos seis textos federais possivelmente desatualizados.
+
+## D16. Interface em Next.js com proxy de mesma origem (Fase 4)
+- O navegador só fala com o Next.js; um Route Handler repassa para o FastAPI **só os caminhos de uma lista**, com limite de corpo (8 KB), tempo limite (190 s) e checagem de `Origin`. Sem CORS. O FastAPI continua sendo o único dono do acervo.
+- Porta 3210 (a 3000 estava ocupada). Dependências mínimas: Next, React, e para teste vitest e Testing Library.
+
+## D17. Estado por thread na API
+- A API original quebrava com requisições simultâneas (SQLite criado em uma thread, usado em outra). Agora cada thread do executor abre a sua conexão somente leitura, e só uma geração de modelo roda por vez (429 "ocupado" para a segunda).
+
+## D18. Nenhum indicador de confiança
+- Sem metodologia validada, a interface não mostra nota, porcentagem nem "grau de certeza". Mostra fatos: dispositivo, norma, classe de integridade, data da verificação, e o resultado das checagens de forma, rotuladas como "não medem correção jurídica".
+
+## D19. Nada simulado
+- Se o modelo local não está disponível, a interface diz isso e usa o modo "só trechos" (recuperação real). O provedor falso existe só nos testes.
+
+## D20. Histórico no navegador, feedback em banco separado
+- O servidor não guarda histórico. Feedback vai para `data/feedback.db` (fora do git), nunca no banco do acervo (somente leitura). O texto da pergunta só é gravado com consentimento explícito por envio.
+
+## D21. Três regras novas no validador, a partir de falhas reais
+- Teste com o modelo real mostrou: (1) o modelo copiou o exemplo de formato do prompt e foi **aprovado**; (2) respondeu a Súmula 528 usando o conteúdo da Súmula 422; (3) citou uma evidência que não sustentava a frase. Regras criadas: `copia_do_exemplo`, `nao_cita_unidade_pedida`, `citacao_sem_apoio_na_evidencia`. São regras de forma, criadas **depois** de ver as falhas; as métricas da Fase 3 não foram refeitas com elas.
+
+## D22. CSP estático com `unsafe-inline` em scripts
+- Next.js sem nonce por requisição exigiria renderização dinâmica de tudo. Escolhi o CSP estático e documentei a limitação 20 em `limitations.md`. Compensações: nenhum `innerHTML`/`dangerouslySetInnerHTML`, texto do acervo e do modelo sempre como texto, sem recursos externos.
+

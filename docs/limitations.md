@@ -28,3 +28,15 @@ Este sistema **recupera e cita texto**. Não dá parecer jurídico. Toda saída 
 11. **Conjunto independente de avaliação não existe ainda** (Seção 6 da missão). O kit está em `eval/independent/`, mas depende de voluntários e de um jurista. Até lá, as comparações entre abordagens usam as 100 perguntas históricas, escritas com acesso ao acervo.
 12. **Nenhuma abordagem diferente da lexical foi melhor de forma significativa** em linguagem natural; o benchmark estrutural (consulta por referência) mede só a cobertura do analisador.
 13. **Nomes populares** só para leis verificadas em fonte oficial; nomes ambíguos ("lei de licitações") não são resolvidos.
+
+## Interface web (Fase 4)
+
+14. **A interface não valida nada juridicamente.** Ela mostra o que o motor de recuperação e o validador produzem. Os avisos de "experimental" e "não substitui advogado" são fixos em todas as páginas.
+15. **Sem indicador de confiança, de propósito.** Não existe metodologia validada; os selos mostram fatos (presença, classe de integridade, data da verificação), não probabilidade de acerto.
+16. **O modo "resposta escrita pela IA local" descarta muita coisa.** Com `qwen2.5:1.5b`, as duas perguntas de teste da Fase 4 (Súmula 528 e art. 5º, X) foram descartadas pelo validador e a interface mostrou só os trechos. Isso é o comportamento seguro esperado, mas significa que o modelo atual **pouco ajuda**. O modo "só trechos" (recuperação, sem geração) é o que funciona melhor hoje.
+17. **As métricas da Fase 3 não foram refeitas** depois das três regras novas do validador (cópia do exemplo do prompt, resposta que não cita o dispositivo pedido, frase sem apoio no trecho citado). Os 71,3% de aprovação e 25,7% de abstenção indevida valem para o validador anterior. Essas regras tendem a descartar mais.
+18. **Uma consulta de modelo por vez.** A segunda recebe "ocupado" (429). Latência de 18 s a 58 s na CPU; a interface mostra o tempo e permite cancelar.
+19. **Histórico e feedback são locais.** Histórico no `localStorage` do navegador (pode ser pausado e apagado); feedback em `data/feedback.db`, fora do git. O texto da pergunta só é gravado no feedback se a pessoa marcar a opção. Nada tem criptografia: quem usa o computador pode ler.
+20. **Segurança de interface:** o CSP estático precisa de `'unsafe-inline'` em scripts (limitação do Next.js sem nonce por requisição); o restante (sem HTML injetado, cabeçalhos, lista de caminhos permitidos no proxy, verificação de origem e de host) reduz o risco, mas **não foi um teste de intrusão**. Só para uso local; não expor na internet.
+21. **Testes de navegador:** verificados à mão em tela larga (1905 px) e em 390 px de largura (capturas), mais testes automatizados de componentes com `fetch` simulado. Não há teste automatizado de ponta a ponta com navegador real, nem teste com leitor de tela; acessibilidade foi verificada por contraste calculado, semântica e foco por teclado em código, não por auditoria de especialista.
+

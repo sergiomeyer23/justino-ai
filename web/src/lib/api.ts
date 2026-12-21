@@ -1,0 +1,64 @@
+import type { Busca, ErroApi, Esfera, Resposta, StatusApi } from "./types";
+
+export class ApiError extends Error {
+  codigo: string;
+  status: number;
+  constructor(status: number, erro: ErroApi) {
+    super(erro.mensagem);
+    this.codigo = erro.codigo;
+    this.status = status;
+  }
+}
+
+/** Mensagens para quem não é técnico; o que fazer a seguir vem junto. */
+export function mensagemDeErro(e: unknown): string {
+  if (e instanceof ApiError) {
+    switch (e.codigo) {
+      case "backend_fora":
+        return "O servidor do JUSTINO não está respondendo neste computador. Inicie o backend (veja o README) e tente de novo.";
+      case "ocupado":
+        return "Já existe uma resposta sendo gerada. Aguarde terminar e tente de novo.";
+      case "modelo_indisponivel":
+      case "modelo_falhou":
+        return e.message + " Você pode usar o modo \"Só trechos do acervo\", que não precisa do modelo.";
+      case "timeout":
+        return "A resposta demorou demais e foi interrompida. Tente o modo \"Só trechos do acervo\".";
+      default:
+        return e.message;
+    }
+  }
+  if (e instanceof DOMException && e.name === "AbortError") return "Consulta cancelada.";
+  return "Não foi possível concluir a consulta. Verifique se o backend está ligado.";
+}
+
+async function chamar<T>(caminho: string, init?: RequestInit): Promise<T> {
+  let r: Response;
+  try {
+    r = await fetch(caminho, { ...init, cache: "no-store", headers: { "content-type": "application/json", ...(init?.headers ?? {}) } });
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") throw e;
+    throw new ApiError(0, { codigo: "backend_fora", mensagem: "Sem conexão com o servidor local." });
+  }
+  const texto = await r.text();
+  let corpo: unknown = null;
+  try {
+    corpo = texto ? JSON.parse(texto) : null;
+  } catch {
+    /* resposta que não é JSON: tratada abaixo */
+  }
+  if (!r.ok) {
+    const erro = (corpo as { erro?: ErroApi } | null)?.erro;
+    throw new ApiError(r.status, erro ?? { codigo: "erro_http", mensagem: `Erro ${r.status} do servidor local.` });
+  }
+  return corpo as T;
+}
+
+export const api = {
+  status: (signal?: AbortSignal) => chamar<StatusApi>("/api/status", { signal }),
+  perguntar: (pergunta: string, esferas: Esfera[], modo: "agente" | "trechos", signal?: AbortSignal) =>
+    chamar<Resposta>("/api/perguntar", { method: "POST", body: JSON.stringify({ pergunta, esferas: esferas.length ? esferas : null, modo }), signal }),
+  buscar: (q: string, esferas: Esfera[], k: number, signal?: AbortSignal) =>
+    chamar<Busca>("/api/busca", { method: "POST", body: JSON.stringify({ q, esferas: esferas.length ? esferas : null, k }), signal }),
+  feedback: (corpo: { avaliacao: "util" | "inutil" | "erro"; comentario?: string; unit_ids: string[]; abstencao?: boolean; modo?: string; consulta?: string; resposta_id?: string }) =>
+    chamar<{ ok: boolean }>("/api/feedback", { method: "POST", body: JSON.stringify(corpo) }),
+};

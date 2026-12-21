@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Sobre e limites" };
+
+export default function Page() {
+  return (
+    <article style={{ maxWidth: "46rem" }}>
+      <h1>Sobre o JUSTINO e seus limites</h1>
+      <div className="caixa atencao" role="note">
+        <strong>Projeto experimental.</strong> O JUSTINO ainda não foi validado juridicamente. Ele <strong>não substitui um advogado habilitado</strong> e nada aqui é parecer
+        jurídico.
+      </div>
+
+      <h2>O que é</h2>
+      <p>
+        Um assistente que roda neste computador e consulta um acervo local de leis, súmulas e outras normas. Ele procura os trechos mais parecidos com sua pergunta e, no modo com IA,
+        pede a um modelo de linguagem pequeno que resuma só o que está nesses trechos, com a fonte de cada frase.
+      </p>
+
+      <h2>O que ele não é</h2>
+      <ul>
+        <li>Não é um advogado nem dá orientação para o seu caso.</li>
+        <li>Não garante que a resposta esteja certa, completa ou atual.</li>
+        <li>Não consulta a internet nem sites oficiais na hora da pergunta.</li>
+      </ul>
+
+      <h2>Como ler uma resposta</h2>
+      <ol>
+        <li>Cada frase da resposta deve terminar com uma fonte <span className="mono">[E1]</span>. Clique nela para ver o trecho do acervo.</li>
+        <li>Leia o trecho. Se a frase não decorre dele, a resposta está errada, mesmo que pareça convincente.</li>
+        <li>Veja o selo de status de cada fonte (vigência não verificada, alterada, revogada, súmula cancelada…). “Vigência não verificada” é o caso comum: o acervo não confirmou se a norma continua em vigor.</li>
+        <li>Abra a fonte oficial, quando houver link, e confirme antes de usar.</li>
+      </ol>
+
+      <h2>Quando ele se abstém</h2>
+      <p>
+        O JUSTINO prefere não responder a arriscar. Ele se abstém quando a norma citada não está no acervo, quando só aparece citada em outros textos, quando os trechos não cobrem a
+        pergunta ou quando a resposta gerada não passa nas verificações automáticas. Essas verificações checam só a forma (a citação existe? a norma citada consta das fontes? a frase tem
+        apoio no trecho?). Elas <strong>não medem correção jurídica</strong>.
+      </p>
+
+      <h2>Por que não há “nível de confiança”</h2>
+      <p>
+        Um percentual de confiança passaria a ideia de que a resposta foi medida. Ainda não existe método validado para isso aqui, então o JUSTINO não mostra nenhum.
+      </p>
+
+      <h2>Estado da avaliação</h2>
+      <ul>
+        <li>As medições feitas até agora são estruturais (a fonte foi recuperada? a citação é válida?). Estão em <span className="mono">docs/phase3-report.md</span> e <strong>não são validação jurídica</strong>.</li>
+        <li>A avaliação independente, com voluntários e um profissional jurídico, <strong>ainda não foi feita</strong>.</li>
+        <li>O acervo <strong>não é declarado atualizado</strong>. A legislação muda; confira a fonte oficial.</li>
+        <li>O modelo de linguagem é pequeno (cerca de 1,5 bilhão de parâmetros) e roda só no processador. Ele erra e é lento.</li>
+      </ul>
+
+      <h2>Privacidade</h2>
+      <ul>
+        <li>Tudo roda neste computador. O acervo e as consultas não são enviados a serviços externos.</li>
+        <li>O histórico fica só no seu navegador (<Link href="/historico">veja e apague</Link>). O servidor não registra o texto das perguntas.</li>
+        <li>Comentários sobre respostas ficam gravados só neste computador, e o texto da pergunta só entra se você marcar essa opção.</li>
+        <li>Não digite dados pessoais de terceiros nem documentos sigilosos.</li>
+      </ul>
+
+      <p className="muted pequeno">
+        Os fundamentos de design e de segurança desta interface seguem resumos de trabalho de livros de UX, design visual e segurança web; os livros em si não foram consultados nesta etapa.
+      </p>
+    </article>
+  );
+}
