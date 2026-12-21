@@ -6,8 +6,9 @@ Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo,
 
 ## [0.5.2] - 21/12/2026
 
-Correções e documentação. Ter a versão no código não quer dizer que ela esteja no ar. A busca por linguagem natural não mudou.
+Correções e documentação. Ter a versão no código não quer dizer que ela esteja no ar.
 
+- Quando a pergunta cita a lei pela sigla ou pelo nome junto com um tema ("demissão por justa causa CLT"), até 3 trechos dessa lei que combinam com o tema vêm antes dos demais. Medido nas perguntas do desenvolvedor: MRR@10 de 0,706 para 0,729 em dev (27) e de 0,703 para 0,693 em test (63), diferenças dentro da margem de erro; o trecho certo aparece entre os 4 mostrados em 24 de 27 (igual) e em 54 de 63 (antes 53). Perda conhecida: "No CDC o arrependimento em compra online é de trinta dias, correto?" mostra o art. 49 em 4º, e não mais em 1º.
 - Cidade escrita depois do número da lei ("Lei 8.050/2026 de Cascavel") passa a ser reconhecida, e a lei de uma cidade não é mais entregue como se fosse de outra.
 - Nome de lei ("Lei de Licitações nº 14.133") deixa de ser lido como se fosse município.
 - Quando um dos artigos citados não existe na norma (ex.: "artigos 6 e 999 do CDC"), a resposta avisa.
