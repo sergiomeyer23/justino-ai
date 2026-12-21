@@ -7,6 +7,22 @@ celular/PC ──► Vercel (web/, Next.js) ──► API FastAPI (Render, Docke
               cookie httpOnly com o código   confere o código, limita por minuto, JUSTINO_LLM=none
 ```
 
+## Opção em uso hoje: Vercel (interface e API)
+
+A versão no ar usa dois projetos na Vercel (plano gratuito, só uso não comercial), em vez de Render:
+
+| Projeto | Conteúdo | Variáveis |
+|---|---|---|
+| interface | pasta `web/` | `JUSTINO_BACKEND_URL` (endereço https da API), `NEXT_PUBLIC_JUSTINO_PUBLICO=1` |
+| API | pasta montada fora do repositório: `app.py`, `vercel.json`, `requirements.txt`, `src/`, os 2 JSON de `config/` e o `justino.db` | `JUSTINO_ACCESS_CODES`, `JUSTINO_ALLOWED_HOSTS` |
+
+- O `app.py` força `JUSTINO_PRODUCAO=1` e `JUSTINO_LLM=none`. O banco vai **dentro do pacote da API**, só para leitura: não há download ao ligar, então `JUSTINO_DB_URL`, `JUSTINO_DB_TOKEN` e `JUSTINO_DB_SHA256` não são usados.
+- Para atualizar: exportar a tag nova para a pasta de publicação, rodar `scripts/pre_release.py` no repositório, testar localmente, ter a aprovação do responsável e publicar **a API primeiro**, depois a interface.
+- O limite por minuto conta por instância, então na Vercel é mais frouxo que o configurado.
+- A pasta de publicação e o banco nunca vão para o GitHub.
+
+As seções abaixo sobre Render e download do banco descrevem a alternativa com Docker, que continua no código.
+
 ## O que mudou no código (branch `deploy-gratis`; o uso local não muda)
 
 | Pedido | Como ficou |
@@ -32,7 +48,7 @@ Fica **fora do GitHub e fora da imagem**. A API baixa o arquivo ao ligar (`deplo
 ## Limites que ficam como estão
 
 - Plano gratuito da API dorme após ~15 min sem uso e leva cerca de 1 min para acordar (fonte: documentação da Render). O primeiro acesso demora; a interface avisa.
-- Busca só por palavras (sem embeddings): MRR@10 de 0,703 no conjunto de desenvolvimento. Pode não achar o trecho certo.
+- Busca só por palavras (sem embeddings): MRR@10 de 0,703 em 90 perguntas (0,674 em dev, 0,715 em test) escritas pelo desenvolvedor, sem revisão jurídica. Pode não achar o trecho certo.
 - O acervo **não** é declarado atualizado e a vigência é "não verificada" para 225 das 245 normas.
 - Não há formulário de comentários na versão publicada: o disco da API é temporário e apaga tudo no reinício.
 - Fora da versão publicada: modelo de linguagem, validação jurídica, atualização do acervo, painel de diagnóstico.

@@ -16,7 +16,7 @@ Data: 21/12/2026. Escopo: uso **local** (127.0.0.1). Nenhum deploy público. Arq
 | Consultas funcionando | Atendido | Modo trechos (rápido) e modo IA (30,6 s medidos) no navegador |
 | Referências rastreáveis | Atendido | Cada citação `[E#]` e cada referência leva a `/unidade/[id]` ou `/norma/[id]`; trecho literal; link oficial só quando existe no acervo |
 | Tratamento de erro | Atendido | Backend fora (502), tempo esgotado (504), ocupado (429), 404 real, entrada inválida; testes de proxy e de componente |
-| Testes de integração | Atendido | Python: 125 testes (16 novos de API, 3 de regressão do agente). Web: 46 testes (vitest, `fetch` simulado nos componentes) |
+| Testes de integração | Atendido | Python: 125 testes (16 novos de API, 3 de regressão do agente). Web: 46 testes (vitest, `fetch` simulado nos componentes); contagem da Fase 4, antes da publicação controlada |
 | Navegação responsiva | Atendido (inspeção) | Capturas em 1905 px e 390 px das páginas principais |
 | Documentação reproduzível | Atendido | README, `scripts/run_local.sh`, `web/.env.example` |
 | Auditoria de segurança antes do push | Atendido (ver 6) | `scripts/audit_repo.py`, `npm audit` (0 vulnerabilidades), revisão dos cabeçalhos e do proxy |

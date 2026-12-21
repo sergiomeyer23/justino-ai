@@ -2,7 +2,7 @@
   "name": "justino-web",
   "version": "0.5.1",
   "private": true,
-  "description": "Interface local do JUSTINO (experimental, sem validação jurídica).",
+  "description": "Interface web do JUSTINO (experimental, sem validação jurídica).",
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 3210",
     "build": "next build",

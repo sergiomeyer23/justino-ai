@@ -1,4 +1,4 @@
-# Decisões de arquitetura (Fases 2 e 3)
+# Decisões de arquitetura (Fases 2 a 4)
 
 Formato: decisão, motivo, evidência medida, o que fica em aberto.
 
