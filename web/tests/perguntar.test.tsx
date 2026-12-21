@@ -36,6 +36,25 @@ describe("Perguntar", () => {
     expect(ler()[0]).toMatchObject({ consulta: "igualdade perante a lei", tipo: "pergunta", abstem: false });
     expect(screen.getByRole("heading", { name: "Esta resposta ajudou?" })).toBeInTheDocument();
   });
+  it("leva o foco e a rolagem até o resultado, sem animar para quem pede menos movimento", async () => {
+    mock({ "/api/status": () => json(statusOk), "/api/perguntar": () => json(respostaOk) });
+    const rolar = vi.fn();
+    HTMLElement.prototype.scrollIntoView = rolar;
+    for (const [menosMovimento, behavior] of [[false, "smooth"], [true, "auto"]] as const) {
+      vi.stubGlobal("matchMedia", () => ({ matches: menosMovimento }));
+      render(<Perguntar />);
+      expect(rolar).not.toHaveBeenCalled();
+      fireEvent.change(screen.getByLabelText("Sua pergunta"), { target: { value: "igualdade perante a lei" } });
+      fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
+      const resultado = await screen.findByRole("region", { name: "Resultado" });
+      await waitFor(() => expect(resultado).toHaveFocus());
+      expect(rolar).toHaveBeenLastCalledWith({ block: "start", behavior });
+      cleanup();
+      rolar.mockClear();
+    }
+    vi.unstubAllGlobals();
+    delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+  });
   it("modelo indisponível: avisa e usa o modo de trechos como padrão", async () => {
     mock({ "/api/status": () => json({ ...statusOk, modelo: { nome: "ollama:teste", disponivel: false, configurado: true } }) });
     render(<Perguntar />);

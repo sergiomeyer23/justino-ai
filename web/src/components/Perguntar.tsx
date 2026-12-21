@@ -23,6 +23,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
   const [consultaFeita, setConsultaFeita] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const ctl = useRef<AbortController | null>(null);
+  const resultado = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const c = new AbortController();
@@ -38,6 +39,15 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
     const t = setInterval(() => setSeg((s) => s + 1), 1000);
     return () => clearInterval(t);
   }, [carregando]);
+
+  // No celular o resultado nasce fora da tela: leva o foco e a rolagem até o começo dele, sem animar para quem pediu menos movimento.
+  useEffect(() => {
+    const el = resultado.current;
+    if (!resp || !el) return;
+    el.focus({ preventScroll: true });
+    const calmo = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView?.({ block: "start", behavior: calmo ? "auto" : "smooth" });
+  }, [resp]);
 
   const modeloOk = status?.modelo.disponivel === true;
   const etapa = modo === "agente" ? "Procurando as fontes e gerando a resposta" : "Procurando no acervo";
@@ -134,7 +144,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
       {erro && <p role="alert" className="caixa critico">{erro}</p>}
 
       {resp && (
-        <section aria-label="Resultado">
+        <section ref={resultado} tabIndex={-1} aria-label="Resultado">
           <RespostaView r={resp} />
           {status?.feedback.gravavel && (
             <Feedback unitIds={resp.fontes.map((f) => f.unit_id)} abstem={resp.abstem} modo={resp.modo} consulta={consultaFeita} respostaId={resp.resposta_id} />
