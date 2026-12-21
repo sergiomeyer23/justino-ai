@@ -106,6 +106,7 @@ class Parsed:
 
 # Nomes oficiais óbvios que não passam pela API do Senado (CF/CE/LOM). Marcados "autor".
 EXTRAS = [
+    ("BR-CF1988", "Constituição", "solta", "cf"),   # sem qualificador; ver _constituicao_e_a_federal
     ("BR-CF1988", "Constituição Federal", "nome", "cf"), ("BR-CF1988", "Constituição da República", "nome", "cf"),
     ("BR-CF1988", "CF/88", "nome", "cf"), ("BR-CF1988", "CF/1988", "nome", "cf"), ("BR-CF1988", "CRFB", "sigla", "cf"),
     ("BR-CF1988", "CF", "sigla", "cf"),
@@ -121,7 +122,7 @@ EXTRAS = [
 class Alias:
     norm_id: str
     texto: str
-    tipo_alias: str   # nome | sigla
+    tipo_alias: str   # nome | sigla | solta
     fonte: str        # "senado" | "autor"
     tipo_norma: str
 
@@ -226,6 +227,21 @@ def parse_normas(text: str) -> list[NormRef]:
     return out
 
 
+def _constituicao_e_a_federal(text: str, f: str, m: re.Match) -> bool:
+    """"Constituição" sozinha é a federal de 1988; com outro qualificador, ou no sentido de "formação", não é."""
+    depois = f[m.end():]
+    if re.match(r"\s+(?:de\s+(?:19)?88(?!\d)|do\s+brasil\b|brasileira\b|cidada\b)", depois):
+        return True
+    if re.match(r"\s+(?:d[aeo]s?\b|em\b|estadual|municipal|paranaense|paulista|gaucha|mineira|catarinense|portuguesa|americana|"
+                r"argentina|francesa|alema|espanhola|italiana|anterior|antiga|revogada|outorgada|definitiv)", depois):
+        return False
+    if text[m.start()].isupper():
+        return True
+    # em minúscula também é o substantivo comum ("prazo de constituição"): só com artigo antes ou verbo depois
+    return bool(re.search(r"\b(?:d?a|na|pela)\s+$", f[: m.start()]) and re.match(r"\s*(?:[?.!,;:)]|sobre\b|$)", depois)
+                or re.match(r"\s+(?:diz|garante|fala|preve|assegura|determina|estabelece|permite|proibe)\b", depois))
+
+
 def parse_aliases(text: str, aliases: list[Alias]) -> list[NormRef]:
     out: list[NormRef] = []
     f = fold(text)
@@ -237,6 +253,8 @@ def parse_aliases(text: str, aliases: list[Alias]) -> list[NormRef]:
             pat = re.compile(rf"(?<![\wÀ-ÿ]){re.escape(fold(a.texto))}(?![\wÀ-ÿ])")
             hay = f
         for m in pat.finditer(hay):
+            if a.tipo_alias == "solta" and not _constituicao_e_a_federal(text, f, m):
+                continue
             mesmo = [o for o in out if o.span == m.span()]
             if mesmo and all(o.norm_id != a.norm_id for o in mesmo):
                 # o mesmo nome vale para mais de uma norma (ex.: "Lei de Licitações e Contratos"): não escolhe uma
