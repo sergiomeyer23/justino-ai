@@ -1,4 +1,5 @@
 from justino import refs as R
+from justino.presence import NormResolver
 
 
 def n(q):
@@ -19,6 +20,30 @@ def test_municipal_de_cascavel():
     assert (r.numero, r.esfera, r.municipio) == ("7919", "municipal", "Cascavel")
     r = R.parse_normas("Lei Municipal de Cascavel/PR nº 7.949/2026")[0]
     assert (r.numero, r.ano, r.municipio) == ("7949", 2026, "Cascavel")
+
+
+def test_municipio_depois_do_numero():
+    def m(q):
+        r = R.parse_normas(q)[0]
+        return r.numero, r.ano, r.esfera, r.municipio
+
+    cascavel = ("8050", 2026, "municipal", "Cascavel")
+    assert m("Lei 8.050/2026 de Cascavel") == cascavel
+    assert m("o que diz a lei 8.050/2026 de cascavel?") == cascavel
+    assert m("Lei 8.050, de 2026, do Município de Cascavel") == cascavel
+    assert m("Lei 8.050/2026 (Cascavel/PR)") == cascavel
+    assert m("Lei Municipal de Cascavel 7.919/2026") == ("7919", 2026, "municipal", "Cascavel")
+    assert m("Lei 10/2020 de São José dos Pinhais/PR") == ("10", 2020, "municipal", "São José dos Pinhais")
+    assert m("Lei 8.050/2026") == ("8050", 2026, None, None)
+    assert m("Lei 14.133/2021 de Licitações") == ("14133", 2021, None, None)
+    assert m("Lei 8.078/1990 do Consumidor") == ("8078", 1990, None, None)
+
+
+def test_nome_de_lei_antes_do_numero_nao_vira_municipio():
+    r = R.parse_normas("Lei de Licitações nº 14.133")[0]
+    assert (r.esfera, r.municipio) == (None, None)
+    r = R.parse_normas("Lei Municipal de Curitiba 500/2020")[0]
+    assert (r.esfera, r.municipio) == ("municipal", "Curitiba")
 
 
 def test_nao_confunde_numero_comum_com_lei():
@@ -88,3 +113,11 @@ def test_esfera_dita_depois_do_tipo():
     for q in ("Lei Complementar municipal 139 de Cascavel", "LC municipal nº 139", "Lei Complementar Municipal nº 139/2026"):
         r = R.parse_normas(q)
         assert len(r) == 1 and r[0].tipo == "lc" and r[0].numero == "139" and r[0].esfera == "municipal"
+
+
+def test_acervo_nao_troca_a_cidade_da_lei(corpus):
+    r = NormResolver(corpus.con)
+    res = lambda q: r.resolve(R.parse_normas(q)[0])
+    assert res("Lei 7001/2026 de Cascavel").norm_ids == ["CAS-LEI-7001-2026"]
+    assert res("Lei Municipal de Curitiba 7001/2026").presenca == "ausente"
+    assert res("Lei 7001/2026 de Curitiba/PR").presenca == "ausente"

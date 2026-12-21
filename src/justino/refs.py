@@ -161,7 +161,7 @@ def load_aliases(path: str | Path | None = None) -> list[Alias]:
 # --- expressões ------------------------------------------------------------------------------
 
 _NUM = r"(?P<num>\d{1,3}(?:\.\d{3})+|\d+)"
-_MUN = r"(?:\s+d[eo]\s+(?P<mun>[A-ZÀ-Ú][\wà-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][\wà-ú]+){0,3}))?(?:\s*/\s*[A-Z]{2})?"
+_MUN = r"(?:\s+d[eo]\s+(?P<mun>[A-ZÀ-Ú][\wà-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][\wà-ú]+){0,3}))?(?P<uf>\s*/\s*[A-Z]{2})?"
 RE_NORMA = re.compile(
     r"(?P<tipo>Lei\s+Complementar|Lei\s+Ordin[áa]ria|Lei\s+Federal|Lei\s+Estadual|Lei\s+Municipal|Lei|LC|Decreto[-\s]Lei|"
     r"DL|Decreto|Medida\s+Provis[óo]ria|MP|Emenda\s+Constitucional|EC)"
@@ -170,6 +170,15 @@ RE_NORMA = re.compile(
     r"(?:\s*,?\s*(?P<marca>n[ºo°]\.?|n\.\s?[ºo°]|n[úu]mero)\s*|\s+)" + _NUM +
     r"(?:\s*/\s*(?P<ano>\d{4})|\s*,?\s+de\s+(?:\d{1,2}\s*[º°o]?\s+de\s+(?:" + "|".join(MESES) + r")\s+de\s+)?(?P<ano2>\d{4}))?",
     re.I,
+)
+# Municípios com normas no acervo. Sem "Municipal", "Município de" ou "/UF", só eles valem como cidade:
+# "Lei de Licitações" e "Lei de Drogas" são nomes de lei, não municípios.
+MUNICIPIOS = ("Cascavel",)
+# cidade escrita depois do número: "Lei 8.050/2026 de Cascavel", "... (Cascavel/PR)", "... de Curitiba/PR"
+RE_MUN_DEPOIS = re.compile(
+    r"\s*,?\s*(?:\(\s*(?P<par>[^()/]{3,30}?)\s*(?:/\s*[A-Za-z]{2}\s*)?\)"
+    r"|(?i:d[oe])\s+(?P<marca>(?i:munic[íi]pio\s+de)\s+)?"
+    r"(?P<mun>[A-Za-zÀ-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][\wà-ú]+){0,3})(?P<uf>\s*/\s*[A-Za-z]{2}\b)?)"
 )
 RE_SUMULA = re.compile(
     r"(?P<tipo>S[úu]mulas?\s+Vinculantes?|S[úu]mulas?|SV|S[úu]m\.)\s*(?:n[ºo°]\.?\s*)?(?P<n1>\d{1,4})"
@@ -202,15 +211,28 @@ def _esfera_par(par: str | None) -> str | None:
     return None
 
 
+def _cidade(nome: str) -> str | None:
+    n = fold(nome)
+    return next((c for c in MUNICIPIOS if n == fold(c) or n.startswith(fold(c) + " ")), None)
+
+
+def _municipio(nome: str | None, explicito: bool) -> str | None:
+    """Cidade conhecida do acervo ou, quando o texto diz que é cidade, o nome escrito."""
+    if not nome:
+        return None
+    limpo = re.sub(r"(?i)^munic[íi]pio\s+d[eo]\s+", "", nome.strip())
+    return _cidade(limpo) or (limpo if explicito or limpo != nome.strip() else None)
+
+
 def parse_normas(text: str) -> list[NormRef]:
     out: list[NormRef] = []
     for m in RE_NORMA.finditer(text):
         tkey = fold(re.sub(r"\s+", " ", m.group("tipo")).strip())
         tipo, esf = _TIPOS.get(tkey, ("outra", None))
-        mun = m.group("mun")
         par = m.group("par")
         if esf is None and m.group("esfp"):
             esf = m.group("esfp").lower()
+        mun = _municipio(m.group("mun"), bool(m.group("uf")) or esf == "municipal")
         if mun and esf is None:
             esf = "municipal"
         if par and esf is None:
@@ -222,8 +244,17 @@ def parse_normas(text: str) -> list[NormRef]:
             continue
         if tipo in ("lei", "lc") and tkey in ("mp", "ec", "dl", "lc") and len(m.group("tipo")) <= 2 and not m.group("marca") and not ano and len(digits) < 3:
             continue
-        out.append(NormRef(tipo=tipo, numero=digits, ano=int(ano) if ano else None, esfera=esf,
-                           municipio=mun.strip() if mun else None, bruto=m.group(0).strip(), span=m.span()))
+        fim = m.end()
+        depois = RE_MUN_DEPOIS.match(text, fim) if not mun and esf in (None, "municipal") else None
+        if depois:
+            if depois.group("par"):
+                mun = _cidade(depois.group("par"))
+            else:
+                mun = _municipio(depois.group("mun"), bool(depois.group("marca") or depois.group("uf")))
+            if mun:
+                esf, fim = "municipal", depois.end()
+        out.append(NormRef(tipo=tipo, numero=digits, ano=int(ano) if ano else None, esfera=esf, municipio=mun,
+                           bruto=text[m.start():fim].strip(), span=(m.start(), fim)))
     return out
 
 

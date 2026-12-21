@@ -81,7 +81,9 @@ class NormResolver:
             pres, classe = status.get(nid, (None, None))
             if pres is None:
                 pres = "parcial" if ex.get("sem_texto_integral") else "integral"
-            d = {"norm_id": nid, "titulo": titulo, "esfera": esfera, "ano": (data or "")[:4] or None, "presenca": pres, "classe": classe}
+            cidade = next((R.fold(c) for c in R.MUNICIPIOS if esfera == "municipal" and R.fold(c) in R.fold(titulo)), None)
+            d = {"norm_id": nid, "titulo": titulo, "esfera": esfera, "ano": (data or "")[:4] or None, "presenca": pres,
+                 "classe": classe, "municipio": cidade}
             self.by_id[nid] = d
             cls = _tipo_cls(tipo, titulo)
             digits = re.match(r"\d+", (numero or "").replace(".", ""))
@@ -112,6 +114,10 @@ class NormResolver:
             if uid in seen:
                 continue
             for pn in R.parse_normas(text):
+                # sem cidade escrita, a norma municipal citada é a da cidade de quem cita
+                cidade = R.fold(pn.municipio) if pn.municipio else self.by_id.get(nid, {}).get("municipio")
+                if ref.municipio and cidade and cidade != R.fold(ref.municipio):
+                    continue
                 if pn.numero and pn.numero.lstrip("0") == d.lstrip("0") and pn.tipo == ref.tipo \
                         and not (ref.esfera and pn.esfera and ref.esfera != pn.esfera) \
                         and not (ref.ano and pn.ano and ref.ano != pn.ano):
@@ -132,6 +138,8 @@ class NormResolver:
             cands = list(self.index.get((ref.tipo, ref.numero.lstrip("0") or "0"), []))
             if ref.esfera:
                 cands = [c for c in cands if self.by_id[c]["esfera"] == ref.esfera]
+            if ref.municipio:   # nunca entregar a lei de uma cidade como se fosse de outra
+                cands = [c for c in cands if self.by_id[c]["municipio"] in (None, R.fold(ref.municipio))]
             if ref.ano:
                 # ano da norma desconhecido no acervo NÃO confirma a correspondência, a menos que a
                 # esfera tenha sido dita na pergunta (evita "LC 139/2011" federal virar a LC 139 municipal)
