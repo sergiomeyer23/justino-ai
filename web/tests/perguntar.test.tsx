@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Perguntar } from "@/components/Perguntar";
 import { ler } from "@/lib/history";
@@ -10,6 +10,7 @@ const json = (corpo: unknown, status = 200) => new Response(JSON.stringify(corpo
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -25,7 +26,8 @@ describe("Perguntar", () => {
   it("pergunta, mostra resposta com fonte e grava no histórico local", async () => {
     const f = mock({ "/api/status": () => json(statusOk), "/api/perguntar": () => json(respostaOk) });
     render(<Perguntar />);
-    await screen.findByLabelText(/Resposta escrita pela IA local/);
+    await waitFor(() => expect(screen.getByLabelText(/Resposta escrita pela IA local/)).toBeEnabled());
+    fireEvent.click(screen.getByLabelText(/Resposta escrita pela IA local/));
     fireEvent.change(screen.getByLabelText("Sua pergunta"), { target: { value: "igualdade perante a lei" } });
     fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
     await screen.findByText("Resposta gerada por IA local");
@@ -76,6 +78,45 @@ describe("Perguntar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
     await screen.findByText("Resposta gerada por IA local");
     expect(screen.queryByRole("heading", { name: "Esta resposta ajudou?" })).toBeNull();
+  });
+  it("com modelo disponível começa em “só trechos” e apenas oferece a IA", async () => {
+    mock({ "/api/status": () => json(statusOk) });
+    render(<Perguntar />);
+    await waitFor(() => expect(screen.getByLabelText(/Resposta escrita pela IA local/)).toBeEnabled());
+    expect(screen.getByLabelText(/Só trechos do acervo/)).toBeChecked();
+  });
+  it("status com erro 502: mostra o erro, não oferece a IA e envia em “só trechos”", async () => {
+    const f = mock({ "/api/status": () => json({}, 502), "/api/perguntar": () => json(respostaOk) });
+    render(<Perguntar />);
+    await screen.findByRole("alert");
+    expect(screen.getByLabelText(/Só trechos do acervo/)).toBeChecked();
+    expect(screen.getByLabelText(/Resposta escrita pela IA local/)).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Sua pergunta"), { target: { value: "consumidor" } });
+    fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
+    await waitFor(() => expect(f.mock.calls.some((c) => c[0] === "/api/perguntar")).toBe(true));
+    expect(JSON.parse((f.mock.calls.find((c) => c[0] === "/api/perguntar")![1] as RequestInit).body as string).modo).toBe("trechos");
+  });
+  it("na espera o leitor de tela não ouve o relógio; anuncia a demora e o cancelamento", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
+      if (String(url) === "/api/status") return json(statusOk);
+      return new Promise<Response>((_, recusar) => init?.signal?.addEventListener("abort", () => recusar(new DOMException("x", "AbortError"))));
+    });
+    render(<Perguntar />);
+    await waitFor(() => expect(screen.getByLabelText(/Resposta escrita pela IA local/)).toBeEnabled());
+    fireEvent.click(screen.getByLabelText(/Resposta escrita pela IA local/));
+    fireEvent.change(screen.getByLabelText("Sua pergunta"), { target: { value: "consumidor" } });
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
+    const anuncio = screen.getByRole("status");
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(anuncio).toHaveTextContent(/^Procurando as fontes e gerando a resposta$/);
+    expect(screen.getByText(/… 5 s/).closest("[aria-hidden='true']")).not.toBeNull();
+    await act(() => vi.advanceTimersByTimeAsync(20000));
+    expect(anuncio).toHaveTextContent(/ainda está trabalhando/);
+    expect(anuncio.textContent).not.toMatch(/\d+ s/);
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: "Cancelar" })));
+    expect(screen.getByRole("alert")).toHaveTextContent("Consulta cancelada.");
+    expect(anuncio).toBeEmptyDOMElement();
   });
   it("histórico pausado não grava", async () => {
     localStorage.setItem("justino.historico.pausado", "1");

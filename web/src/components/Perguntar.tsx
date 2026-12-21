@@ -14,7 +14,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
   const [texto, setTexto] = useState(inicial?.consulta ?? "");
   const [esferas, setEsferas] = useState<Esfera[]>(inicial?.esferas ?? []);
   const pub = publico(); // versão publicada: só trechos, sem opção de IA
-  const [modo, setModo] = useState<"agente" | "trechos">(pub ? "trechos" : "agente");
+  const [modo, setModo] = useState<"agente" | "trechos">("trechos") // a IA só é escolhida pela pessoa, e só se o servidor confirmar o modelo;
   const [status, setStatus] = useState<StatusApi | null>(null);
   const [falhaStatus, setFalhaStatus] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
@@ -27,23 +27,28 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
   useEffect(() => {
     const c = new AbortController();
     api.status(c.signal).then(
-      (s) => {
-        setStatus(s);
-        if (pub || !s.modelo.disponivel) setModo("trechos");
-      },
+      setStatus,
       (e) => !(e instanceof DOMException) && setFalhaStatus(mensagemDeErro(e)),
     );
     return () => c.abort();
-  }, [pub]);
+  }, []);
 
   useEffect(() => {
     if (!carregando) return;
-    setSeg(0);
     const t = setInterval(() => setSeg((s) => s + 1), 1000);
     return () => clearInterval(t);
   }, [carregando]);
 
   const modeloOk = status?.modelo.disponivel === true;
+  const etapa = modo === "agente" ? "Procurando as fontes e gerando a resposta" : "Procurando no acervo";
+  const demora =
+    modo === "agente" && seg > 20
+      ? " (o modelo local é lento; ainda está trabalhando)"
+      : pub && seg > 8
+        ? " (o servidor gratuito dorme quando ninguém usa e pode levar até 1 minuto para acordar)"
+        : "";
+  // Leitor de tela: este texto só muda no começo, na espera longa e no fim. O contador de segundos fica só na tela.
+  const anuncio = carregando ? etapa + demora : resp ? "Resultado pronto." : "";
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -51,6 +56,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
     if (q.length < 2 || carregando) return;
     setErro(null);
     setResp(null);
+    setSeg(0);
     setCarregando(true);
     setConsultaFeita(q);
     ctl.current = new AbortController();
@@ -116,19 +122,16 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
         </div>
       </form>
 
-      <div aria-live="polite">
-        {carregando && (
-          <div className="cartao espera" role="status">
-            <span className="pulso" aria-hidden="true" />
-            <span>
-              {modo === "agente" ? "Procurando as fontes e gerando a resposta" : "Procurando no acervo"}… {seg} s
-              {modo === "agente" && seg > 20 && " (o modelo local é lento; ainda está trabalhando)"}
-              {pub && seg > 8 && " (o servidor gratuito dorme quando ninguém usa e pode levar até 1 minuto para acordar)"}
-            </span>
-          </div>
-        )}
-        {erro && <p role="alert" className="caixa critico">{erro}</p>}
-      </div>
+      <p className="sr-only" role="status">{anuncio}</p>
+      {carregando && (
+        <div className="cartao espera" aria-hidden="true">
+          <span className="pulso" />
+          <span>
+            {etapa}… {seg} s{demora}
+          </span>
+        </div>
+      )}
+      {erro && <p role="alert" className="caixa critico">{erro}</p>}
 
       {resp && (
         <section aria-label="Resultado">
