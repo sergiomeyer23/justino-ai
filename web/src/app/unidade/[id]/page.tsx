@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         {u.baixado_em && <span>Texto obtido em {u.baixado_em}</span>}
         {oficial ? <a href={oficial} rel="noopener noreferrer nofollow" target="_blank">Fonte oficial (abre em nova aba)</a> : <span>Sem link oficial no acervo</span>}
       </div>
-      <p className="muted pequeno">O texto vem do acervo local e pode estar desatualizado. Confira sempre a fonte oficial.</p>
+      <p className="muted pequeno">O texto vem do acervo do JUSTINO e pode estar desatualizado. Confira sempre a fonte oficial.</p>
       <nav className="paginacao" aria-label="Dispositivos vizinhos">
         {u.anterior ? <Link className="botao secundario" href={linkUnidade(u.anterior)}>← Anterior</Link> : <span />}
         {u.proxima ? <Link className="botao secundario" href={linkUnidade(u.proxima)}>Próximo →</Link> : <span />}

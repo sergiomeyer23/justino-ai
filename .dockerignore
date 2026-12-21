@@ -1,0 +1,13 @@
+.git
+.venv
+data
+web
+eval
+docs
+tests
+scripts
+config
+*.db
+*.npy
+.audit_private.txt
+**/__pycache__

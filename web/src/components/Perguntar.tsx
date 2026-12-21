@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, mensagemDeErro } from "@/lib/api";
 import * as hist from "@/lib/history";
+import { publico } from "@/lib/publico";
 import type { Esfera, Resposta, StatusApi } from "@/lib/types";
 import { Feedback } from "./Feedback";
 import { FiltroEsferas } from "./FiltroEsferas";
@@ -12,7 +13,8 @@ const EXEMPLOS = ["O que diz o art. 5º da Constituição Federal?", "Súmula 52
 export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: Esfera[] } }) {
   const [texto, setTexto] = useState(inicial?.consulta ?? "");
   const [esferas, setEsferas] = useState<Esfera[]>(inicial?.esferas ?? []);
-  const [modo, setModo] = useState<"agente" | "trechos">("agente");
+  const pub = publico(); // versão publicada: só trechos, sem opção de IA
+  const [modo, setModo] = useState<"agente" | "trechos">(pub ? "trechos" : "agente");
   const [status, setStatus] = useState<StatusApi | null>(null);
   const [falhaStatus, setFalhaStatus] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
@@ -27,12 +29,12 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
     api.status(c.signal).then(
       (s) => {
         setStatus(s);
-        if (!s.modelo.disponivel) setModo("trechos");
+        if (pub || !s.modelo.disponivel) setModo("trechos");
       },
       (e) => !(e instanceof DOMException) && setFalhaStatus(mensagemDeErro(e)),
     );
     return () => c.abort();
-  }, []);
+  }, [pub]);
 
   useEffect(() => {
     if (!carregando) return;
@@ -70,10 +72,10 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
     <div>
       <h1>Pergunte ao acervo</h1>
       <p className="muted">
-        Respostas vêm de leis, súmulas e normas do acervo local, sempre com a fonte. Não é parecer jurídico.
+        {pub ? "Mostramos os trechos de leis, súmulas e normas do acervo que mais combinam com a pergunta, sempre com a fonte. Não é parecer jurídico." : "Respostas vêm de leis, súmulas e normas do acervo local, sempre com a fonte. Não é parecer jurídico."}
       </p>
       {falhaStatus && <p role="alert" className="caixa critico">{falhaStatus}</p>}
-      {status && !modeloOk && (
+      {!pub && status && !modeloOk && (
         <p role="status" className="caixa atencao">
           O modelo de linguagem local não está disponível agora. Você ainda pode usar o modo “Só trechos do acervo”, que não precisa dele.
         </p>
@@ -84,7 +86,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
         <textarea id="pergunta" value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={500} required aria-describedby="contador ajuda-form" />
         <div id="contador" className="contador" aria-live="off">{texto.length}/500</div>
         <p id="ajuda-form" className="muted pequeno">
-          Não digite dados pessoais de terceiros nem documentos sigilosos. A consulta é processada neste computador.
+          Não digite dados pessoais de terceiros nem documentos sigilosos. {pub ? "A pergunta é enviada ao servidor do JUSTINO só para a busca; o servidor não grava o texto dela." : "A consulta é processada neste computador."}
         </p>
         <div className="exemplos" aria-label="Exemplos">
           {EXEMPLOS.map((x) => (
@@ -92,7 +94,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
           ))}
         </div>
         <FiltroEsferas nome="esferas" valor={esferas} onChange={setEsferas} />
-        <fieldset>
+        {!pub && <fieldset>
           <legend>Tipo de resposta</legend>
           <div className="opcoes">
             <label className="opcao">
@@ -105,7 +107,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
             </label>
           </div>
           {modo === "agente" && <p className="muted pequeno" style={{ margin: 0 }}>O modelo roda só no processador deste computador. Nos testes da Fase 3 levou de 18 s (mediana) a 58 s (máximo).</p>}
-        </fieldset>
+        </fieldset>}
         <div className="acoes">
           <button type="submit" disabled={carregando || texto.trim().length < 2}>{carregando ? "Consultando…" : "Perguntar"}</button>
           {carregando && (
@@ -121,6 +123,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
             <span>
               {modo === "agente" ? "Procurando as fontes e gerando a resposta" : "Procurando no acervo"}… {seg} s
               {modo === "agente" && seg > 20 && " (o modelo local é lento; ainda está trabalhando)"}
+              {pub && seg > 8 && " (o servidor gratuito dorme quando ninguém usa e pode levar até 1 minuto para acordar)"}
             </span>
           </div>
         )}

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { publico } from "@/lib/publico";
 
 const ITENS = [
   { href: "/", rotulo: "Perguntar" },
@@ -15,7 +16,7 @@ export function Nav() {
   return (
     <nav aria-label="Principal">
       <ul className="nav">
-        {ITENS.map((i) => {
+        {ITENS.filter((i) => !(publico() && i.href === "/diagnostico")).map((i) => {
           const ativo = i.href === "/" ? atual === "/" : atual.startsWith(i.href);
           return (
             <li key={i.href}>

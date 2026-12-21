@@ -36,7 +36,7 @@ export function Historico() {
     <div>
       <h1>Histórico neste navegador</h1>
       <p className="muted">
-        Suas consultas ficam salvas só neste navegador, neste computador. O servidor não guarda o texto das perguntas. Você pode apagar tudo quando quiser.
+        Suas consultas ficam salvas só neste navegador, neste aparelho. O servidor não guarda o texto das perguntas. Você pode apagar tudo quando quiser.
       </p>
       <div className="cartao">
         <label className="opcao">

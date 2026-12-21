@@ -1,7 +1,8 @@
 """API local do JUSTINO (somente leitura sobre o acervo; única escrita: o banco de feedback).
 
 Execução local:  JUSTINO_DB=data/justino.db uvicorn justino.api:app --host 127.0.0.1 --port 8000 --no-access-log
-Sem autenticação: NÃO expor na internet. O acervo só é lido aqui; o navegador nunca fala com o banco.
+Uso local: sem autenticação, NÃO expor na internet. Versão publicada (JUSTINO_PRODUCAO=1, ver docs/deploy-gratis.md): código de acesso em toda rota,
+limite por minuto, só trechos, só o host do servidor. O acervo só é lido aqui; o navegador nunca fala com o banco.
 
 Rotas v1 (usadas pela interface web): /api/status, /api/perguntar, /api/busca, /api/unidade/{id}, /api/norma/{id}, /api/feedback.
 Rotas legadas (protótipo da Fase 2, mantidas): /health, /search, /answer.
@@ -29,6 +30,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from .acesso import CABECALHO, Acesso, rota_cara
 from .advanced import ESFERAS, Directed
 from .agent import Agent
 from .answer import Gate, answer, unit_warnings
@@ -112,6 +114,9 @@ class Backend:
     def __init__(self, db: str | None = None, provider="env", feedback_db: str | None = None, workers: int | None = None, debug: bool | None = None):
         self._db, self._provider_arg, self._feedback = db, provider, feedback_db
         self.debug = (os.environ.get("JUSTINO_DEBUG") == "1") if debug is None else debug
+        if Acesso.producao():
+            self.debug = False   # depuração nunca na versão publicada
+        self.acesso = Acesso()
         self.local = threading.local()
         self.gen = 0
         self.pool = ThreadPoolExecutor(max_workers=workers or int(os.environ.get("JUSTINO_WORKERS", "4")), thread_name_prefix="justino")
@@ -130,6 +135,8 @@ class Backend:
 
     def hosts(self) -> set[str]:
         extra = {h.strip() for h in os.environ.get("JUSTINO_ALLOWED_HOSTS", "").split(",") if h.strip()}
+        if Acesso.producao():   # versão publicada: só o endereço do próprio servidor (sem localhost)
+            return extra
         return HOSTS_PADRAO | extra
 
     def modo_recuperacao(self) -> str:
@@ -149,7 +156,7 @@ class Backend:
         if self._prov_gen != self.gen:
             arg = self._provider_arg
             if arg == "env":
-                nome = os.environ.get("JUSTINO_LLM", "ollama:qwen2.5:1.5b")
+                nome = "none" if Acesso.producao() else os.environ.get("JUSTINO_LLM", "ollama:qwen2.5:1.5b")   # publicada: modo trechos travado
                 if nome in ("", "none"):
                     arg = None
                 elif nome.startswith("ollama:"):
@@ -252,12 +259,17 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
 
     @app.middleware("http")
     async def seguranca(request: Request, call_next):
-        host = _host(request.headers.get("host"))
-        if host not in be.hosts():
-            return _erro(400, "host_invalido", "Endereço não permitido. A API só atende o próprio computador.")
-        origem = request.headers.get("origin")
-        if request.method not in ("GET", "HEAD", "OPTIONS") and origem and (urlparse(origem).hostname or "") not in be.hosts():
-            return _erro(403, "origem_invalida", "Origem não permitida.")
+        caminho = request.url.path
+        if caminho != "/health":   # /health só diz "ok" (verificação da plataforma); o resto passa pelas defesas abaixo
+            host = _host(request.headers.get("host"))
+            if host not in be.hosts():
+                return _erro(400, "host_invalido", "Endereço não permitido.")
+            origem = request.headers.get("origin")
+            if request.method not in ("GET", "HEAD", "OPTIONS") and origem and (urlparse(origem).hostname or "") not in be.hosts():
+                return _erro(403, "origem_invalida", "Origem não permitida.")
+            bloqueio = _porteiro(be.acesso, request, caminho)
+            if bloqueio is not None:
+                return bloqueio
         try:
             resp = await call_next(request)
         except ErroApi as e:
@@ -313,7 +325,7 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
     async def api_perguntar(body: PerguntaIn):
         esf = _esferas(body.esferas)
         t0 = time.perf_counter()
-        if body.modo == "trechos":
+        if body.modo == "trechos" or be.acesso.producao():   # versão publicada: nunca gera texto, só trechos
             def f():
                 e = be.estado()
                 hits = e.directed.search(body.pergunta, k=10, esferas=esf)
@@ -462,6 +474,29 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
         return await be.run(f)
 
     return app
+
+
+def _porteiro(ac: Acesso, request: Request, caminho: str) -> JSONResponse | None:
+    """Código de acesso e limites por minuto. Sem código válido nada do acervo sai; a resposta é a mesma para 'sem código' e 'código errado'."""
+    if not ac.ativo():
+        return None
+    if not ac.codigos():
+        return _erro(503, "acesso_nao_configurado", "Serviço indisponível.")
+    quem = ac.conferir(request.headers.get(CABECALHO))
+    if quem is None:
+        ok, espera = ac.janela.permitir("falhas", ac.limite_falhas())
+        if not ok:
+            r = _erro(429, "muitas_tentativas", "Muitas tentativas. Aguarde um minuto.")
+            r.headers["Retry-After"] = str(espera)
+            return r
+        return _erro(401, "acesso_negado", "Código de acesso ausente ou incorreto.")
+    caro = rota_cara(caminho)
+    ok, espera = ac.janela.permitir(f"{quem}:{'caro' if caro else 'geral'}", ac.limite_caro() if caro else ac.limite_geral())
+    if not ok:
+        r = _erro(429, "limite_por_minuto", "Muitos pedidos em pouco tempo. Aguarde um instante e tente de novo.")
+        r.headers["Retry-After"] = str(espera)
+        return r
+    return None
 
 
 def _status_norma(con, norm_id: str) -> dict | None:

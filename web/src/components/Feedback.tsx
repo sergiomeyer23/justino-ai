@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { api, mensagemDeErro } from "@/lib/api";
+import { publico } from "@/lib/publico";
 
 export function Feedback({ unitIds, abstem, modo, consulta, respostaId }: { unitIds: string[]; abstem: boolean; modo: string; consulta: string; respostaId: string }) {
   const [aval, setAval] = useState<"util" | "inutil" | "erro" | null>(null);
@@ -22,11 +23,11 @@ export function Feedback({ unitIds, abstem, modo, consulta, respostaId }: { unit
     }
   }
 
-  if (estado === "ok") return <p role="status" className="caixa info">Obrigado. O comentário foi gravado só neste computador.</p>;
+  if (estado === "ok") return <p role="status" className="caixa info">Obrigado. O comentário foi gravado {publico() ? "no servidor do JUSTINO" : "só neste computador"}.</p>;
   return (
     <form onSubmit={enviar} className="cartao" aria-labelledby="fb-titulo">
       <h3 id="fb-titulo">Esta resposta ajudou?</h3>
-      <p className="muted pequeno">Seu comentário fica gravado só neste computador, para melhorar o projeto. Não é uma avaliação jurídica.</p>
+      <p className="muted pequeno">Seu comentário fica gravado {publico() ? "no servidor do JUSTINO, sem identificar você," : "só neste computador,"} para melhorar o projeto. Não é uma avaliação jurídica.</p>
       <fieldset>
         <legend className="sr-only">Avaliação</legend>
         <div className="opcoes">

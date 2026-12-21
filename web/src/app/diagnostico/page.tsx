@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { publico } from "@/lib/publico";
 import { buscarNoBackend } from "@/lib/server";
 import type { StatusApi } from "@/lib/types";
 
@@ -30,6 +32,7 @@ function Tabela({ titulo, dados, rotulos }: { titulo: string; dados: Record<stri
 }
 
 export default async function Page() {
+  if (publico()) notFound(); // fechado na versão publicada
   const r = await buscarNoBackend<StatusApi>("/api/status");
   if (!r.ok) {
     return (
