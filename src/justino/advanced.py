@@ -3,7 +3,8 @@
 D = referência estrutural + filtros + expansão por léxico:
   1. lê a pergunta com `refs.parse` (norma por número/apelido, súmula, artigo);
   2. busca DIRETA da unidade citada ("art. 7º da Lei 11.340", "Súmula 297") e a coloca em primeiro lugar;
-  3. depois vêm os resultados da base, com os trechos DA norma citada antes dos de outras normas que só a mencionam;
+  3. sem artigo citado, até 3 trechos DA norma citada que combinam com o tema vêm antes dos demais resultados da base,
+     mesmo que a base não os tivesse trazido (a sigla "CLT" não aparece no texto da CLT);
   4. filtros opcionais de esfera (federal/estadual/municipal/tribunal) e de data (norma promulgada até X);
   5. expansão opcional da consulta com o léxico de sinônimos (config/sinonimos.json, autoral, não oficial).
 
@@ -19,11 +20,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import refs as R
+from .answer import coverage
 from .presence import NormResolver, sumula_presence
-from .retrieval import Corpus, Hit
+from .retrieval import Corpus, Hit, query_tokens
 
 LEXICON_PATH = Path(__file__).resolve().parents[2] / "config" / "sinonimos.json"
 ESFERAS = {"federal", "estadual", "municipal", "tribunal"}
+PREFERIDOS = 3     # trechos da norma citada que passam à frente; a resposta mostra 4, então sobra lugar para outra fonte
+MIN_TEMA = 0.35    # fração do tema que o trecho precisa ter para combinar (o mesmo limiar da abstenção)
 
 
 class Lexicon:
@@ -121,6 +125,26 @@ class Directed:
                     diretos.append(uid)
         return diretos, alvos
 
+    # -- tema dentro da norma citada ----------------------------------------------------------
+    def na_norma_citada(self, q: str, normas: list[str]) -> list[str]:
+        """Unidades das normas citadas que combinam com o resto da pergunta (BM25). Vazio se houver artigo ou súmula:
+        aí quem responde é a busca direta."""
+        p = R.parse(q, self.aliases)
+        if not normas or p.artigos or p.sumulas:
+            return []
+        tema = q
+        for n in p.normas:     # a própria referência não é tema
+            tema = tema[:n.span[0]] + " " * (n.span[1] - n.span[0]) + tema[n.span[1]:]
+        toks = query_tokens(tema)
+        if not toks:
+            return []
+        match = " OR ".join(f'"{t}"' for t in toks)
+        linhas = self.c.con.execute(
+            "SELECT c.unit_id, u.text FROM chunks_fts JOIN chunks c ON c.chunk_id=chunks_fts.rowid JOIN units u ON u.unit_id=c.unit_id "
+            f"WHERE chunks_fts MATCH ? AND u.norm_id IN ({','.join('?' * len(normas))}) ORDER BY bm25(chunks_fts) LIMIT 50",
+            (match, *normas)).fetchall()
+        return list(dict.fromkeys(u for u, texto in linhas if coverage(tema, texto) >= MIN_TEMA))
+
     # -- filtros -------------------------------------------------------------------------------
     def _passa(self, uid: str, esferas: set[str] | None, ate: str | None, sem_revogados: bool) -> bool:
         m = self.meta(uid)
@@ -151,9 +175,11 @@ class Directed:
         ok_dir = [u for u in diretos if self._passa(u, es, promulgada_ate, sem_revogados)]
         ex.diretos = ok_dir
         ex.removidos_por_filtro = len(diretos) - len(ok_dir)
+        preferidos = [u for u in self.na_norma_citada(q, alvos)
+                      if u not in ok_dir and self._passa(u, es, promulgada_ate, sem_revogados)][:PREFERIDOS]
         rest = []
         for h in raw:
-            if h.unit_id in ok_dir:
+            if h.unit_id in ok_dir or h.unit_id in preferidos:
                 continue
             if filtering and not self._passa(h.unit_id, es, promulgada_ate, sem_revogados):
                 ex.removidos_por_filtro += 1
@@ -165,6 +191,6 @@ class Directed:
                 rest = sorted(rest, key=lambda h: 0 if (m(h.unit_id) and m(h.unit_id)[0] in alvos) else 1)
             elif self.boost > 0:
                 rest = [h for _, h in sorted(enumerate(rest), key=lambda t: t[0] - (self.boost if (m(t[1].unit_id) and m(t[1].unit_id)[0] in alvos) else 0))]
-        out = [Hit(u, 1e3 - i) for i, u in enumerate(ok_dir)] + rest
+        out = [Hit(u, 1e3 - i) for i, u in enumerate(ok_dir + preferidos)] + rest
         self.last = ex
         return out[:k]
