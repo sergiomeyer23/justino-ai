@@ -6,7 +6,10 @@ eval
 docs
 tests
 scripts
-config
+# da pasta config/ entram só estes dois arquivos; personality.md nunca
+config/*
+!config/verificacao_federal.json
+!config/normas_citadas.json
 *.db
 *.npy
 .audit_private.txt
