@@ -13,7 +13,7 @@ export default function Acesso() {
       <AcessoForm />
       <div className="caixa atencao" role="note">
         <strong>Projeto experimental.</strong> O JUSTINO <strong>não foi validado juridicamente</strong> e <strong>não substitui um advogado</strong>. Esta versão só mostra
-        trechos do acervo, com a fonte de cada um. A vigência foi conferida em fonte oficial para apenas 20 normas federais; nas demais, aparece “vigência não verificada”.
+        trechos do acervo, com a fonte de cada um. Vigência consultada em fonte oficial para 20 normas federais (por norma, não artigo por artigo). Súmulas do STJ: situação conforme PDF de 05/12/2025, pode ter mudado.
         Confira sempre a fonte oficial.
       </div>
     </div>

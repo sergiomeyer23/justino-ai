@@ -1,5 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import Acesso from "@/app/acesso/page";
 import Sobre from "@/app/sobre/page";
 import { RespostaView } from "@/components/RespostaView";
 import { api, mensagemDeErro } from "@/lib/api";
@@ -22,6 +23,14 @@ describe("textos sobre os limites", () => {
     cleanup();
     render(<RespostaView r={trechos(false)} />);
     expect(screen.queryByText(CORTADO)).toBeNull();
+  });
+  it("telas de acesso e Sobre dizem o mesmo sobre a vigência", () => {
+    vi.stubEnv("NEXT_PUBLIC_JUSTINO_PUBLICO", "1");
+    for (const Pagina of [Acesso, Sobre]) {
+      const { container } = render(<Pagina />);
+      expect(container.textContent).toContain("Súmulas do STJ: situação conforme PDF de 05/12/2025, pode ter mudado.");
+      cleanup();
+    }
   });
   it("Sobre conta que a abstenção pode falhar", () => {
     const { container } = render(<Sobre />);
