@@ -30,6 +30,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from . import __version__
 from .acesso import CABECALHO, Acesso, rota_cara
 from .advanced import ESFERAS, Directed
 from .agent import Agent
@@ -38,7 +39,7 @@ from .integrity import unit_legal_status
 from .llm import OllamaProvider
 from .retrieval import Corpus, Lexical
 
-VERSION = "0.4.0"
+VERSION = __version__
 MIN_COV = float(os.environ.get("JUSTINO_MIN_COVERAGE", "0.35"))  # limiar escolhido no conjunto dev (ver docs/phase2-report.md)
 AVISO_EXPERIMENTAL = ("JUSTINO é um projeto experimental. Não foi validado juridicamente e não substitui um advogado habilitado. "
                       "Confira sempre a fonte oficial.")

@@ -1,0 +1,44 @@
+# Histórico de versões
+
+> **Projeto experimental, sem validação jurídica.** O JUSTINO não substitui um advogado. Nenhuma versão abaixo teve as respostas, as fontes ou os avisos revisados por profissional do Direito, e a avaliação independente (etapa 3.3) continua pendente. O número começa com `0.` justamente por isso.
+
+Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo, os bancos e os vetores não fazem parte de nenhuma versão: não estão no repositório.
+
+## [0.5.0] - 21/12/2026
+
+Versão preparada para publicação restrita, **só com trechos**. Ter a versão no código não quer dizer que ela esteja no ar.
+
+- Código de acesso exigido pela API (menos em `/health`) e tela de acesso na interface.
+- Limite de pedidos por minuto, inclusive para tentativas com código errado.
+- Modo produção: sem modelo de linguagem, sem depuração, só os endereços permitidos; `/diagnostico` fechado.
+- Dockerfile, download verificado do banco ao ligar e [`docs/deploy-gratis.md`](docs/deploy-gratis.md).
+- Número de versão único para pacote, API e interface, com teste que confere.
+- Este histórico, a página de lançamento e o arquivo de testes automáticos (GitHub Actions).
+
+## [0.4.0] - 21/12/2026
+
+Interface web local ([relatório](docs/phase4-report.md)).
+
+- API v1 local: perguntar, busca, unidade, norma e feedback.
+- Interface em Next.js: conversa, pesquisa direta, fontes rastreáveis, avisos de vigência, histórico no navegador, feedback e diagnóstico.
+- Validações novas no agente, que descartam respostas do modelo e mostram só os trechos.
+- As métricas da 0.3.0 não foram refeitas depois dessas regras.
+- Neste commit, `pyproject.toml` ainda dizia 0.3.0 e `web/package.json` 0.1.0; só a API dizia 0.4.0.
+
+## [0.3.0] - 21/12/2026
+
+Confiabilidade e avaliação ([relatório](docs/phase3-report.md), [integridade](docs/phase3-integrity-report.md)).
+
+- OCR das páginas escaneadas, com confiança registrada e sem correção automática.
+- Presença no acervo separada de vigência: 225 de 245 normas como "vigência não verificada".
+- Busca por referência (lei, súmula, artigo) e abstenção antes de chamar o modelo.
+- Agente com modelo local (`qwen2.5:1.5b`, provavelmente inadequado) e validador que falha fechado. Em 87 respostas geradas, 71% passaram no validador, o que **não** mede correção jurídica.
+- Testes de segurança e licença Apache 2.0 apenas para o código original.
+
+## [0.2.0] - 21/12/2026
+
+Primeira versão no repositório ([relatório](docs/phase2-report.md)).
+
+- Ingestão do acervo e respostas com trechos citados.
+- Busca lexical (FTS5/BM25), semântica e híbrida, comparadas; a lexical ficou como padrão.
+- Avaliação automática e documentação inicial.
