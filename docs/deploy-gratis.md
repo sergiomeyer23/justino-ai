@@ -34,6 +34,6 @@ Fica **fora do GitHub e fora da imagem**. A API baixa o arquivo ao ligar (`deplo
 - Plano gratuito da API dorme após ~15 min sem uso e leva cerca de 1 min para acordar (fonte: documentação da Render). O primeiro acesso demora; a interface avisa.
 - Busca só por palavras (sem embeddings): MRR@10 de 0,703 no conjunto de desenvolvimento. Pode não achar o trecho certo.
 - O acervo **não** é declarado atualizado e a vigência é "não verificada" para 225 das 245 normas.
-- O feedback gravado no servidor some quando a API reinicia (disco temporário).
+- Não há formulário de comentários na versão publicada: o disco da API é temporário e apaga tudo no reinício.
 - Fora da versão publicada: modelo de linguagem, validação jurídica, atualização do acervo, painel de diagnóstico.
 - Gastar só faz sentido depois de uso real; o primeiro gasto seria um servidor sempre ligado.

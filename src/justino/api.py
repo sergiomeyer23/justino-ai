@@ -432,6 +432,9 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
 
     @app.post("/api/feedback")
     async def api_feedback(body: FeedbackIn):
+        if not _feedback_gravavel(be):
+            raise ErroApi(503, "feedback_indisponivel", "O envio de comentários está desligado nesta versão.")
+
         def f():
             path = Path(be.feedback_path())
             with be._fb_lock:
@@ -522,6 +525,8 @@ def _validacao_publica(v: dict | None) -> dict | None:
 
 
 def _feedback_gravavel(be: Backend) -> bool:
+    if be.acesso.producao():   # no plano gratuito o disco some no reinício: não prometer que o comentário fica guardado
+        return False
     p = Path(be.feedback_path()).resolve().parent
     while not p.exists() and p != p.parent:
         p = p.parent

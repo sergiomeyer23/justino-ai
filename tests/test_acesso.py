@@ -136,3 +136,12 @@ def test_janela_deslizante():
     assert [j.permitir("a", 2, agora=t)[0] for t in (0, 1, 2)] == [True, True, False]
     assert j.permitir("a", 2, agora=61)[0] is True   # a primeira saiu da janela
     assert j.permitir("a", 0)[0] is True              # 0 = sem limite
+
+
+def test_publicado_nao_oferece_nem_grava_feedback(db, tmp_path, pub):
+    c = cli(db, tmp_path)
+    h = {"x-justino-codigo": "codigo-certo"}
+    assert c.get("/api/status", headers=h).json()["feedback"] == {"gravavel": False}
+    r = c.post("/api/feedback", json={"avaliacao": "util"}, headers=h)
+    assert r.status_code == 503 and r.json()["erro"]["codigo"] == "feedback_indisponivel"
+    assert not (tmp_path / "fb.db").exists()

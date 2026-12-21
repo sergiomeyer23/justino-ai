@@ -84,7 +84,11 @@ export default function Page() {
           <li>Tudo roda neste computador. O acervo e as consultas não são enviados a serviços externos.</li>
         )}
         <li>O histórico fica só no seu navegador (<Link href="/historico">veja e apague</Link>). O servidor não registra o texto das perguntas.</li>
-        <li>Comentários sobre respostas ficam gravados {pub ? "no servidor do JUSTINO, sem identificar você" : "só neste computador"}, e o texto da pergunta só entra se você marcar essa opção.</li>
+        {pub ? (
+          <li>Esta versão não recebe comentários sobre respostas: o servidor gratuito não tem onde guardá-los.</li>
+        ) : (
+          <li>Comentários sobre respostas ficam gravados só neste computador, e o texto da pergunta só entra se você marcar essa opção.</li>
+        )}
         <li>Não digite dados pessoais de terceiros nem documentos sigilosos.</li>
       </ul>
 

@@ -68,6 +68,15 @@ describe("Perguntar", () => {
     const corpo = JSON.parse((f.mock.calls.find((c) => c[0] === "/api/perguntar")![1] as RequestInit).body as string);
     expect(corpo).toEqual({ pergunta: "consumidor", esferas: ["federal"], modo: "trechos" });
   });
+  it("sem lugar para guardar, o formulário de comentário não aparece", async () => {
+    mock({ "/api/status": () => json({ ...statusOk, feedback: { gravavel: false } }), "/api/perguntar": () => json(respostaOk) });
+    render(<Perguntar />);
+    await screen.findByLabelText(/Resposta escrita pela IA local/);
+    fireEvent.change(screen.getByLabelText("Sua pergunta"), { target: { value: "consumidor" } });
+    fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
+    await screen.findByText("Resposta gerada por IA local");
+    expect(screen.queryByRole("heading", { name: "Esta resposta ajudou?" })).toBeNull();
+  });
   it("histórico pausado não grava", async () => {
     localStorage.setItem("justino.historico.pausado", "1");
     mock({ "/api/status": () => json(statusOk), "/api/perguntar": () => json(respostaOk) });

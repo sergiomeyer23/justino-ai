@@ -209,3 +209,7 @@ def test_unidade_municipal_mostra_um_so_aviso_de_vigencia(tmp_path):
     c = client(_db_com_status(tmp_path), tmp_path)   # unidade municipal: a marca e o status dizem a mesma coisa
     avisos = c.get("/api/unidade/CAS-LEI-1:art.1").json()["avisos"]
     assert [a for a in avisos if "igência" in a] == ["Vigência não verificada. Confirme na fonte oficial se ainda vale."]
+
+
+def test_no_uso_local_o_feedback_continua_oferecido(db, tmp_path):
+    assert client(db, tmp_path).get("/api/status").json()["feedback"] == {"gravavel": True}
