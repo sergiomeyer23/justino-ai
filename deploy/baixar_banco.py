@@ -1,6 +1,6 @@
 """Baixa o banco do acervo (somente leitura) para o servidor, na hora de ligar. O banco NUNCA está no GitHub nem na imagem.
 
-Variáveis: JUSTINO_DB_URL (endereço privado), JUSTINO_DB_TOKEN (opcional; segredo da plataforma), JUSTINO_DB_SHA256 (opcional),
+Variáveis: JUSTINO_DB_URL (endereço privado), JUSTINO_DB_TOKEN (opcional; segredo da plataforma), JUSTINO_DB_SHA256 (obrigatório com JUSTINO_PRODUCAO=1),
 JUSTINO_DB (destino). Se algo falhar, sai com erro: sem banco, o serviço não sobe. Nada do conteúdo é impresso.
 """
 from __future__ import annotations
@@ -68,8 +68,11 @@ def main() -> None:
     url = os.environ.get("JUSTINO_DB_URL")
     if not url:
         raise SystemExit("Defina JUSTINO_DB_URL (endereço privado do banco).")
+    sha = os.environ.get("JUSTINO_DB_SHA256", "").strip()
+    if not sha and os.environ.get("JUSTINO_PRODUCAO") == "1":
+        raise SystemExit("Defina JUSTINO_DB_SHA256: em produção o banco só é aceito com o hash conferido.")
     try:
-        baixar(url, destino, os.environ.get("JUSTINO_DB_TOKEN") or None, os.environ.get("JUSTINO_DB_SHA256") or None)
+        baixar(url, destino, os.environ.get("JUSTINO_DB_TOKEN") or None, sha or None)
     except SystemExit:
         raise
     except Exception as e:  # noqa: BLE001  não mostra o endereço nem o token

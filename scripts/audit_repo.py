@@ -3,7 +3,8 @@
   python scripts/audit_repo.py
 Verifica: extensões/pastas proibidas, arquivos grandes, caminhos absolutos, e-mails, padrões de segredo, e
 TRECHOS DO ACERVO (amostra de linhas dos arquivos brutos procuradas nos arquivos versionados).
-Padrões pessoais ficam em `.audit_private.txt` (fora do git, um por linha). Sai com código 1 se achar algo.
+Padrões pessoais ficam em `.audit_private.txt` (fora do git, um por linha). Sai com código 1 se achar algo e 2 se não
+houver acervo para comparar (nesse caso nada é dado como aprovado).
 """
 from __future__ import annotations
 
@@ -87,8 +88,14 @@ def main() -> int:
     print(f"arquivos examinados: {len(fs)}; amostras do acervo procuradas: {len(samples)}; trechos do acervo achados: {hits}")
     for pr in problems:
         print("PROBLEMA:", pr)
-    print("RESULTADO:", "REPROVADO" if problems else "APROVADO")
-    return 1 if problems else 0
+    if problems:
+        print("RESULTADO: REPROVADO")
+        return 1
+    if not samples:
+        print("RESULTADO: NÃO CONFERIDO (sem acervo em data/raw, nenhum trecho foi comparado). Rode na pasta que tem o acervo.")
+        return 2
+    print("RESULTADO: APROVADO")
+    return 0
 
 
 if __name__ == "__main__":

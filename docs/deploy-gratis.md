@@ -37,7 +37,7 @@ As seções abaixo sobre Render e download do banco descrevem a alternativa com 
 
 ## Variáveis (nunca no código nem no git)
 
-**API (Render):** `JUSTINO_ACCESS_CODES`, `JUSTINO_ALLOWED_HOSTS` (ex.: `justino-api.onrender.com`), `JUSTINO_DB_URL` (endereço privado do banco, https), `JUSTINO_DB_TOKEN` (token só de leitura), `JUSTINO_DB_SHA256` (opcional, recomendado). Já definidas na imagem: `JUSTINO_PRODUCAO=1`, `JUSTINO_LLM=none`.
+**API (Render):** `JUSTINO_ACCESS_CODES`, `JUSTINO_ALLOWED_HOSTS` (ex.: `justino-api.onrender.com`), `JUSTINO_DB_URL` (endereço privado do banco, https), `JUSTINO_DB_TOKEN` (token só de leitura), `JUSTINO_DB_SHA256` (obrigatório: em produção a API não sobe sem conferir o hash). Já definidas na imagem: `JUSTINO_PRODUCAO=1`, `JUSTINO_LLM=none`.
 
 **Vercel (projeto com pasta raiz `web/`):** `JUSTINO_BACKEND_URL` (endereço https da API), `NEXT_PUBLIC_JUSTINO_PUBLICO=1` (vale no build: ligue **antes** do primeiro deploy).
 

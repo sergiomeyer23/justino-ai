@@ -20,13 +20,15 @@ O JUSTINO é **experimental e sem validação jurídica**. Lançar uma versão n
 
 ## Checagens
 
+Um comando só, na pasta que tem o acervo (`data/`) e depois de `cd web && npm ci`:
+
 ```bash
-.venv/bin/python -m pytest -q
-(cd web && npm ci && npm run typecheck && npm test && npm audit --omit=dev)
-.venv/bin/python scripts/audit_repo.py
+.venv/bin/python scripts/pre_release.py
 ```
 
-A auditoria procura trechos do acervo comparando com `data/raw`. **Rode na pasta que tem o acervo** e confira na saída que o número de "amostras do acervo procuradas" é maior que zero. Em uma cópia sem `data/` (um worktree ou o GitHub Actions) ela responde "APROVADO" sem ter comparado nada.
+Ele roda a auditoria de vazamento, os testes Python, a checagem de tipos, os testes e o `npm audit` da interface e, numa **cópia** do banco em `dist/` (fora do git), confere a integridade, imprime o SHA-256 e gera o relatório. Só termina com sucesso se tudo passar.
+
+A auditoria procura trechos do acervo comparando com `data/raw`. Sem acervo (um worktree sem `data/` ou o GitHub Actions) ela responde "NÃO CONFERIDO" e falha: nada é dado como aprovado sem comparação.
 
 O GitHub Actions ([`.github/workflows/testes.yml`](../.github/workflows/testes.yml)) roda os testes Python, os testes da interface e a checagem de tipos, sem acervo e sem segredo. Ele não substitui a auditoria.
 
