@@ -1,0 +1,265 @@
+{
+ "generated_from": "inventário privado local (não publicado)",
+ "hash_note": "SHA-256 do arquivo recuperado por cópia da interface; pode diferir do original enviado à ferramenta de origem. Serve para detectar mudança local, não para provar identidade com o original.",
+ "excluded_by_policy": "Conversas, texto de personalidade e URLs/IDs privados não constam deste inventário público.",
+ "sources": [
+  {
+   "file": "01-constituicao-federal.md",
+   "category": "legislation/federal/constituicao",
+   "bytes": 711945,
+   "chars_codepoints": 683871,
+   "lines": 3488,
+   "sha256": "e419d99282ab67396ed625d0b1d8af9587dae13a641b64f40a2603c3ac25a19b",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha",
+    "artigos 1 a 250 presentes sem lacunas e seção do ADCT presente; texto compilado do Planalto obtido em 2026-10-20"
+   ]
+  },
+  {
+   "file": "02a-codigo-civil.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 659558,
+   "chars_codepoints": 635088,
+   "lines": 4330,
+   "sha256": "89a20dddcbb5e909f836f673aad93021af4d77da016ab284f78ee48ef4c59e70",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "02b-codigo-penal.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 283504,
+   "chars_codepoints": 272128,
+   "lines": 2293,
+   "sha256": "f66bbd1fe52a3b97bee888571e1cf146ddf07af8d89251ffa7821d97e807befc",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "02c-codigo-processo-civil.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 601367,
+   "chars_codepoints": 576230,
+   "lines": 4238,
+   "sha256": "1c01886b2398f540d44374f2c2364d15977f2075c3dcc93fd4f7fc69e51bd903",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "02d-codigo-processo-penal.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 442416,
+   "chars_codepoints": 424431,
+   "lines": 2291,
+   "sha256": "6bcc87ed81f952a2d208d851c079345e500d43455492a57196ea2926935684c5",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "02e-clt.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 674152,
+   "chars_codepoints": 646133,
+   "lines": 3214,
+   "sha256": "eeb5b553b0883c113b86ec4df9e6f2c461860a0e78190b642e3d42a2d161a842",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "innerText da interface tem 646151 unidades UTF-16 e a seleção copiada 646133; diferença só de espaços/quebras de linha (caracteres não brancos conferidos: iguais)",
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "02f-cdc.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 85874,
+   "chars_codepoints": 82403,
+   "lines": 545,
+   "sha256": "c77b20ab1d509f0aba601eab3345408f9abba422d6917a6e16a309eee9ecf701",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "02g-ctn.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 144573,
+   "chars_codepoints": 138665,
+   "lines": 934,
+   "sha256": "88f104bce6fecfe3673e29e2b704af3bae8604de1a7a4e862fe1b89fa82e794f",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "02h-eca.md",
+   "category": "legislation/federal/codigo",
+   "bytes": 276764,
+   "chars_codepoints": 265249,
+   "lines": 1409,
+   "sha256": "35caf026d25325218566ee57e4d2ca0b3b6661e93371f15b5a58298e8694395c",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "03-constituicao-parana.md",
+   "category": "legislation/state-PR/constituicao",
+   "bytes": 406511,
+   "chars_codepoints": 391380,
+   "lines": 2271,
+   "sha256": "201c080cec5b6124667fa9b786698c75ebc65d8268f53c5f8f81a347b9867624",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "04-leis-parana-2026.md",
+   "category": "legislation/state-PR/leis-ordinarias",
+   "bytes": 95789,
+   "chars_codepoints": 92119,
+   "lines": 1334,
+   "sha256": "c17d06bd4cb175d5af1039f01b33871512419f025bc2ed0caf35fcc02435f933",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha",
+    "cabeçalho declara 31 leis e o arquivo é 'Parcial'; coleta de 20/12/2026"
+   ]
+  },
+  {
+   "file": "05-leis-cascavel-2026.md",
+   "category": "legislation/municipal-Cascavel/leis-ordinarias",
+   "bytes": 643387,
+   "chars_codepoints": 615373,
+   "lines": 1592,
+   "sha256": "7143f34f27d6c4dcfeff59a6d6c977a8879abdfb5a6f763c8cf3d858c267a5f2",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha",
+    "final do arquivo contém ruído tipo OCR ('Pibrgito Municipal na EIS : Pa ad, ER |'); mantido como veio; não foi possível confirmar se é do original",
+    "cabeçalho declara 156 leis (7.880 a 8.055) e foram encontradas 156; há 20 números sem lei dentro do intervalo (7919, 7949-7959, 7965-7969, 8050, 8053, 8054), que podem ser números inexistentes ou lacunas; não verificado"
+   ]
+  },
+  {
+   "file": "06-leis-federais-tech-negocios.md",
+   "category": "legislation/federal/leis-especiais",
+   "bytes": 607237,
+   "chars_codepoints": 584345,
+   "lines": 3867,
+   "sha256": "383720b190a35a17a785da267d5f51b161f181e85d482bdf8c10d7ed3546029c",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "innerText da interface tem 585243 unidades UTF-16 e a seleção copiada 584345; diferença só de espaços/quebras de linha (caracteres não brancos conferidos: iguais)",
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "07-leis-federais-cotidiano-civel-penal.md",
+   "category": "legislation/federal/leis-especiais",
+   "bytes": 266183,
+   "chars_codepoints": 254904,
+   "lines": 1693,
+   "sha256": "1554879cd98a7fe082d7e86c1308268bd2c9f410a517076c30b578da379d8ac8",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "08-codigo-transito-e-licitacoes.md",
+   "category": "legislation/federal/leis-especiais",
+   "bytes": 645601,
+   "chars_codepoints": 618236,
+   "lines": 4138,
+   "sha256": "442649e5e1123aaeed19f65f88485092698cdec584dc35f4432382d4fe7f6fd1",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha"
+   ]
+  },
+  {
+   "file": "09-sumulas-vinculantes-stf.md",
+   "category": "jurisprudence/STF/sumulas-vinculantes",
+   "bytes": 91223,
+   "chars_codepoints": 89119,
+   "lines": 2484,
+   "sha256": "3c5e113e3753bed520307aa0bc98e4b4c0a1aa5a5662817dd1f9480baabdf737",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha",
+    "contém 124 ocorrências do caractere U+E907 (glifo de ícone da interface do NotebookLM, não do texto original); mantido no arquivo bruto, a remover na etapa de normalização",
+    "62 súmulas vinculantes (1 a 62), sem lacunas; campo ultimaAtualizacao 22/05/2025"
+   ]
+  },
+  {
+   "file": "10a-sumulas-stj-1-a-324.md",
+   "category": "jurisprudence/STJ/sumulas",
+   "bytes": 176811,
+   "chars_codepoints": 171796,
+   "lines": 2837,
+   "sha256": "d4e8214b302222abb8828d03aa6f2e2376bbf0017e1636a127d4719e65ff5841",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha",
+    "súmulas 1 a 324 todas presentes (324 encontradas)"
+   ]
+  },
+  {
+   "file": "10b-sumulas-stj-325-a-676.md",
+   "category": "jurisprudence/STJ/sumulas",
+   "bytes": 210322,
+   "chars_codepoints": 203732,
+   "lines": 3230,
+   "sha256": "ae336988ae0800a205a90c76ac69b3877617a0712e386a67f98b23820768d4db",
+   "status": "recuperado_integral_conforme_interface_conteudo_defasado",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha",
+    "o nome anuncia súmulas 325 a 676, mas o conteúdo termina na súmula 649 (decisão de 28/04/2021); as 27 súmulas de 650 a 676 não estão no arquivo. O cabeçalho do arquivo diz 'Quantidade: 325 súmulas'. O visualizador mostra o texto até uma entrada completa, então não parece truncamento da recuperação, mas a origem não foi verificada"
+   ]
+  },
+  {
+   "file": "11-lei-organica-cascavel.md",
+   "category": "legislation/municipal-Cascavel/lei-organica",
+   "bytes": 166558,
+   "chars_codepoints": 159680,
+   "lines": 91,
+   "sha256": "d6e7667710953205caf20b3ca738d095318f50f413e808ef93d46a70712cbf7b",
+   "status": "recuperado_integral_conforme_interface",
+   "limitations": [
+    "começa com o rótulo 'Tab 1', texto do visualizador do NotebookLM, mantido como foi copiado",
+    "o visualizador mostra texto renderizado: marcações Markdown (#, **, ---) e quebras de linha originais podem não estar preservadas; o front matter aparece em uma linha",
+    "termina com rodapé de compilação de terceiro datada de 26/10/2023 (leismunicipa.is); texto possivelmente sem emendas posteriores"
+   ]
+  }
+ ]
+}

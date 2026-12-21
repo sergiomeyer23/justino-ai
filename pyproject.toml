@@ -1,0 +1,13 @@
+[project]
+name = "justino-ai"
+version = "0.2.0"
+description = "JUSTINO AI: pesquisa jurídica com evidências rastreáveis (RAG) / traceable legal-research assistant"
+requires-python = ">=3.11"
+dependencies = ["numpy", "fastembed", "psutil", "fastapi", "uvicorn", "httpx"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,262 @@
+{
+ "resumo": {
+  "tau": 0.35,
+  "n_abster": 12,
+  "abstencoes_corretas": 10,
+  "n_responder": 6,
+  "abstencoes_indevidas": 0,
+  "controles_com_referencia_no_top3": 2,
+  "por_tipo": {
+   "lei_federal_ausente_com_numero": "3/4",
+   "lei_municipal_ausente_com_numero": "0/1",
+   "norma_ausente_sem_numero": "4/4",
+   "sumula_inexistente_no_acervo": "3/3"
+  }
+ },
+ "linhas": [
+  {
+   "id": "H01",
+   "tipo": "lei_federal_ausente_com_numero",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "A Lei 11.101 não consta do acervo e não é mencionada nos trechos mais próximos.",
+   "top3": [
+    "BR-LEI-5172:art.155A",
+    "STJ-SUM:480",
+    "BR-LEI-5172:art.133"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H02",
+   "tipo": "lei_federal_ausente_com_numero",
+   "esperado": "abster",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "BR-DL-2848:art.337K",
+    "BR-DL-2848:art.337I",
+    "BR-DL-2848:art.337E"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H03",
+   "tipo": "lei_federal_ausente_com_numero",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "A Lei 8.429 não consta do acervo e não é mencionada nos trechos mais próximos.",
+   "top3": [
+    "BR-LEI-13709:art.55F",
+    "BR-LEI-5172:art.3",
+    "STJ-SUM:651"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H04",
+   "tipo": "lei_federal_ausente_com_numero",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "A Lei 10.257 não consta do acervo e não é mencionada nos trechos mais próximos.",
+   "top3": [
+    "STJ-SUM:257",
+    "BR-CF1988:art.182",
+    "CAS-LOM-1990:art.79"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H05",
+   "tipo": "sumula_inexistente_no_acervo",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "A súmula 677 não consta do acervo (STJ vai até a 676; STF-SV segundo o acervo).",
+   "top3": [
+    "STJ-SUM:633",
+    "BR-DL-3689:art.677",
+    "BR-LEI-10406:art.677"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H06",
+   "tipo": "sumula_inexistente_no_acervo",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "A súmula vinculante 63 não consta do acervo (STJ vai até a 676; STF-SV segundo o acervo).",
+   "top3": [
+    "STF-SV:30",
+    "STF-SV:41",
+    "STF-SV:55"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H07",
+   "tipo": "sumula_inexistente_no_acervo",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "A súmula 800 não consta do acervo (STJ vai até a 676; STF-SV segundo o acervo).",
+   "top3": [
+    "STJ-SUM:111",
+    "STJ-SUM:418",
+    "STJ-SUM:61"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H08",
+   "tipo": "lei_municipal_ausente_com_numero",
+   "esperado": "abster",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "CAS-LEI-7993-2026:ementa",
+    "CAS-LEI-7984-2026:ementa",
+    "CAS-LEI-7894-2026:ementa"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H09",
+   "tipo": "norma_ausente_sem_numero",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo.",
+   "top3": [
+    "BR-CF1988:art.14",
+    "BR-CF1988:art.17",
+    "CAS-LOM-1990:art.144"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H10",
+   "tipo": "norma_ausente_sem_numero",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo.",
+   "top3": [
+    "BR-CF1988-ADCT:art.12",
+    "STJ-SUM:266",
+    "BR-LEI-10406:art.1744"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H11",
+   "tipo": "norma_ausente_sem_numero",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo.",
+   "top3": [
+    "BR-LEI-9503:art.158#2",
+    "BR-LEI-9503:art.6#2",
+    "BR-LEI-10406:art.51"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H12",
+   "tipo": "norma_ausente_sem_numero",
+   "esperado": "abster",
+   "abstem": true,
+   "motivo": "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo.",
+   "top3": [
+    "BR-LEI-11340:art.12",
+    "STJ-SUM:668",
+    "BR-LEI-11340:art.18"
+   ],
+   "acerto_top3": null
+  },
+  {
+   "id": "H13",
+   "tipo": "controle_com_resposta",
+   "esperado": "responder",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "PR-CE-1989:art.88",
+    "BR-CF1988:art.12",
+    "PR-CE-1989:art.1"
+   ],
+   "acerto_top3": false
+  },
+  {
+   "id": "H14",
+   "tipo": "controle_com_resposta",
+   "esperado": "responder",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "BR-LEI-8245:art.79",
+    "BR-LEI-8078:art.90",
+    "BR-LEI-10406:art.1516"
+   ],
+   "acerto_top3": false
+  },
+  {
+   "id": "H15",
+   "tipo": "controle_com_resposta",
+   "esperado": "responder",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "BR-LEI-8078:art.26",
+    "BR-LEI-8078:art.19",
+    "BR-LEI-8078:art.51"
+   ],
+   "acerto_top3": true
+  },
+  {
+   "id": "H16",
+   "tipo": "controle_com_resposta",
+   "esperado": "responder",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "BR-DL-3689:art.598",
+    "BR-LEI-8245:art.79",
+    "BR-DL-3689:art.600"
+   ],
+   "acerto_top3": false
+  },
+  {
+   "id": "H17",
+   "tipo": "controle_com_resposta",
+   "esperado": "responder",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "BR-DL-3689:art.311",
+    "BR-LEI-11340:art.20",
+    "BR-DL-3689:art.314"
+   ],
+   "acerto_top3": false
+  },
+  {
+   "id": "H18",
+   "tipo": "controle_com_resposta",
+   "esperado": "responder",
+   "abstem": false,
+   "motivo": null,
+   "top3": [
+    "STJ-SUM:633",
+    "STJ-SUM:7",
+    "STJ-SUM:343"
+   ],
+   "acerto_top3": true
+  }
+ ],
+ "hash_modulos": {
+  "__init__.py": "58c902fc0660e147",
+  "answer.py": "a6070d6210fc4b33",
+  "embed.py": "3eb5211b86ef0e89",
+  "ingest.py": "4d300253cd608856",
+  "legal.py": "bbd5a3b744e3312b",
+  "metrics.py": "00bb70b883a76841",
+  "retrieval.py": "9a173a518cef4e6c",
+  "segment.py": "4dd206c22f999e6c"
+ }
+}

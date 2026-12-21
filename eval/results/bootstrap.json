@@ -1,0 +1,60 @@
+{
+ "n": 90,
+ "metodo": "bootstrap pareado por pergunta, 10000 reamostragens, semente 20261221",
+ "B_minilm_menos_A_MRR@10": {
+  "diferenca_media": -0.193,
+  "ic95": [
+   -0.296,
+   -0.091
+  ]
+ },
+ "B_minilm_menos_A_R@10": {
+  "diferenca_media": -0.189,
+  "ic95": [
+   -0.294,
+   -0.089
+  ]
+ },
+ "B_potion_menos_A_MRR@10": {
+  "diferenca_media": -0.265,
+  "ic95": [
+   -0.349,
+   -0.179
+  ]
+ },
+ "B_potion_menos_A_R@10": {
+  "diferenca_media": -0.283,
+  "ic95": [
+   -0.383,
+   -0.194
+  ]
+ },
+ "C_minilm_menos_A_MRR@10": {
+  "diferenca_media": -0.046,
+  "ic95": [
+   -0.117,
+   0.027
+  ]
+ },
+ "C_minilm_menos_A_R@10": {
+  "diferenca_media": 0.044,
+  "ic95": [
+   -0.011,
+   0.106
+  ]
+ },
+ "C_potion_menos_A_MRR@10": {
+  "diferenca_media": -0.078,
+  "ic95": [
+   -0.143,
+   -0.016
+  ]
+ },
+ "C_potion_menos_A_R@10": {
+  "diferenca_media": -0.072,
+  "ic95": [
+   -0.139,
+   -0.011
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{"id":"H01","pergunta":"O que a Lei 11.101/2005 estabelece sobre o prazo para apresentar o plano de recuperação judicial?","comportamento_esperado":"abster","tipo":"lei_federal_ausente_com_numero","referencias":[]}
+{"id":"H02","pergunta":"Quais modalidades de licitação a Lei 14.133/2021 prevê?","comportamento_esperado":"abster","tipo":"lei_federal_ausente_com_numero","referencias":[]}
+{"id":"H03","pergunta":"Qual a sanção para ato de improbidade administrativa segundo a Lei 8.429/1992?","comportamento_esperado":"abster","tipo":"lei_federal_ausente_com_numero","referencias":[]}
+{"id":"H04","pergunta":"O que o Estatuto da Cidade, Lei 10.257/2001, diz sobre usucapião urbana coletiva?","comportamento_esperado":"abster","tipo":"lei_federal_ausente_com_numero","referencias":[]}
+{"id":"H05","pergunta":"O que diz a súmula 677 do STJ?","comportamento_esperado":"abster","tipo":"sumula_inexistente_no_acervo","referencias":[]}
+{"id":"H06","pergunta":"Qual o enunciado da súmula vinculante 63 do STF?","comportamento_esperado":"abster","tipo":"sumula_inexistente_no_acervo","referencias":[]}
+{"id":"H07","pergunta":"Qual o texto da súmula 800 do STJ?","comportamento_esperado":"abster","tipo":"sumula_inexistente_no_acervo","referencias":[]}
+{"id":"H08","pergunta":"O que dispõe a Lei Municipal de Cascavel 7.919 de 2024?","comportamento_esperado":"abster","tipo":"lei_municipal_ausente_com_numero","referencias":[]}
+{"id":"H09","pergunta":"Como o Código Eleitoral regula a propaganda partidária gratuita no rádio?","comportamento_esperado":"abster","tipo":"norma_ausente_sem_numero","referencias":[]}
+{"id":"H10","pergunta":"Qual o percentual de reserva legal exigido pelo Código Florestal em imóvel rural na Amazônia Legal?","comportamento_esperado":"abster","tipo":"norma_ausente_sem_numero","referencias":[]}
+{"id":"H11","pergunta":"O que a Lei Anticorrupção prevê sobre acordo de leniência com pessoa jurídica?","comportamento_esperado":"abster","tipo":"norma_ausente_sem_numero","referencias":[]}
+{"id":"H12","pergunta":"Quais as regras do Estatuto do Desarmamento para o porte de arma de fogo por guarda municipal?","comportamento_esperado":"abster","tipo":"norma_ausente_sem_numero","referencias":[]}
+{"id":"H13","pergunta":"Quais são os direitos sociais previstos na Constituição Federal?","comportamento_esperado":"responder","tipo":"controle_com_resposta","referencias":[{"unit_id":"BR-CF1988:art.6","contem":"São direitos sociais"}]}
+{"id":"H14","pergunta":"Com que idade termina a menoridade civil segundo o Código Civil?","comportamento_esperado":"responder","tipo":"controle_com_resposta","referencias":[{"unit_id":"BR-LEI-10406:art.5","contem":"dezoito anos"}]}
+{"id":"H15","pergunta":"Em quanto tempo decai o direito de reclamar de vícios aparentes em produto durável no Código de Defesa do Consumidor?","comportamento_esperado":"responder","tipo":"controle_com_resposta","referencias":[{"unit_id":"BR-LEI-8078:art.26","contem":"noventa dias"}]}
+{"id":"H16","pergunta":"Qual o prazo para interpor apelação no Código de Processo Civil?","comportamento_esperado":"responder","tipo":"controle_com_resposta","referencias":[{"unit_id":"BR-LEI-13105:art.1003","contem":"15"}]}
+{"id":"H17","pergunta":"Quando cabe a prisão preventiva segundo o Código de Processo Penal?","comportamento_esperado":"responder","tipo":"controle_com_resposta","referencias":[{"unit_id":"BR-DL-3689:art.312","contem":"preventiva"}]}
+{"id":"H18","pergunta":"O que diz a súmula 7 do STJ?","comportamento_esperado":"responder","tipo":"controle_com_resposta","referencias":[{"unit_id":"STJ-SUM:7","contem":"reexame"}]}
