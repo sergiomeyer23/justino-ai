@@ -97,7 +97,7 @@ export function RespostaView({ r }: { r: Resposta }) {
         </section>
       ) : (
         <section className="caixa info" role="status">
-          <strong>Modo “só trechos”:</strong> abaixo estão os trechos literais do acervo que mais combinam com a pergunta. Não há texto gerado por IA.
+          <strong>Modo “só trechos”:</strong> abaixo estão os trechos literais do acervo que mais combinam com a pergunta. Não há texto gerado por IA. Parecidos nas palavras não quer dizer que se apliquem ao seu caso. Isto não é orientação jurídica.
         </section>
       )}
 

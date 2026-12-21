@@ -35,7 +35,7 @@ export function mensagemDeErro(e: unknown): string {
     }
   }
   if (e instanceof DOMException && e.name === "AbortError") return "Consulta cancelada.";
-  return "Não foi possível concluir a consulta. Verifique se o backend está ligado.";
+  return publico() ? "Não consegui concluir a consulta. Tente de novo em instantes." : "Não foi possível concluir a consulta. Verifique se o backend está ligado.";
 }
 
 async function chamar<T>(caminho: string, init?: RequestInit): Promise<T> {
@@ -56,7 +56,7 @@ async function chamar<T>(caminho: string, init?: RequestInit): Promise<T> {
   if (!r.ok) {
     const erro = (corpo as { erro?: ErroApi } | null)?.erro;
     if (r.status === 401 && erro?.codigo === "acesso_negado" && publico() && typeof window !== "undefined") window.location.assign("/acesso");
-    throw new ApiError(r.status, erro ?? { codigo: "erro_http", mensagem: `Erro ${r.status} do servidor local.` });
+    throw new ApiError(r.status, erro ?? { codigo: "erro_http", mensagem: publico() ? `O servidor não respondeu direito (erro ${r.status}). Tente de novo em instantes.` : `Erro ${r.status} do servidor local.` });
   }
   return corpo as T;
 }

@@ -54,7 +54,8 @@ export default function Page() {
 
       <h2>Quando ele se abstém</h2>
       <p>
-        O JUSTINO prefere não responder a arriscar. Ele se abstém quando a norma citada não está no acervo, quando só aparece citada em outros textos, quando os trechos não cobrem a
+        O JUSTINO tenta se abster quando falta base, mas essa proteção pode falhar: no teste feito numa versão anterior, ela falhou em 2 de 12 perguntas sem resposta no acervo. Mostrar um
+        trecho não significa que ele responde sua pergunta. Ele se abstém quando a norma citada não está no acervo, quando só aparece citada em outros textos, quando os trechos não cobrem a
         pergunta ou quando a resposta gerada não passa nas verificações automáticas. Essas verificações checam só a forma (a citação existe? a norma citada consta das fontes? a frase tem
         apoio no trecho?). Elas <strong>não medem correção jurídica</strong>.
       </p>

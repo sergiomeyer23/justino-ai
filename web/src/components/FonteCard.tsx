@@ -30,6 +30,7 @@ export function FonteCard({ f, rotuloId }: { f: Fonte; rotuloId?: boolean }) {
         {f.trecho}
         {f.trecho_truncado ? "…" : ""}
       </blockquote>
+      {f.trecho_truncado && <p className="muted pequeno">Trecho cortado: exceções e condições podem estar no restante.</p>}
       <div className="meta">
         <span>Esfera: {f.esfera}</span>
         <Link href={linkUnidade(f.unit_id)}>{f.trecho_truncado ? "Ler texto completo" : "Abrir dispositivo"}</Link>
