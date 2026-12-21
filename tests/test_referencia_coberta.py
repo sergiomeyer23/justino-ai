@@ -27,3 +27,14 @@ def test_trecho_de_outra_norma_nao_ganha_cobertura(corpus):
 def test_sem_norma_citada_nada_muda(corpus):
     r = _responder(corpus, "O que diz o art. 6º?", [Hit("FED-LEI-8078:art.6", 1.0)])
     assert r["abstem"] and "cobrem pouco" in r["motivo_abstencao"]
+
+
+def test_artigo_inexistente_na_norma_citada_se_abstem(corpus):
+    for q in ("O que diz o art. 999 do CDC?", "art. 999 da Lei 8.078/1990"):
+        r = _responder(corpus, q)
+        assert r["abstem"] and "art. 999" in r["motivo_abstencao"] and not r["citacoes"], r["motivo_abstencao"]
+
+
+def test_um_dos_artigos_citados_existe_nao_se_abstem_por_isso(corpus):
+    motivo = Gate(corpus, APELIDOS).check("arts. 6º e 999 do CDC")["motivo"]
+    assert motivo is None

@@ -58,6 +58,7 @@ class Gate:
                 motivo = (f"{r.referencia} não está no acervo como documento; é apenas citada em {r.n_mencoes} trecho(s) de outras normas, "
                           "o que não permite dizer o que ela estabelece.")
                 break
+        motivo = motivo or self._artigo_ausente(parsed)
         return {"referencias": [r.as_dict() for r in refs_out], "motivo": motivo,
                 "artigos": [a.bruto for a in parsed.artigos]}
 
@@ -75,6 +76,24 @@ class Gate:
             if r:
                 arts.append((a, r))
         return normas, arts
+
+    def _artigo_ausente(self, parsed: R.Parsed) -> str | None:
+        """Motivo de abstenção quando nenhum dos artigos citados existe na norma citada: senão a busca mostraria o artigo
+        de mesmo número de outra lei. Só vale para norma integral e dividida em artigos."""
+        arts = self._citadas(parsed)[1]
+        if not arts or any(r.presenca != "integral" for _, r in arts):
+            return None
+
+        def tem(sql: str, *args: str) -> bool:
+            return self.c.con.execute(f"SELECT 1 FROM units WHERE {sql} LIMIT 1", args).fetchone() is not None
+
+        for a, r in arts:
+            if any(tem("unit_id=? OR unit_id LIKE ?", uid, uid + "#%") for uid in _ids_artigo(a, r)):
+                return None
+        a, r = arts[0]
+        if not any(tem("norm_id=? AND unit_id LIKE '%:art.%'", nid) for nid in r.norm_ids):
+            return None
+        return f"O art. {a.artigo} de {r.referencia} não foi encontrado no acervo."
 
     def termos_citados(self, q: str, unit_id: str) -> set[str]:
         """Radicais da própria referência (sigla, nome, "art. N") quando o trecho é da norma citada: o texto da lei não
