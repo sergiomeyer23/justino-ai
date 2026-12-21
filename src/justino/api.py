@@ -35,7 +35,7 @@ from .acesso import CABECALHO, Acesso, rota_cara
 from .advanced import ESFERAS, Directed
 from .agent import Agent
 from .answer import Gate, answer, unit_warnings
-from .integrity import unit_legal_status
+from .integrity import STJ_SEM_CANCELAMENTO, unit_legal_status
 from .llm import OllamaProvider
 from .retrieval import Corpus, Lexical
 
@@ -83,6 +83,8 @@ def status_publico(st: dict | None) -> dict | None:
     if not st:
         return None
     rot, grav = ROTULO_STATUS.get(st["classe"], (st["classe"], "neutro"))
+    if st["classe"] == "vigente_confirmada" and st.get("nivel") == "unidade":   # súmula do STJ: sem selo de aprovação
+        rot, grav = STJ_SEM_CANCELAMENTO, "neutro"
     return {"classe": st["classe"], "rotulo": rot, "gravidade": grav, "vigencia": st.get("vigencia"), "nivel": st.get("nivel"),
             "fonte": _fonte_segura(st.get("fonte")), "verificado_em": st.get("verificado_em"), "observacao": st.get("observacao") or None}
 

@@ -182,3 +182,25 @@ def test_banco_real_busca_direta_e_sumula_cancelada(tmp_path):
     st = c.get("/api/status").json()["acervo"]
     assert st["normas"] > 0 and st["por_classe"]
     assert all(f["link_oficial"] is None or f["link_oficial"].startswith("http") for f in s["fontes"])
+
+
+def _db_com_status(tmp_path, ajustar=lambda units: None):
+    from conftest import make_norms_units
+    from justino.ingest import write_db
+    from justino.integrity import apply_to_db, apply_unit_status
+
+    norms, units = make_norms_units()
+    ajustar(units)
+    caminho = str(tmp_path / "status.db")
+    con = write_db(norms, units, caminho)
+    apply_to_db(con, norms, verif={"normas": {}})
+    apply_unit_status(con)
+    con.close()
+    return caminho
+
+
+def test_sumula_stj_sem_cancelamento_mostra_a_data_e_nao_aprova(tmp_path):
+    u = client(_db_com_status(tmp_path), tmp_path).get("/api/unidade/STJ-SUM:1").json()
+    assert u["status"]["rotulo"] == "Sem cancelamento no PDF do STJ de 05/12/2025"
+    assert u["status"]["gravidade"] != "info"
+    assert any("05/12/2025" in a for a in u["avisos"]) and not any("Vigência conferida" in a for a in u["avisos"])

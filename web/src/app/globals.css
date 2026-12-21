@@ -84,7 +84,7 @@ button.perigo { background: #fff; color: var(--critico-fg); border-color: var(--
 .exemplos button { min-height: 44px; font-weight: 400; background: #fff; color: var(--marinho-2); border-color: var(--linha); }
 
 /* Selos de status: sempre ícone + texto, nunca só cor. */
-.selo { display: inline-flex; align-items: center; gap: .35rem; font-size: .8125rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.selo { display: inline-flex; align-items: center; gap: .35rem; font-size: .8125rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; border: 1px solid currentColor; max-width: 100%; }
 .selo.critico { color: var(--critico-fg); background: var(--critico-bg); }
 .selo.atencao { color: var(--atencao-fg); background: var(--atencao-bg); }
 .selo.info { color: var(--info-fg); background: var(--info-bg); }

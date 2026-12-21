@@ -196,6 +196,9 @@ CREATE TABLE IF NOT EXISTS unit_status(
   unit_id TEXT PRIMARY KEY, classe TEXT NOT NULL, vigencia TEXT NOT NULL, fonte_verificacao TEXT, verificado_em TEXT, observacao TEXT);
 """
 STJ_PDF_DATA = "2025-12-05"
+STJ_PDF_DATA_BR = "05/12/2025"
+# É o retrato de um PDF, não uma conferência feita hoje: o texto nunca diz "vigência conferida".
+STJ_SEM_CANCELAMENTO = f"Sem cancelamento no PDF do STJ de {STJ_PDF_DATA_BR}"
 
 
 def unit_status(norm_id: str, situacao: str, flags: list[str]) -> dict | None:
@@ -274,6 +277,8 @@ def warnings_for(status: dict | None) -> list[str]:
         out.append("Há emendas posteriores ao texto consolidado: " + m["emendas_nao_consolidadas"] + ".")
     if "transcricao_a_revisar" in m:
         out.append("Transcrição de OCR com trechos a revisar; confira o PDF original.")
-    if status["classe"] == "vigente_confirmada" and status.get("verificado_em"):
+    if status["classe"] == "vigente_confirmada" and status.get("nivel") == "unidade":   # hoje, só súmula do STJ
+        out.append(f"{STJ_SEM_CANCELAMENTO}; pode ter mudado desde então.")
+    elif status["classe"] == "vigente_confirmada" and status.get("verificado_em"):
         out.append(f"Vigência conferida em {status['verificado_em']} ({status.get('fonte')}); pode ter mudado desde então.")
     return out

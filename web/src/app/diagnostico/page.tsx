@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Diagnóstico" };
 
 const CLASSE: Record<string, string> = {
-  vigente_confirmada: "Vigência conferida", vigencia_nao_verificada: "Vigência não verificada", alterada: "Alterada", parcialmente_revogada: "Parcialmente revogada",
+  vigente_confirmada: "Vigência consultada (por norma)", vigencia_nao_verificada: "Vigência não verificada", alterada: "Alterada", parcialmente_revogada: "Parcialmente revogada",
   revogada: "Revogada", documento_incompleto: "Documento incompleto", sumula_cancelada: "Súmula cancelada",
 };
 
@@ -79,6 +79,9 @@ export default async function Page() {
       <div className="grade">
         <Tabela titulo="Normas por esfera" dados={s.acervo.por_esfera} />
         <Tabela titulo="Normas por status jurídico" dados={s.acervo.por_classe} rotulos={CLASSE} />
+        <p className="muted pequeno">
+          O status jurídico acima é por norma, não artigo por artigo. Súmulas do STJ não entram como consultadas: a situação é de cada súmula, conforme o PDF de 05/12/2025, e pode ter mudado.
+        </p>
         <Tabela titulo="Presença do texto" dados={s.acervo.por_presenca} />
       </div>
     </div>

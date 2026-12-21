@@ -17,7 +17,7 @@ export default function Page() {
       {pub && (
         <div className="caixa atencao" role="note">
           <strong>Versão de teste, só com trechos.</strong> Aqui não há IA escrevendo respostas: o JUSTINO só mostra os trechos do acervo que mais combinam com a pergunta, cada um com a
-          sua fonte. A vigência foi conferida em fonte oficial para apenas 20 normas federais; nas outras, aparece “vigência não verificada”. O acesso é por convite, com código.
+          sua fonte. Vigência consultada em fonte oficial para 20 normas federais (por norma, não artigo por artigo). Súmulas do STJ: situação conforme PDF de 05/12/2025, pode ter mudado. O acesso é por convite, com código.
         </div>
       )}
 
