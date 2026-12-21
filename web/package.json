@@ -1,6 +1,6 @@
 {
   "name": "justino-web",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "description": "Interface web do JUSTINO (experimental, sem validação jurídica).",
   "scripts": {

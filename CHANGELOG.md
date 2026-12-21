@@ -4,6 +4,18 @@
 
 Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo, os bancos e os vetores não fazem parte de nenhuma versão: não estão no repositório.
 
+## [0.5.2] - 21/12/2026
+
+Correções e documentação. Ter a versão no código não quer dizer que ela esteja no ar. A busca por linguagem natural não mudou.
+
+- Cidade escrita depois do número da lei ("Lei 8.050/2026 de Cascavel") passa a ser reconhecida, e a lei de uma cidade não é mais entregue como se fosse de outra.
+- Nome de lei ("Lei de Licitações nº 14.133") deixa de ser lido como se fosse município.
+- Quando um dos artigos citados não existe na norma (ex.: "artigos 6 e 999 do CDC"), a resposta avisa.
+- Depois de perguntar, a tela leva o foco e a rolagem até o resultado, sem animação para quem pede menos movimento.
+- README e documentos: abertura com os limites, amostra ao lado dos números, OCR e abstenção com o que foi medido, publicação na Vercel.
+- Uma conferência única antes de lançar (`scripts/pre_release.py`). A auditoria não aprova mais sem acervo para comparar.
+- No modo Docker em produção, a API só sobe com o hash do banco (`JUSTINO_DB_SHA256`).
+
 ## [0.5.1] - 21/12/2026
 
 Correções da versão com trechos. Ter a versão no código não quer dizer que ela esteja no ar.
