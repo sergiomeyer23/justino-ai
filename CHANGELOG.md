@@ -4,6 +4,25 @@
 
 Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo, os bancos e os vetores não fazem parte de nenhuma versão: não estão no repositório.
 
+## [0.5.1] - 21/12/2026
+
+Correções da versão com trechos. Ter a versão no código não quer dizer que ela esteja no ar.
+
+Erros que vinham da 0.5.0:
+
+- Perguntas como "art. 6º do CDC", "art. 7º da LGPD" e "art. 4º do ECA" ficavam sem resposta, mesmo com a norma no acervo: a sigla contava como termo não encontrado.
+- "art. 5º da Constituição", sem a palavra "Federal", mostrava o art. 1099 do Código Civil.
+- Um artigo que não existe na norma citada (ex.: "art. 999 do CDC") mostrava o artigo de mesmo número de outra lei. Agora o JUSTINO não responde e diz o motivo.
+- A imagem publicada não levava os apelidos oficiais das leis (CDC, CLT e outros).
+
+Avisos, telas e textos:
+
+- Súmulas do STJ mostram a data do PDF no lugar de "Vigência conferida".
+- Aparecem os avisos de trecho revogado ou vetado e de consolidação possivelmente desatualizada. O aviso de vigência não verificada aparece uma vez só.
+- A versão publicada não oferece o formulário de comentário, que se perderia no reinício do servidor.
+- A tela de espera não é mais anunciada a cada segundo pelo leitor de tela, e o modo inicial é sempre "só trechos".
+- Textos de erro e de limite mais claros; a versão publicada não fala em "servidor local".
+
 ## [0.5.0] - 21/12/2026
 
 Versão preparada para publicação restrita, **só com trechos**. Ter a versão no código não quer dizer que ela esteja no ar.
