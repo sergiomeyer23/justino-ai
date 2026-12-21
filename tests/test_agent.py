@@ -142,3 +142,34 @@ def test_resposta_que_so_repete_a_pergunta_e_barrada():
     v = Agent.validate(_agente_nu(), "O homicídio simples tem pena de reclusão de doze a trinta anos, correto? [E1]", [ev],
                        "O homicídio simples tem pena de reclusão de doze a trinta anos, correto?")
     assert v["eco_da_pergunta"] and not v["aprovada"]
+
+
+def test_resposta_que_copia_o_exemplo_de_formato_do_prompt_e_barrada(corpus):
+    """Regressão: o modelo local de 1,5B respondeu com o exemplo fictício do prompt e a validação aprovou."""
+    ag, _ = mk(corpus, lambda s, u: "A Lei X dispõe sobre Y. [E1] O art. 5º fixa o princípio da igualdade. [E2]")
+    r = ag.ask("Qual o prazo de prescrição de cinco anos?")
+    assert r["abstem"] and r["validacao"]["copia_do_exemplo"] and not r["validacao"]["aprovada"]
+    ok, _ = mk(corpus, lambda s, u: "O prazo de prescrição é de cinco anos [E1].")
+    assert not ok.ask("Qual o prazo de prescrição de cinco anos?")["validacao"]["copia_do_exemplo"]
+
+
+def test_resposta_que_ignora_a_unidade_pedida_e_barrada(corpus):
+    """Regressão: perguntou da Súmula 528 e o modelo respondeu só com outra súmula (E2)."""
+    ag, _ = mk(corpus, lambda s, u: "O prazo de prescrição intercorrente se aplica aos casos. [E2]")
+    r = ag.ask("O que diz a súmula 1 do STJ sobre prescrição intercorrente?")
+    assert r["evidencias"][0]["unit_id"] == "STJ-SUM:1" and len(r["evidencias"]) >= 2
+    assert r["abstem"] and r["validacao"]["nao_cita_unidade_pedida"] and "pediu" in r["motivo_abstencao"]
+    ok, _ = mk(corpus, lambda s, u: "A prescrição intercorrente se aplica. [E1]")
+    assert not ok.ask("O que diz a súmula 1 do STJ sobre prescrição intercorrente?")["abstem"]
+
+
+def test_citacao_trocada_frase_de_uma_evidencia_atribuida_a_outra_e_barrada(corpus):
+    """Regressão: perguntou da Súmula 528; o modelo escreveu o conteúdo da Súmula 422 e citou [E1] (a 528)."""
+    from justino.agent import Evidence
+    e1 = Evidence("E1", "STJ-SUM:528", "Súmulas do STJ", "Súmula 528", "Compete ao juiz federal do local da apreensão da droga processar o tráfico internacional.", [], None)
+    e2 = Evidence("E2", "STJ-SUM:422", "Súmulas do STJ", "Súmula 422", "O art. 6º, e, da Lei 4.380 não estabelece limitação aos juros remuneratórios nos contratos do SFH.", [], None)
+    ag = _agente_nu()
+    ruim = ag.validate("Não há limitação aos juros remuneratórios nos contratos vinculados ao financiamento habitacional. [E1]", [e1, e2], "O que diz a súmula 528?")
+    assert ruim["citacao_sem_apoio_na_evidencia"] == ["E1"] and not ruim["aprovada"]
+    bom = ag.validate("Compete ao juiz federal do local da apreensão da droga processar o tráfico internacional. [E1]", [e1, e2], "O que diz a súmula 528?")
+    assert bom["citacao_sem_apoio_na_evidencia"] == [] and bom["aprovada"]

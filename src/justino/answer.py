@@ -64,6 +64,28 @@ class Gate:
         return self.check(q, hits)["motivo"]
 
 
+def unit_warnings(u: dict, st: dict | None) -> list[str]:
+    """Avisos de uma unidade (situação na fonte, marcas do texto e status jurídico). Usado pela resposta e pela API."""
+    warn = []
+    flags = u["flags"] or "[]"
+    if u["situacao"] in ("cancelada", "revogado_marcado", "norma_revogada"):
+        warn.append(f"ATENÇÃO: situação registrada na fonte = {u['situacao']}.")
+    if "alterada_no_stj" in flags:
+        warn.append("Súmula marcada como ALTERADA no STJ; confira a redação vigente.")
+    if "dispositivo_alterado" in flags:
+        warn.append("Dispositivo com marca de alteração por norma posterior; confira a redação vigente.")
+    if "texto_com_ruido_ocr" in flags:
+        warn.append("Texto com ruído de OCR; confira o documento oficial.")
+    if "somente_ementa" in flags:
+        warn.append("Só a ementa está disponível; o texto integral não foi transcrito.")
+    if "vigencia_nao_verificada" in flags:
+        warn.append("Vigência não verificada contra a fonte oficial.")
+    for w in warnings_for(st):
+        if w not in warn:
+            warn.append(w)
+    return warn
+
+
 def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, min_cov: float | None = None, top_n: int = 3) -> dict:
     chk = gate.check(q, hits) if gate else {"referencias": [], "motivo": None}
     reason = chk["motivo"]
@@ -72,24 +94,8 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
         u = corpus.unit(h.unit_id)
         if not u:
             continue
-        warn = []
-        flags = u["flags"] or "[]"
-        if u["situacao"] in ("cancelada", "revogado_marcado", "norma_revogada"):
-            warn.append(f"ATENÇÃO: situação registrada na fonte = {u['situacao']}.")
-        if "alterada_no_stj" in flags:
-            warn.append("Súmula marcada como ALTERADA no STJ; confira a redação vigente.")
-        if "dispositivo_alterado" in flags:
-            warn.append("Dispositivo com marca de alteração por norma posterior; confira a redação vigente.")
-        if "texto_com_ruido_ocr" in flags:
-            warn.append("Texto com ruído de OCR; confira o documento oficial.")
-        if "somente_ementa" in flags:
-            warn.append("Só a ementa está disponível; o texto integral não foi transcrito.")
-        if "vigencia_nao_verificada" in flags:
-            warn.append("Vigência não verificada contra a fonte oficial.")
         st = unit_legal_status(corpus.con, u["unit_id"])
-        for w in warnings_for(st):
-            if w not in warn:
-                warn.append(w)
+        warn = unit_warnings(u, st)
         cites.append({"unit_id": u["unit_id"], "norma": u["norma"], "rotulo": u["label"], "trecho": u["text"][:700], "avisos": warn,
                       "status_juridico": ({k: st[k] for k in ("classe", "vigencia", "fonte", "verificado_em")} if st else None), "contexto": describe_unit(u)})
     abstain = reason is not None

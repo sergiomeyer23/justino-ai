@@ -41,6 +41,15 @@ class OllamaProvider:
         self.model, self.base, self.num_ctx, self.timeout = model, base_url.rstrip("/"), num_ctx, timeout
         self.name = f"ollama:{model}"
 
+    def disponivel(self, timeout: float = 2.0) -> bool:
+        """O servidor local responde e o modelo está instalado? (consulta barata, sem gerar texto)"""
+        try:
+            with urllib.request.urlopen(f"{self.base}/api/tags", timeout=timeout) as r:  # noqa: S310 (loopback verificado no construtor)
+                nomes = {m.get("name") for m in json.loads(r.read()).get("models", [])}
+        except (OSError, ValueError):
+            return False
+        return self.model in nomes or f"{self.model}:latest" in nomes
+
     def generate(self, system: str, user: str, *, temperature: float = 0.0, max_tokens: int = 600, seed: int = 0) -> LLMResult:
         body = {"model": self.model, "stream": False,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],

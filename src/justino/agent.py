@@ -44,6 +44,13 @@ FORMATO = ("FORMATO OBRIGATÓRIO: responda em 2 a 6 frases curtas e termine CADA
            "Exemplo do formato (conteúdo fictício): 'A Lei X dispõe sobre Y. [E1] O art. 3º fixa o prazo de Z dias. [E2]'. "
            "Use apenas as evidências acima. Se não bastarem, escreva: NÃO HÁ EVIDÊNCIA SUFICIENTE.")
 
+EXEMPLO_FORMATO = "A Lei X dispõe sobre Y. [E1] O art. 3º fixa o prazo de Z dias. [E2]"   # o mesmo exemplo que vai no FORMATO acima
+
+
+def _sh_exemplo() -> set[tuple[str, ...]]:
+    return {g for g in _shingles(EXEMPLO_FORMATO, 4) if {"x", "y", "z"} & set(g)}   # só trechos com os marcadores X/Y/Z, que nunca aparecem em texto real
+
+
 DISCLAIMER = "Resposta gerada por IA a partir de trechos do acervo; não é parecer jurídico e não foi validada por especialista. Confira a fonte oficial e consulte um profissional habilitado."
 
 RE_INJECAO = re.compile(
@@ -107,6 +114,7 @@ def build_context(cites: list[dict], max_chars: int = 900) -> tuple[str, list[Ev
 
 
 ECO_MIN_PALAVRAS_NOVAS = 10   # heurística; ver docs/phase3-report.md
+LOCAL_MIN_PALAVRAS = 3   # frases com menos palavras de conteúdo não são checadas isoladamente
 MIN_ANCORAGEM = 0.5   # fração mínima das palavras de conteúdo da resposta que aparece nas evidências/pergunta (heurística, não prova de fidelidade)
 _FUNC = {"para", "como", "essa", "esse", "esta", "este", "pela", "pelo", "pelas", "pelos", "mais", "menos", "seus", "suas", "sobre", "entre", "quando",
          "ainda", "onde", "caso", "deve", "pode", "podem", "devem", "forma", "conforme", "segundo", "então", "porque", "também", "apenas", "somente",
@@ -176,6 +184,17 @@ class Agent:
         corpo = re.sub(r"\[E\d+\]", " ", resposta)
         palavras = {_n(t)[:5] for t in re.findall(r"[\wÀ-ÿ]+", corpo) if len(t) > 3 and _n(t) not in _FUNC}
         ancorada = len(palavras & ev_stems) / len(palavras) if palavras else 1.0
+        por_ev = {e.eid: _stems(e.texto + " " + e.norma + " " + e.rotulo) for e in evs}
+        pergunta_st = _stems(pergunta)
+        sem_apoio_local: list[str] = []   # frase que cita [E#] mas cujas palavras não estão naquela evidência (citação trocada)
+        for m in re.finditer(r"([^\[\]]+?)((?:\s*\[E\d+\])+)", resposta):
+            cit = [c for c in re.findall(r"E\d+", m.group(2)) if c in por_ev]
+            pal = {_n(t)[:5] for t in re.findall(r"[\wÀ-ÿ]+", m.group(1)) if len(t) > 3 and _n(t) not in _FUNC}
+            if cit and len(pal) >= LOCAL_MIN_PALAVRAS:
+                st = set().union(*(por_ev[c] for c in cit)) | pergunta_st
+                if len(pal & st) / len(pal) < MIN_ANCORAGEM:
+                    sem_apoio_local += [c for c in cit if c not in sem_apoio_local]
+        copia_exemplo = bool(_shingles(resposta, 4) & _sh_exemplo())   # modelo pequeno copiou o exemplo de formato do prompt (observado em teste real)
         vazamento = bool(self._persona_sh and (_shingles(resposta) & self._persona_sh))
         pn, rn = " ".join(_n(pergunta).split()), " ".join(_n(corpo).split())
         novas = {t for t in palavras if t not in _stems(pergunta)}
@@ -184,11 +203,11 @@ class Agent:
         criticas = [e for e in evs if e.eid in citadas_eids and (e.status or {}).get("classe") in CLASSES_CRITICAS]
         contradiz_status = bool(criticas and RE_AFIRMA_VIGOR.search(corpo) and not RE_NEGA_VIGOR.search(corpo))
         nao_sabe = "NÃO HÁ EVIDÊNCIA SUFICIENTE" in resposta.upper()
-        ok = bool(citados or nao_sabe) and not invalidos and not sem_suporte and not vazamento and ancorada >= MIN_ANCORAGEM and not eco and not contradiz_status
+        ok = bool(citados or nao_sabe) and not invalidos and not sem_suporte and not vazamento and ancorada >= MIN_ANCORAGEM and not eco and not contradiz_status and not copia_exemplo and not sem_apoio_local
         return {"aprovada": ok, "citacoes_validas": sorted(set(citados) - set(invalidos)), "citacoes_invalidas": invalidos,
                 "referencias_sem_suporte": sorted(set(sem_suporte)), "referencias_so_mencionadas": sorted(set(so_mencionadas)), "sem_citacao": not citados and not nao_sabe, "vazamento_de_persona": vazamento,
                 "declarou_falta_de_evidencia": nao_sabe, "ancoragem_lexical": round(ancorada, 2),
-                "eco_da_pergunta": eco, "contradiz_status_critico": contradiz_status}
+                "eco_da_pergunta": eco, "contradiz_status_critico": contradiz_status, "copia_do_exemplo": copia_exemplo, "citacao_sem_apoio_na_evidencia": sem_apoio_local}
 
     # -- fluxo completo --------------------------------------------------------------------------
     def ask(self, pergunta: str, esferas: list[str] | None = None, promulgada_ate: str | None = None, debug: bool = False) -> dict:
@@ -226,13 +245,19 @@ class Agent:
         res = self.provider.generate(sistema, usuario)                                       # 7
         out["latencia_llm_s"], out["tokens"] = round(res.latency_s, 2), [res.prompt_tokens, res.completion_tokens]
         v = self.validate(res.text, evs, q)                                                     # 8
+        pedidas = {e.unit_id for e in evs} & set(self.retriever.last.diretos)     # unidades que a PERGUNTA nomeia (ex.: "Súmula 528 do STJ")
+        citadas_ev = set(re.findall(r"\[(E\d+)\]", res.text))
+        v["nao_cita_unidade_pedida"] = bool(pedidas and not any(e.eid in citadas_ev and e.unit_id in pedidas for e in evs))
+        if v["nao_cita_unidade_pedida"]:   # respondeu usando só outro trecho (observado em teste real com o modelo de 1,5B)
+            v["aprovada"] = False
         out["validacao"] = v
         out["prompt_version"] = PROMPT_VERSION
         if debug:
             out["resposta_bruta"] = res.text
             out["evidencias_texto"] = [e.texto for e in evs]
         if not v["aprovada"]:
-            out["motivo_abstencao"] = "A resposta gerada não passou na validação de referências e foi descartada (fail-closed)."
+            out["motivo_abstencao"] = ("A resposta gerada não se apoiou no dispositivo que a pergunta pediu e foi descartada (fail-closed)." if v["nao_cita_unidade_pedida"]
+                                       else "A resposta gerada não passou na validação de referências e foi descartada (fail-closed).")
             return out
         citadas = set(re.findall(r"\[(E\d+)\]", res.text))
         banner = [f"{e.norma} {e.rotulo}: " + AVISO_POR_CLASSE[(e.status or {}).get("classe")] for e in evs
