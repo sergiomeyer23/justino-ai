@@ -76,6 +76,11 @@ def unit_warnings(u: dict, st: dict | None) -> list[str]:
         warn.append("Dispositivo com marca de alteração por norma posterior; confira a redação vigente.")
     if "texto_com_ruido_ocr" in flags:
         warn.append("Texto com ruído de OCR; confira o documento oficial.")
+    if "trecho_revogado_ou_vetado" in flags:
+        warn.append("Dispositivo contém trecho marcado como revogado ou vetado; confira a redação vigente.")
+    # quando a norma já lista as emendas não integradas, esse aviso (mais completo) vem de warnings_for
+    if "consolidacao_possivelmente_desatualizada" in flags and not ((st or {}).get("marcadores") or {}).get("emendas_nao_consolidadas"):
+        warn.append("Consolidação possivelmente desatualizada; confira se há emendas posteriores.")
     if "somente_ementa" in flags:
         warn.append("Só a ementa está disponível; o texto integral não foi transcrito.")
     if "vigencia_nao_verificada" in flags:

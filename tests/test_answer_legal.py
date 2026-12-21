@@ -55,3 +55,16 @@ def test_stj_alterada_flag():
     u = seg.Unit("STJ-SUM:9", "STJ-SUM", "sumula", "Súmula 9", "", "x", meta={"status_oficial": "ALTERADA", "cancelada": False})
     sit, flags = annotate_unit(n, u)
     assert "alterada_no_stj" in flags and sit == "vigente_sem_marca"
+
+
+def test_marcas_de_revogado_e_de_consolidacao_viram_aviso():
+    from justino.answer import unit_warnings
+
+    u = {"situacao": "", "flags": '["trecho_revogado_ou_vetado", "consolidacao_possivelmente_desatualizada"]'}
+    avisos = unit_warnings(u, None)
+    assert any("revogado ou vetado" in a for a in avisos)
+    assert any("Consolidação possivelmente desatualizada" in a for a in avisos)
+    # com as emendas já listadas pela norma, não repete o aviso genérico
+    st = {"classe": "alterada", "marcadores": {"emendas_nao_consolidadas": "faltam a ELO 9"}}
+    avisos = unit_warnings(u, st)
+    assert any("faltam a ELO 9" in a for a in avisos) and not any("Consolidação possivelmente" in a for a in avisos)
