@@ -44,7 +44,7 @@ describe("RespostaView", () => {
     const f = { ...fonte, avisos: ["ATENÇÃO: súmula CANCELADA"], status: { ...fonte.status, classe: "sumula_cancelada", rotulo: "Súmula cancelada", gravidade: "critico" as const } };
     render(<RespostaView r={{ ...respostaOk, fontes: [f], avisos: ["Súmula 528: CANCELADA"] }} />);
     expect(screen.getAllByText(/Súmula cancelada/).length).toBeGreaterThan(0);
-    expect(screen.getByLabelText("Avisos de vigência")).toHaveTextContent("CANCELADA");
+    expect(screen.getByLabelText("Avisos")).toHaveTextContent("CANCELADA");
   });
   it("modo trechos não finge ser resposta de IA", () => {
     render(<RespostaView r={{ ...respostaOk, modo: "trechos", resposta: null, modelo: null }} />);

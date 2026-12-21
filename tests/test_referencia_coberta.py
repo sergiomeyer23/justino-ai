@@ -38,3 +38,5 @@ def test_artigo_inexistente_na_norma_citada_se_abstem(corpus):
 def test_um_dos_artigos_citados_existe_nao_se_abstem_por_isso(corpus):
     motivo = Gate(corpus, APELIDOS).check("arts. 6º e 999 do CDC")["motivo"]
     assert motivo is None
+    assert Gate(corpus, APELIDOS).check("arts. 6º e 999 do CDC")["avisos"] == ["O art. 999 de CDC não foi encontrado no acervo."]
+    assert Gate(corpus, APELIDOS).check("art. 6º do CDC")["avisos"] == []

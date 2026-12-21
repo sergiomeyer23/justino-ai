@@ -60,7 +60,7 @@ class Gate:
                 break
         motivo = motivo or self._artigo_ausente(parsed)
         return {"referencias": [r.as_dict() for r in refs_out], "motivo": motivo,
-                "artigos": [a.bruto for a in parsed.artigos]}
+                "artigos": [a.bruto for a in parsed.artigos], "avisos": self._artigos_ausentes(parsed)[0]}
 
     def reason(self, q: str, hits: list[Hit] | None = None) -> str | None:
         return self.check(q, hits)["motivo"]
@@ -77,23 +77,27 @@ class Gate:
                 arts.append((a, r))
         return normas, arts
 
-    def _artigo_ausente(self, parsed: R.Parsed) -> str | None:
-        """Motivo de abstenção quando nenhum dos artigos citados existe na norma citada: senão a busca mostraria o artigo
-        de mesmo número de outra lei. Só vale para norma integral e dividida em artigos."""
-        arts = self._citadas(parsed)[1]
-        if not arts or any(r.presenca != "integral" for _, r in arts):
-            return None
-
+    def _artigos_ausentes(self, parsed: R.Parsed) -> tuple[list[str], bool]:
+        """(um texto por artigo citado que não existe na norma citada, se algum artigo citado existe). Só vale para
+        norma integral e dividida em artigos: nas outras não dá para afirmar que o artigo não existe."""
         def tem(sql: str, *args: str) -> bool:
             return self.c.con.execute(f"SELECT 1 FROM units WHERE {sql} LIMIT 1", args).fetchone() is not None
 
-        for a, r in arts:
-            if any(tem("unit_id=? OR unit_id LIKE ?", uid, uid + "#%") for uid in _ids_artigo(a, r)):
-                return None
-        a, r = arts[0]
-        if not any(tem("norm_id=? AND unit_id LIKE '%:art.%'", nid) for nid in r.norm_ids):
-            return None
-        return f"O art. {a.artigo} de {r.referencia} não foi encontrado no acervo."
+        faltam, algum = [], False
+        for a, r in self._citadas(parsed)[1]:
+            if r.presenca != "integral" or any(tem("unit_id=? OR unit_id LIKE ?", uid, uid + "#%") for uid in _ids_artigo(a, r)):
+                algum = True
+            elif any(tem("norm_id=? AND unit_id LIKE '%:art.%'", nid) for nid in r.norm_ids):
+                faltam.append(f"O art. {a.artigo} de {r.referencia} não foi encontrado no acervo.")
+            else:
+                algum = True
+        return list(dict.fromkeys(faltam)), algum
+
+    def _artigo_ausente(self, parsed: R.Parsed) -> str | None:
+        """Motivo de abstenção quando nenhum dos artigos citados existe na norma citada: senão a busca mostraria o artigo
+        de mesmo número de outra lei."""
+        faltam, algum = self._artigos_ausentes(parsed)
+        return faltam[0] if faltam and not algum else None
 
     def termos_citados(self, q: str, unit_id: str) -> set[str]:
         """Radicais da própria referência (sigla, nome, "art. N") quando o trecho é da norma citada: o texto da lei não
@@ -140,7 +144,7 @@ def unit_warnings(u: dict, st: dict | None) -> list[str]:
 
 
 def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, min_cov: float | None = None, top_n: int = 3) -> dict:
-    chk = gate.check(q, hits) if gate else {"referencias": [], "motivo": None}
+    chk = gate.check(q, hits) if gate else {"referencias": [], "motivo": None, "avisos": []}
     reason = chk["motivo"]
     cites = []
     for h in hits[:top_n]:
@@ -160,6 +164,7 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
     if not cites:
         abstain, reason = True, reason or "Nada recuperado."
     return {"pergunta": q, "abstem": abstain, "motivo_abstencao": reason, "status_referencias": chk["referencias"],
+            "avisos": chk["avisos"],
             "citacoes": [] if abstain else cites,
             "aviso": "Resposta extrativa, não é parecer jurídico. Revisão por profissional habilitado necessária."}
 

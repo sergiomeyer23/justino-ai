@@ -338,7 +338,7 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
                     if x:
                         x["direto"] = x["unit_id"] in e.directed.last.diretos
                 return {"modo": "trechos", "abstem": r["abstem"], "motivo_abstencao": r["motivo_abstencao"], "resposta": None, "fontes": [x for x in fontes if x],
-                        "referencias_consultadas": _referencias(r["status_referencias"]), "validacao": None, "avisos": [], "limitacoes": [r["aviso"]],
+                        "referencias_consultadas": _referencias(r["status_referencias"]), "validacao": None, "avisos": r["avisos"], "limitacoes": [r["aviso"]],
                         "categoria_abstencao": _categoria(r["status_referencias"], r["motivo_abstencao"], False) if r["abstem"] else None,
                         "modelo": None, "latencia_llm_s": None, "intencao": None, "filtros": {"esferas": esf}}
             out = await be.run(f)

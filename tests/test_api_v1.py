@@ -213,3 +213,10 @@ def test_unidade_municipal_mostra_um_so_aviso_de_vigencia(tmp_path):
 
 def test_no_uso_local_o_feedback_continua_oferecido(db, tmp_path):
     assert client(db, tmp_path).get("/api/status").json()["feedback"] == {"gravavel": True}
+
+
+def test_artigo_inexistente_entre_varios_e_avisado(db, tmp_path):
+    q = {"pergunta": "direitos básicos do consumidor, arts. 6º e 999 da Lei 8.078/1990", "modo": "trechos"}
+    r = client(db, tmp_path).post("/api/perguntar", json=q).json()
+    assert [a for a in r["avisos"] if "art. 999" in a and "não foi encontrado" in a], r["avisos"]
+    assert not any("art. 6" in a for a in r["avisos"])

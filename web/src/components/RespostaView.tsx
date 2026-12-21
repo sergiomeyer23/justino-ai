@@ -102,7 +102,7 @@ export function RespostaView({ r }: { r: Resposta }) {
       )}
 
       {r.avisos.length > 0 && (
-        <section className="caixa critico" aria-label="Avisos de vigência">
+        <section className="caixa critico" aria-label="Avisos">
           <strong>Atenção:</strong>
           <ul>{r.avisos.map((a) => <li key={a}>{a}</li>)}</ul>
         </section>
