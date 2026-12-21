@@ -117,7 +117,7 @@ def test_status_juridico_da_unidade_e_avisos(tmp_path):
     assert st["classe"] == "sumula_cancelada" and any("CANCELADA" in w for w in warnings_for(st))
     st = unit_legal_status(c.con, "FED-CF-1988:art.5")            # sem verificação registrada
     assert st["classe"] == "vigencia_nao_verificada" and st["nivel"] == "norma"
-    assert any("NÃO verificada" in w for w in warnings_for(st))
+    assert any("não verificada" in w for w in warnings_for(st))
     r = answer(c, "Súmula 2", [Hit("STJ-SUM:2", 1.0)])
     assert r["citacoes"][0]["status_juridico"]["classe"] == "sumula_cancelada"
     assert any("CANCELADA" in a for a in r["citacoes"][0]["avisos"])

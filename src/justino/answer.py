@@ -10,7 +10,7 @@ import re
 import unicodedata
 
 from . import refs as R
-from .integrity import unit_legal_status, warnings_for
+from .integrity import AVISO_POR_CLASSE, unit_legal_status, warnings_for
 from .legal import describe
 from .presence import NormResolver, Resolucao, sumula_presence
 from .refs import load_aliases
@@ -84,7 +84,7 @@ def unit_warnings(u: dict, st: dict | None) -> list[str]:
     if "somente_ementa" in flags:
         warn.append("Só a ementa está disponível; o texto integral não foi transcrito.")
     if "vigencia_nao_verificada" in flags:
-        warn.append("Vigência não verificada contra a fonte oficial.")
+        warn.append(AVISO_POR_CLASSE["vigencia_nao_verificada"])   # mesmo texto do status: aparece uma vez só
     for w in warnings_for(st):
         if w not in warn:
             warn.append(w)

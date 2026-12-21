@@ -260,7 +260,7 @@ AVISO_POR_CLASSE = {
     "documento_incompleto": "O acervo não tem o texto integral desta norma; a resposta pode estar incompleta.",
     "parcialmente_revogada": "Norma com dispositivos revogados; confira o dispositivo.",
     "alterada": "Norma alterada; o texto do acervo pode não refletir a redação mais recente.",
-    "vigencia_nao_verificada": "Vigência NÃO verificada em fonte oficial.",
+    "vigencia_nao_verificada": "Vigência não verificada. Confirme na fonte oficial se ainda vale.",
 }
 
 

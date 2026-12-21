@@ -184,13 +184,12 @@ def test_banco_real_busca_direta_e_sumula_cancelada(tmp_path):
     assert all(f["link_oficial"] is None or f["link_oficial"].startswith("http") for f in s["fontes"])
 
 
-def _db_com_status(tmp_path, ajustar=lambda units: None):
+def _db_com_status(tmp_path):
     from conftest import make_norms_units
     from justino.ingest import write_db
     from justino.integrity import apply_to_db, apply_unit_status
 
     norms, units = make_norms_units()
-    ajustar(units)
     caminho = str(tmp_path / "status.db")
     con = write_db(norms, units, caminho)
     apply_to_db(con, norms, verif={"normas": {}})
@@ -204,3 +203,9 @@ def test_sumula_stj_sem_cancelamento_mostra_a_data_e_nao_aprova(tmp_path):
     assert u["status"]["rotulo"] == "Sem cancelamento no PDF do STJ de 05/12/2025"
     assert u["status"]["gravidade"] != "info"
     assert any("05/12/2025" in a for a in u["avisos"]) and not any("Vigência conferida" in a for a in u["avisos"])
+
+
+def test_unidade_municipal_mostra_um_so_aviso_de_vigencia(tmp_path):
+    c = client(_db_com_status(tmp_path), tmp_path)   # unidade municipal: a marca e o status dizem a mesma coisa
+    avisos = c.get("/api/unidade/CAS-LEI-1:art.1").json()["avisos"]
+    assert [a for a in avisos if "igência" in a] == ["Vigência não verificada. Confirme na fonte oficial se ainda vale."]
