@@ -44,7 +44,7 @@ async function chamar<T>(caminho: string, init?: RequestInit): Promise<T> {
     r = await fetch(caminho, { ...init, cache: "no-store", headers: { "content-type": "application/json", ...(init?.headers ?? {}) } });
   } catch (e) {
     if (e instanceof DOMException && e.name === "AbortError") throw e;
-    throw new ApiError(0, { codigo: "backend_fora", mensagem: "Sem conexão com o servidor local." });
+    throw new ApiError(0, { codigo: "backend_fora", mensagem: publico() ? "Sem conexão com o servidor. Tente de novo em instantes." : "Sem conexão com o servidor local." });
   }
   const texto = await r.text();
   let corpo: unknown = null;

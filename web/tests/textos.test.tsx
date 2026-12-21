@@ -49,6 +49,12 @@ describe("mensagens de erro", () => {
     expect(await erroDe()).toBe("O servidor não respondeu direito (erro 500). Tente de novo em instantes.");
     expect(mensagemDeErro(new Error("x"))).toBe("Não consegui concluir a consulta. Tente de novo em instantes.");
   });
+  it("sem rede: a mensagem publicada não fala em servidor local", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("fetch failed"));
+    expect((await api.status().catch((e) => e)).message).toBe("Sem conexão com o servidor local.");
+    vi.stubEnv("NEXT_PUBLIC_JUSTINO_PUBLICO", "1");
+    expect((await api.status().catch((e) => e)).message).toBe("Sem conexão com o servidor. Tente de novo em instantes.");
+  });
   it("uso local: mantém a pista do backend", async () => {
     expect(await erroDe()).toBe("Erro 500 do servidor local.");
     expect(mensagemDeErro(new Error("x"))).toMatch(/backend está ligado/);
