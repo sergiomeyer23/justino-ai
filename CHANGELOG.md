@@ -4,6 +4,15 @@
 
 Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo, os bancos e os vetores não fazem parte de nenhuma versão: não estão no repositório.
 
+## [0.7.0] - 25/12/2026
+
+Personalidade que ensina e caminho de treino próprio. Ter a versão no código não quer dizer que ela esteja no ar.
+
+- Personalidade pública do JUSTINO no produto (`src/justino/persona.py`): resposta direta primeiro, porquê com citação, exemplo do dia a dia, próximo passo prático e abstenção sem evidência. Vai para modelo local e externo; a persona privada continua só na máquina do dono.
+- Treino é de comportamento, não de decorar leis: dataset de exemplos revisados no formato da produção, com validador duro (`src/justino/treino.py`) — licença que permita uso comercial, citação dentro das evidências e nenhum dado pessoal/processual de gente real. Um exemplo inválido reprova o lote.
+- `scripts/treino_lora.py`: treino LoRA onde houver GPU, recusando modelo-base com licença research/non-commercial e gerando manifesto com hashes e licenças. Nenhum modelo foi treinado nesta versão (sem GPU nem exemplos revisados em quantidade).
+- [`docs/treinamento-personalidade.md`](docs/treinamento-personalidade.md) explica o desenho e registra a decisão pendente do dono sobre a licença do código (hoje Apache-2.0, que permite uso comercial por terceiros).
+
 ## [0.6.0] - 25/12/2026
 
 Modelo externo opcional (desligado por padrão). Ter a versão no código não quer dizer que ela esteja no ar.
