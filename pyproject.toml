@@ -1,6 +1,6 @@
 [project]
 name = "justino-ai"
-version = "0.7.1"
+version = "0.8.0"
 license = { text = "LicenseRef-Justino-NaoComercial" }
 description = "JUSTINO AI: pesquisa jurídica com evidências rastreáveis (RAG) / traceable legal-research assistant"
 requires-python = ">=3.11"

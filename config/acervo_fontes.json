@@ -1,0 +1,633 @@
+{
+ "descricao": "Catálogo de normas federais prioritárias para o acervo do JUSTINO (texto oficial do Planalto). Coleta com scripts/coletar_acervo.py; textos baixados ficam em data/ e não são versionados.",
+ "fonte": "Presidência da República — Planalto (planalto.gov.br/ccivil_03)",
+ "licenca_textos": "textos de leis são atos oficiais (Lei 9.610/1998, art. 8º, IV); conferir termos do portal",
+ "normas": [
+  {
+   "titulo": "Constituição da República Federativa do Brasil de 1988",
+   "tipo": "Constituição",
+   "numero": "",
+   "data": "1988-10-05",
+   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+  },
+  {
+   "titulo": "Código de Defesa do Consumidor (Lei 8.078/1990)",
+   "tipo": "Lei Ordinária",
+   "numero": "8078",
+   "data": "1990-09-11",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+  },
+  {
+   "titulo": "Código Civil (Lei 10.406/2002)",
+   "tipo": "Lei Ordinária",
+   "numero": "10406",
+   "data": "2002-01-10",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+  },
+  {
+   "titulo": "Código de Processo Civil (Lei 13.105/2015)",
+   "tipo": "Lei Ordinária",
+   "numero": "13105",
+   "data": "2015-03-16",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
+  },
+  {
+   "titulo": "Código Penal (Decreto-Lei 2.848/1940)",
+   "tipo": "Decreto-Lei",
+   "numero": "2848",
+   "data": "1940-12-07",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
+  },
+  {
+   "titulo": "Código de Processo Penal (Decreto-Lei 3.689/1941)",
+   "tipo": "Decreto-Lei",
+   "numero": "3689",
+   "data": "1941-10-03",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm"
+  },
+  {
+   "titulo": "Consolidação das Leis do Trabalho (Decreto-Lei 5.452/1943)",
+   "tipo": "Decreto-Lei",
+   "numero": "5452",
+   "data": "1943-05-01",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm"
+  },
+  {
+   "titulo": "Código Tributário Nacional (Lei 5.172/1966)",
+   "tipo": "Lei Ordinária",
+   "numero": "5172",
+   "data": "1966-10-25",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm"
+  },
+  {
+   "titulo": "Código de Trânsito Brasileiro (Lei 9.503/1997)",
+   "tipo": "Lei Ordinária",
+   "numero": "9503",
+   "data": "1997-09-23",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm"
+  },
+  {
+   "titulo": "Lei de Licitações e Contratos (Lei 14.133/2021)",
+   "tipo": "Lei Ordinária",
+   "numero": "14133",
+   "data": "2021-04-01",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm"
+  },
+  {
+   "titulo": "Lei de Falências e Recuperação de Empresas (Lei 11.101/2005)",
+   "tipo": "Lei Ordinária",
+   "numero": "11101",
+   "data": "2005-02-09",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm"
+  },
+  {
+   "titulo": "Lei de Improbidade Administrativa (Lei 8.429/1992)",
+   "tipo": "Lei Ordinária",
+   "numero": "8429",
+   "data": "1992-06-02",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
+  },
+  {
+   "titulo": "Código Eleitoral (Lei 4.737/1965)",
+   "tipo": "Lei Ordinária",
+   "numero": "4737",
+   "data": "1965-07-15",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm"
+  },
+  {
+   "titulo": "Lei Geral de Proteção de Dados (Lei 13.709/2018)",
+   "tipo": "Lei Ordinária",
+   "numero": "13709",
+   "data": "2018-08-14",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "titulo": "Estatuto da Criança e do Adolescente (Lei 8.069/1990)",
+   "tipo": "Lei Ordinária",
+   "numero": "8069",
+   "data": "1990-07-13",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm"
+  },
+  {
+   "titulo": "Estatuto da Pessoa Idosa (Lei 10.741/2003)",
+   "tipo": "Lei Ordinária",
+   "numero": "10741",
+   "data": "2003-10-01",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741compilado.htm"
+  },
+  {
+   "titulo": "Lei Maria da Penha (Lei 11.340/2006)",
+   "tipo": "Lei Ordinária",
+   "numero": "11340",
+   "data": "2006-08-07",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm"
+  },
+  {
+   "titulo": "Lei de Benefícios da Previdência Social (Lei 8.213/1991)",
+   "tipo": "Lei Ordinária",
+   "numero": "8213",
+   "data": "1991-07-24",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm"
+  },
+  {
+   "titulo": "Lei Orgânica da Seguridade Social (Lei 8.212/1991)",
+   "tipo": "Lei Ordinária",
+   "numero": "8212",
+   "data": "1991-07-24",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
+  },
+  {
+   "titulo": "Lei Orgânica da Assistência Social (Lei 8.742/1993)",
+   "tipo": "Lei Ordinária",
+   "numero": "8742",
+   "data": "1993-12-07",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8742.htm"
+  },
+  {
+   "titulo": "Lei de Diretrizes e Bases da Educação (Lei 9.394/1996)",
+   "tipo": "Lei Ordinária",
+   "numero": "9394",
+   "data": "1996-12-20",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9394.htm"
+  },
+  {
+   "titulo": "Lei Orgânica da Saúde (Lei 8.080/1990)",
+   "tipo": "Lei Ordinária",
+   "numero": "8080",
+   "data": "1990-09-19",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8080.htm"
+  },
+  {
+   "titulo": "Lei de Acesso à Informação (Lei 12.527/2011)",
+   "tipo": "Lei Ordinária",
+   "numero": "12527",
+   "data": "2011-11-18",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm"
+  },
+  {
+   "titulo": "Lei Anticorrupção (Lei 12.846/2013)",
+   "tipo": "Lei Ordinária",
+   "numero": "12846",
+   "data": "2013-08-01",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12846.htm"
+  },
+  {
+   "titulo": "Lei de Direitos Autorais (Lei 9.610/1998)",
+   "tipo": "Lei Ordinária",
+   "numero": "9610",
+   "data": "1998-02-19",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "titulo": "Lei de Propriedade Industrial (Lei 9.279/1996)",
+   "tipo": "Lei Ordinária",
+   "numero": "9279",
+   "data": "1996-05-14",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9279.htm"
+  },
+  {
+   "titulo": "Lei das Sociedades por Ações (Lei 6.404/1976)",
+   "tipo": "Lei Ordinária",
+   "numero": "6404",
+   "data": "1976-12-15",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"
+  },
+  {
+   "titulo": "Lei de Registros Públicos (Lei 6.015/1973)",
+   "tipo": "Lei Ordinária",
+   "numero": "6015",
+   "data": "1973-12-31",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm"
+  },
+  {
+   "titulo": "Lei do Inquilinato (Lei 8.245/1991)",
+   "tipo": "Lei Ordinária",
+   "numero": "8245",
+   "data": "1991-10-18",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm"
+  },
+  {
+   "titulo": "Lei de Condomínios e Incorporações (Lei 4.591/1964)",
+   "tipo": "Lei Ordinária",
+   "numero": "4591",
+   "data": "1964-12-16",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l4591.htm"
+  },
+  {
+   "titulo": "Estatuto da Cidade (Lei 10.257/2001)",
+   "tipo": "Lei Ordinária",
+   "numero": "10257",
+   "data": "2001-07-10",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10257.htm"
+  },
+  {
+   "titulo": "Lei Complementar do Simples Nacional (LC 123/2006)",
+   "tipo": "Lei Complementar",
+   "numero": "123",
+   "data": "2006-12-14",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+  },
+  {
+   "titulo": "Lei de Responsabilidade Fiscal (LC 101/2000)",
+   "tipo": "Lei Complementar",
+   "numero": "101",
+   "data": "2000-05-04",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm"
+  },
+  {
+   "titulo": "Lei de Execução Fiscal (Lei 6.830/1980)",
+   "tipo": "Lei Ordinária",
+   "numero": "6830",
+   "data": "1980-09-22",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6830.htm"
+  },
+  {
+   "titulo": "Lei da Ação Civil Pública (Lei 7.347/1985)",
+   "tipo": "Lei Ordinária",
+   "numero": "7347",
+   "data": "1985-07-24",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l7347orig.htm"
+  },
+  {
+   "titulo": "Lei dos Juizados Especiais (Lei 9.099/1995)",
+   "tipo": "Lei Ordinária",
+   "numero": "9099",
+   "data": "1995-09-26",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm"
+  },
+  {
+   "titulo": "Lei do Mandado de Segurança (Lei 12.016/2009)",
+   "tipo": "Lei Ordinária",
+   "numero": "12016",
+   "data": "2009-08-07",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12016.htm"
+  },
+  {
+   "titulo": "Lei do Processo Administrativo Federal (Lei 9.784/1999)",
+   "tipo": "Lei Ordinária",
+   "numero": "9784",
+   "data": "1999-01-29",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm"
+  },
+  {
+   "titulo": "Estatuto da Pessoa com Deficiência (Lei 13.146/2015)",
+   "tipo": "Lei Ordinária",
+   "numero": "13146",
+   "data": "2015-07-06",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm"
+  },
+  {
+   "titulo": "Lei de Drogas (Lei 11.343/2006)",
+   "tipo": "Lei Ordinária",
+   "numero": "11343",
+   "data": "2006-08-23",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm"
+  },
+  {
+   "titulo": "Estatuto do Desarmamento (Lei 10.826/2003)",
+   "tipo": "Lei Ordinária",
+   "numero": "10826",
+   "data": "2003-12-22",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm"
+  },
+  {
+   "titulo": "Lei de Crimes Ambientais (Lei 9.605/1998)",
+   "tipo": "Lei Ordinária",
+   "numero": "9605",
+   "data": "1998-02-12",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+  },
+  {
+   "titulo": "Código Florestal (Lei 12.651/2012)",
+   "tipo": "Lei Ordinária",
+   "numero": "12651",
+   "data": "2012-05-25",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+  },
+  {
+   "titulo": "Lei de Arbitragem (Lei 9.307/1996)",
+   "tipo": "Lei Ordinária",
+   "numero": "9307",
+   "data": "1996-09-23",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9307.htm"
+  },
+  {
+   "titulo": "Lei de Mediação (Lei 13.140/2015)",
+   "tipo": "Lei Ordinária",
+   "numero": "13140",
+   "data": "2015-06-26",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13140.htm"
+  },
+  {
+   "titulo": "Lei do Marco Civil da Internet (Lei 12.965/2014)",
+   "tipo": "Lei Ordinária",
+   "numero": "12965",
+   "data": "2014-04-23",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
+  },
+  {
+   "titulo": "Lei da Liberdade Econômica (Lei 13.874/2019)",
+   "tipo": "Lei Ordinária",
+   "numero": "13874",
+   "data": "2019-09-20",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13874.htm"
+  },
+  {
+   "titulo": "Lei de Execução Penal (Lei 7.210/1984)",
+   "tipo": "Lei Ordinária",
+   "numero": "7210",
+   "data": "1984-07-11",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l7210.htm"
+  },
+  {
+   "titulo": "Lei dos Crimes Hediondos (Lei 8.072/1990)",
+   "tipo": "Lei Ordinária",
+   "numero": "8072",
+   "data": "1990-07-25",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8072.htm"
+  },
+  {
+   "titulo": "Lei de Alimentos (Lei 5.478/1968)",
+   "tipo": "Lei Ordinária",
+   "numero": "5478",
+   "data": "1968-07-25",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l5478.htm"
+  },
+  {
+   "titulo": "Lei do Divórcio e Partilha (Lei 6.515/1977)",
+   "tipo": "Lei Ordinária",
+   "numero": "6515",
+   "data": "1977-12-26",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6515.htm"
+  },
+  {
+   "titulo": "Lei de Investigação de Paternidade (Lei 8.560/1992)",
+   "tipo": "Lei Ordinária",
+   "numero": "8560",
+   "data": "1992-12-29",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8560.htm"
+  },
+  {
+   "titulo": "Estatuto da Advocacia (Lei 8.906/1994)",
+   "tipo": "Lei Ordinária",
+   "numero": "8906",
+   "data": "1994-07-04",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm"
+  },
+  {
+   "titulo": "Lei Orgânica da Magistratura (LC 35/1979)",
+   "tipo": "Lei Complementar",
+   "numero": "35",
+   "data": "1979-03-14",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp35.htm"
+  },
+  {
+   "titulo": "Lei de Greve (Lei 7.783/1989)",
+   "tipo": "Lei Ordinária",
+   "numero": "7783",
+   "data": "1989-06-28",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l7783.htm"
+  },
+  {
+   "titulo": "Lei do FGTS (Lei 8.036/1990)",
+   "tipo": "Lei Ordinária",
+   "numero": "8036",
+   "data": "1990-05-11",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8036.htm"
+  },
+  {
+   "titulo": "Lei do Seguro-Desemprego (Lei 7.998/1990)",
+   "tipo": "Lei Ordinária",
+   "numero": "7998",
+   "data": "1990-01-11",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l7998.htm"
+  },
+  {
+   "titulo": "Lei Geral do Esporte (Lei 14.597/2023)",
+   "tipo": "Lei Ordinária",
+   "numero": "14597",
+   "data": "2023-06-14",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14597.htm"
+  },
+  {
+   "titulo": "Lei do Superendividamento (Lei 14.181/2021)",
+   "tipo": "Lei Ordinária",
+   "numero": "14181",
+   "data": "2021-07-01",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14181.htm"
+  },
+  {
+   "titulo": "Lei do Cadastro Positivo (Lei Complementar 166/2019)",
+   "tipo": "Lei Complementar",
+   "numero": "166",
+   "data": "2019-04-08",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp166.htm"
+  },
+  {
+   "titulo": "Lei do Sigilo Bancário (LC 105/2001)",
+   "tipo": "Lei Complementar",
+   "numero": "105",
+   "data": "2001-01-10",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp105.htm"
+  },
+  {
+   "titulo": "Lei de Lavagem de Dinheiro (Lei 9.613/1998)",
+   "tipo": "Lei Ordinária",
+   "numero": "9613",
+   "data": "1998-03-03",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9613compilado.htm"
+  },
+  {
+   "titulo": "Lei de Organização Criminosa (Lei 12.850/2013)",
+   "tipo": "Lei Ordinária",
+   "numero": "12850",
+   "data": "2013-08-02",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm"
+  },
+  {
+   "titulo": "Lei de Abuso de Autoridade (Lei 13.869/2019)",
+   "tipo": "Lei Ordinária",
+   "numero": "13869",
+   "data": "2019-09-05",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm"
+  },
+  {
+   "titulo": "Lei de Alienação Parental (Lei 12.318/2010)",
+   "tipo": "Lei Ordinária",
+   "numero": "12318",
+   "data": "2010-08-26",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12318.htm"
+  },
+  {
+   "titulo": "Lei de Adoção (Lei 12.010/2009)",
+   "tipo": "Lei Ordinária",
+   "numero": "12010",
+   "data": "2009-08-03",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12010.htm"
+  },
+  {
+   "titulo": "Lei do Bolsa Família (Lei 14.601/2023)",
+   "tipo": "Lei Ordinária",
+   "numero": "14601",
+   "data": "2023-06-19",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14601.htm"
+  },
+  {
+   "titulo": "Lei do Minha Casa Minha Vida (Lei 14.620/2023)",
+   "tipo": "Lei Ordinária",
+   "numero": "14620",
+   "data": "2023-07-13",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14620.htm"
+  },
+  {
+   "titulo": "Lei de Regularização Fundiária (Lei 13.465/2017)",
+   "tipo": "Lei Ordinária",
+   "numero": "13465",
+   "data": "2017-07-11",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13465.htm"
+  },
+  {
+   "titulo": "Lei de Desapropriação (Decreto-Lei 3.365/1941)",
+   "tipo": "Decreto-Lei",
+   "numero": "3365",
+   "data": "1941-06-21",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3365.htm"
+  },
+  {
+   "titulo": "Lei de Parcelamento do Solo Urbano (Lei 6.766/1979)",
+   "tipo": "Lei Ordinária",
+   "numero": "6766",
+   "data": "1979-12-19",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6766.htm"
+  },
+  {
+   "titulo": "Lei de Consórcios (Lei 11.795/2008)",
+   "tipo": "Lei Ordinária",
+   "numero": "11795",
+   "data": "2008-10-08",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm"
+  },
+  {
+   "titulo": "Lei do Cheque (Lei 7.357/1985)",
+   "tipo": "Lei Ordinária",
+   "numero": "7357",
+   "data": "1985-09-02",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l7357.htm"
+  },
+  {
+   "titulo": "Lei da Duplicata (Lei 5.474/1968)",
+   "tipo": "Lei Ordinária",
+   "numero": "5474",
+   "data": "1968-07-18",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l5474.htm"
+  },
+  {
+   "titulo": "Lei de Protesto de Títulos (Lei 9.492/1997)",
+   "tipo": "Lei Ordinária",
+   "numero": "9492",
+   "data": "1997-09-10",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9492.htm"
+  },
+  {
+   "titulo": "Lei de Alienação Fiduciária de Imóvel (Lei 9.514/1997)",
+   "tipo": "Lei Ordinária",
+   "numero": "9514",
+   "data": "1997-11-20",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm"
+  },
+  {
+   "titulo": "Lei do Sistema Financeiro da Habitação (Lei 4.380/1964)",
+   "tipo": "Lei Ordinária",
+   "numero": "4380",
+   "data": "1964-08-21",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l4380.htm"
+  },
+  {
+   "titulo": "Lei de Planos de Saúde (Lei 9.656/1998)",
+   "tipo": "Lei Ordinária",
+   "numero": "9656",
+   "data": "1998-06-03",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm"
+  },
+  {
+   "titulo": "Lei de Vigilância Sanitária e ANVISA (Lei 9.782/1999)",
+   "tipo": "Lei Ordinária",
+   "numero": "9782",
+   "data": "1999-01-26",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9782.htm"
+  },
+  {
+   "titulo": "Lei de Telecomunicações (Lei 9.472/1997)",
+   "tipo": "Lei Ordinária",
+   "numero": "9472",
+   "data": "1997-07-16",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9472.htm"
+  },
+  {
+   "titulo": "Lei de Energia Elétrica (Lei 9.427/1996)",
+   "tipo": "Lei Ordinária",
+   "numero": "9427",
+   "data": "1996-12-26",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9427.htm"
+  },
+  {
+   "titulo": "Lei de Saneamento Básico (Lei 11.445/2007)",
+   "tipo": "Lei Ordinária",
+   "numero": "11445",
+   "data": "2007-01-05",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11445.htm"
+  },
+  {
+   "titulo": "Lei de Resíduos Sólidos (Lei 12.305/2010)",
+   "tipo": "Lei Ordinária",
+   "numero": "12305",
+   "data": "2010-08-02",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm"
+  },
+  {
+   "titulo": "Lei de Recursos Hídricos (Lei 9.433/1997)",
+   "tipo": "Lei Ordinária",
+   "numero": "9433",
+   "data": "1997-01-08",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9433.htm"
+  },
+  {
+   "titulo": "Lei de Política Nacional do Meio Ambiente (Lei 6.938/1981)",
+   "tipo": "Lei Ordinária",
+   "numero": "6938",
+   "data": "1981-08-31",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm"
+  },
+  {
+   "titulo": "Lei de Licenciamento e Crimes contra a Ordem Tributária (Lei 8.137/1990)",
+   "tipo": "Lei Ordinária",
+   "numero": "8137",
+   "data": "1990-12-27",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8137.htm"
+  }
+ ],
+ "jurisprudencia": [
+  {
+   "titulo": "Súmulas Vinculantes do STF",
+   "tipo": "Súmula Vinculante",
+   "url": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1184",
+   "fonte": "STF"
+  },
+  {
+   "titulo": "Súmulas do STJ",
+   "tipo": "Súmula",
+   "url": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=SUMU&ordenacao&pesquisaAmigavel=+467",
+   "fonte": "STJ"
+  }
+ ],
+ "fora_do_acervo_comercial": [
+  {
+   "fonte": "CNJ DataJud (API pública)",
+   "motivo": "termo de uso veda exploração comercial dos dados; metadados de processo, sem inteiro teor. Não usar no produto comercial."
+  },
+  {
+   "fonte": "Processos de terceiros / segredo de justiça",
+   "motivo": "dado pessoal e sigilo; nunca treinar nem indexar."
+  }
+ ]
+}

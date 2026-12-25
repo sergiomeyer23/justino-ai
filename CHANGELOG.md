@@ -4,6 +4,15 @@
 
 Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo, os bancos e os vetores não fazem parte de nenhuma versão: não estão no repositório.
 
+## [0.8.0] - 25/12/2026
+
+Ampliação do acervo jurídico a partir de fonte oficial pública.
+
+- Catálogo prioritário federal (`config/acervo_fontes.json`): 86 normas — códigos e leis do cotidiano (consumidor, trabalho, família, previdência, trânsito, tributário, penal), incluindo as lacunas da auditoria (Lei 14.133, 11.101, 8.429 e Código Eleitoral).
+- Coletor `scripts/coletar_acervo.py`: baixa do normas.leg.br (Congresso Nacional) pela API pública e URN Lex, preferindo a Compilação Monovigente (texto vigente), com pausa entre pedidos, retomada e manifesto de proveniência (URN, versão do texto, licença da fonte, SHA-256, artigos reconhecidos). O Planalto derruba cliente automatizado, por isso não é a fonte da coleta.
+- Coleta executada em 25/12/2026 fora do repositório (`data/`, não versionado): 86 normas, 13.008 artigos reconhecidos, 9,4 milhões de caracteres. Lei do Cheque veio em texto antigo com artigos não reconhecidos pelo contador; ingestão e medição de busca são a etapa seguinte.
+- [`docs/plano-acervo.md`](docs/plano-acervo.md): fontes, volumes, licenças e o ciclo treino/retreino. CNJ DataJud fica fora do produto comercial (termo de uso veda exploração comercial); processo de terceiro e segredo de justiça nunca entram.
+
 ## [0.7.1] - 25/12/2026
 
 Troca de licença, por decisão do dono: o JUSTINO é produto dele.
