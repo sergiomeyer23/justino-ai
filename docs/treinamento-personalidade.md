@@ -55,11 +55,10 @@ máquina do dono e nunca sai para provedor externo.
 
 - **Modelo-base e dados de treino:** só licença que permita uso comercial,
   para o dono poder vender o JUSTINO sem dever satisfação ao provedor.
-- **Código deste repositório:** hoje está sob **Apache-2.0**, que permite a
-  qualquer pessoa usar, inclusive comercialmente. Se a decisão é "o Justino é
-  meu e ninguém mais comercializa", isso exige trocar a licença das próximas
-  versões (proprietária ou source-available não-comercial) — decisão do dono,
-  registrada aqui como pendente. Versões já publicadas sob Apache-2.0
-  continuam sob Apache-2.0 para quem já as pegou.
+- **Código deste repositório:** decisão do dono em 25/12/2026 — a partir da
+  0.7.1 vale a licença de uso não comercial do `LICENSE`: estudo e uso pessoal
+  liberados, uso comercial exclusivo dele, salvo autorização escrita. Versões
+  até a 0.7.0 saíram sob Apache-2.0 e continuam sob ela para quem já as pegou;
+  isso não tem como desfazer.
 - **Acervo jurídico:** textos de fonte oficial, fora do repositório, seguindo
   as condições das fontes. Personalidade privada e conversas: fora do git.

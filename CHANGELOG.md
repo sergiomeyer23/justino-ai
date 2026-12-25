@@ -4,6 +4,14 @@
 
 Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo, os bancos e os vetores não fazem parte de nenhuma versão: não estão no repositório.
 
+## [0.7.1] - 25/12/2026
+
+Troca de licença, por decisão do dono: o JUSTINO é produto dele.
+
+- Da 0.7.1 em diante, o código original vale sob a licença de uso não comercial do `LICENSE`: estudo e uso pessoal liberados; uso comercial (vender, SaaS, embutir em produto pago, prestar serviço remunerado) é exclusivo de Sérgio Gabriel Meyer Camargo, salvo autorização prévia e por escrito dele. Nome e marca também ficam reservados.
+- Versões até a 0.7.0 foram publicadas sob Apache-2.0 e continuam sob ela para quem as obteve na época; a troca vale para frente.
+- Bibliotecas, modelos e acervo de terceiros seguem as licenças dos respectivos titulares, sem alteração.
+
 ## [0.7.0] - 25/12/2026
 
 Personalidade que ensina e caminho de treino próprio. Ter a versão no código não quer dizer que ela esteja no ar.
@@ -11,7 +19,7 @@ Personalidade que ensina e caminho de treino próprio. Ter a versão no código 
 - Personalidade pública do JUSTINO no produto (`src/justino/persona.py`): resposta direta primeiro, porquê com citação, exemplo do dia a dia, próximo passo prático e abstenção sem evidência. Vai para modelo local e externo; a persona privada continua só na máquina do dono.
 - Treino é de comportamento, não de decorar leis: dataset de exemplos revisados no formato da produção, com validador duro (`src/justino/treino.py`) — licença que permita uso comercial, citação dentro das evidências e nenhum dado pessoal/processual de gente real. Um exemplo inválido reprova o lote.
 - `scripts/treino_lora.py`: treino LoRA onde houver GPU, recusando modelo-base com licença research/non-commercial e gerando manifesto com hashes e licenças. Nenhum modelo foi treinado nesta versão (sem GPU nem exemplos revisados em quantidade).
-- [`docs/treinamento-personalidade.md`](docs/treinamento-personalidade.md) explica o desenho e registra a decisão pendente do dono sobre a licença do código (hoje Apache-2.0, que permite uso comercial por terceiros).
+- [`docs/treinamento-personalidade.md`](docs/treinamento-personalidade.md) explica o desenho e registra a decisão do dono sobre a licença do código (resolvida na 0.7.1: uso comercial exclusivo dele).
 
 ## [0.6.0] - 25/12/2026
 

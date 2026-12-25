@@ -1,15 +1,23 @@
 JUSTINO AI
-Copyright 2026 JUSTINO AI contributors
+Copyright (c) 2026 Sérgio Gabriel Meyer Camargo. Todos os direitos reservados.
 
-O código original deste repositório (src/, scripts/, eval/, tests/, config/ de metadados e a documentação em docs/)
-é licenciado sob a Apache License 2.0 (arquivo LICENSE).
+O código original deste repositório (src/, scripts/, eval/, tests/, treino/, config/ de metadados
+e a documentação em docs/) é licenciado sob a Licença de uso não comercial do arquivo LICENSE,
+a partir da versão 0.7.1: estudo e uso pessoal são permitidos; uso comercial é exclusivo do
+titular, salvo autorização prévia e por escrito dele. Versões até a 0.7.0 foram publicadas sob a
+Apache License 2.0 e continuam sob ela para quem as obteve na época.
 
 A licença NÃO se aplica a, e este repositório NÃO distribui:
   - o acervo jurídico (legislação, súmulas, extratos de Diário Oficial e demais textos de terceiros);
   - conversas recuperadas do NotebookLM e a personalidade original do JUSTINO (config/personality.md, privado);
   - bancos de dados, índices e saídas de OCR gerados a partir do acervo (data/).
 Os textos normativos pertencem às suas fontes oficiais e seguem as condições de uso dessas fontes.
+Bibliotecas e modelos de terceiros seguem as licenças dos respectivos titulares.
 
-This repository's original code and documentation are licensed under the Apache License 2.0. The license does not cover,
-and the repository does not distribute, the legal corpus, the recovered conversations or private persona, or any database,
-index or OCR output derived from the corpus.
+This repository's original code and documentation are licensed under the non-commercial license
+in LICENSE from version 0.7.1 onward: study and personal use are allowed; commercial use is
+reserved to the copyright holder unless he authorizes it in writing beforehand. Versions up to
+0.7.0 were published under the Apache License 2.0 and remain under it for those who obtained
+them at the time. The license does not cover, and the repository does not distribute, the legal
+corpus, the recovered conversations or private persona, or any database, index or OCR output
+derived from the corpus.

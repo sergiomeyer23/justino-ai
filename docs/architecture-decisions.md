@@ -63,7 +63,7 @@ O pedido indicou quatro livros. **O que foi efetivamente consultado:** as págin
 - Texto nativo primeiro; OCR só em páginas digitalizadas; confiança registrada; trechos duvidosos sinalizados para revisão. Nenhum modelo gerador reescreve texto jurídico.
 
 ## D14. Licença
-- Apache 2.0 só para o código original (`LICENSE`, `NOTICE`). Acervo, conversas e personalidade ficam fora do repositório.
+- Licença só para o código original (`LICENSE`, `NOTICE`): Apache-2.0 até a 0.7.0; da 0.7.1 em diante, uso não comercial com comercial exclusivo do titular. Acervo, conversas e personalidade ficam fora do repositório.
 
 ## D15. O que não foi decidido (estado ao fim da Fase 3)
 Servidor e deploy (não autorizado); frontend (resolvido na Fase 4, ver D16 a D22); qual modelo de linguagem usar (nenhum avaliado serve com segurança); escolha final entre A e C (sem diferença significativa); atualização dos seis textos federais possivelmente desatualizados.
