@@ -32,7 +32,7 @@ describe("Perguntar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
     await screen.findByText("Resposta gerada por IA local");
     const corpo = JSON.parse((f.mock.calls.find((c) => c[0] === "/api/perguntar")![1] as RequestInit).body as string);
-    expect(corpo).toEqual({ pergunta: "igualdade perante a lei", esferas: null, modo: "agente" });
+    expect(corpo).toEqual({ pergunta: "igualdade perante a lei", esferas: null, modo: "agente", aceite_externo: false });
     expect(ler()[0]).toMatchObject({ consulta: "igualdade perante a lei", tipo: "pergunta", abstem: false });
     expect(screen.getByRole("heading", { name: "Esta resposta ajudou?" })).toBeInTheDocument();
   });
@@ -87,7 +87,7 @@ describe("Perguntar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
     await waitFor(() => expect(f.mock.calls.some((c) => c[0] === "/api/perguntar")).toBe(true));
     const corpo = JSON.parse((f.mock.calls.find((c) => c[0] === "/api/perguntar")![1] as RequestInit).body as string);
-    expect(corpo).toEqual({ pergunta: "consumidor", esferas: ["federal"], modo: "trechos" });
+    expect(corpo).toEqual({ pergunta: "consumidor", esferas: ["federal"], modo: "trechos", aceite_externo: false });
   });
   it("sem lugar para guardar, o formulário de comentário não aparece", async () => {
     mock({ "/api/status": () => json({ ...statusOk, feedback: { gravavel: false } }), "/api/perguntar": () => json(respostaOk) });
@@ -97,6 +97,21 @@ describe("Perguntar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
     await screen.findByText("Resposta gerada por IA local");
     expect(screen.queryByRole("heading", { name: "Esta resposta ajudou?" })).toBeNull();
+  });
+  it("modelo externo: só envia depois do aceite e manda aceite_externo", async () => {
+    const f = mock({ "/api/status": () => json({ ...statusOk, modelo: { nome: "externo:teste", disponivel: null, configurado: true, externo: true } }),
+                     "/api/perguntar": () => json(respostaOk) });
+    render(<Perguntar />);
+    await waitFor(() => expect(screen.getByLabelText(/Resposta escrita pela IA externa/)).toBeEnabled());
+    fireEvent.click(screen.getByLabelText(/Resposta escrita pela IA externa/));
+    fireEvent.change(screen.getByLabelText("Sua pergunta"), { target: { value: "consumidor" } });
+    expect(screen.getByRole("button", { name: "Perguntar" })).toBeDisabled();
+    fireEvent.click(screen.getByLabelText(/limpa de identificadores/));
+    expect(screen.getByRole("button", { name: "Perguntar" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Perguntar" }));
+    await waitFor(() => expect(f.mock.calls.some((c) => c[0] === "/api/perguntar")).toBe(true));
+    const corpo = JSON.parse((f.mock.calls.find((c) => c[0] === "/api/perguntar")![1] as RequestInit).body as string);
+    expect(corpo).toEqual({ pergunta: "consumidor", esferas: null, modo: "agente", aceite_externo: true });
   });
   it("com modelo disponível começa em “só trechos” e apenas oferece a IA", async () => {
     mock({ "/api/status": () => json(statusOk) });

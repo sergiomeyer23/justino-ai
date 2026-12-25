@@ -63,8 +63,8 @@ async function chamar<T>(caminho: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   status: (signal?: AbortSignal) => chamar<StatusApi>("/api/status", { signal }),
-  perguntar: (pergunta: string, esferas: Esfera[], modo: "agente" | "trechos", signal?: AbortSignal) =>
-    chamar<Resposta>("/api/perguntar", { method: "POST", body: JSON.stringify({ pergunta, esferas: esferas.length ? esferas : null, modo }), signal }),
+  perguntar: (pergunta: string, esferas: Esfera[], modo: "agente" | "trechos", signal?: AbortSignal, aceiteExterno = false) =>
+    chamar<Resposta>("/api/perguntar", { method: "POST", body: JSON.stringify({ pergunta, esferas: esferas.length ? esferas : null, modo, aceite_externo: aceiteExterno }), signal }),
   buscar: (q: string, esferas: Esfera[], k: number, signal?: AbortSignal) =>
     chamar<Busca>("/api/busca", { method: "POST", body: JSON.stringify({ q, esferas: esferas.length ? esferas : null, k }), signal }),
   feedback: (corpo: { avaliacao: "util" | "inutil" | "erro"; comentario?: string; unit_ids: string[]; abstencao?: boolean; modo?: string; consulta?: string; resposta_id?: string }) =>

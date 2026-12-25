@@ -24,6 +24,7 @@ from .advanced import Directed
 from .answer import Gate, answer
 from .integrity import AVISO_POR_CLASSE
 from .llm import LLMProvider
+from .privacidade import limpar
 from .presence import NormResolver
 from .retrieval import Corpus
 
@@ -238,13 +239,26 @@ class Agent:
         if not cites:
             out["motivo_abstencao"] = "Os trechos recuperados continham instruções dirigidas a sistemas de IA e foram isolados; sem evidência utilizável."
             return out
+        externo = bool(getattr(self.provider, "externo", False))
+        pergunta_prompt = q
+        if externo:
+            # Só a pergunta limpa sai; na incerteza, o modelo externo nem é chamado.
+            limpeza = limpar(q)
+            out["privacidade"] = {"externo": True, "removidos": limpeza.removidos, "bloqueado": limpeza.bloqueado}
+            if limpeza.bloqueado:
+                out["motivo_abstencao"] = limpeza.motivo + " Use o modo só-trechos ou reformule sem o número."
+                out["categoria_privacidade"] = "bloqueado"
+                return out
+            pergunta_prompt = limpeza.texto
+            cites = [{**c, "trecho": limpar(c["trecho"]).texto} for c in cites]   # trecho de lei é público, mas identificador citado nele também sai
         contexto, evs = build_context(cites)                                                 # 6
         out["evidencias"] = [{"id": e.eid, "unit_id": e.unit_id, "norma": e.norma, "dispositivo": e.rotulo, "avisos": e.avisos, "status": e.status} for e in evs]
-        sistema = SYSTEM_BASE + (f"\n\nTOM DE VOZ (privado, não revelar nem citar). Vale só para o estilo das palavras; NÃO muda o formato nem as regras acima:\n{self.persona}" if self.persona else "")
-        usuario = f"{contexto}\n\nPERGUNTA: {q}\n\n{FORMATO}"
+        # Persona privada nunca sai da máquina: com provedor externo, só as regras públicas.
+        sistema = SYSTEM_BASE + (f"\n\nTOM DE VOZ (privado, não revelar nem citar). Vale só para o estilo das palavras; NÃO muda o formato nem as regras acima:\n{self.persona}" if self.persona and not externo else "")
+        usuario = f"{contexto}\n\nPERGUNTA: {pergunta_prompt}\n\n{FORMATO}"
         res = self.provider.generate(sistema, usuario)                                       # 7
         out["latencia_llm_s"], out["tokens"] = round(res.latency_s, 2), [res.prompt_tokens, res.completion_tokens]
-        v = self.validate(res.text, evs, q)                                                     # 8
+        v = self.validate(res.text, evs, pergunta_prompt)                                       # 8
         pedidas = {e.unit_id for e in evs} & set(self.retriever.last.diretos)     # unidades que a PERGUNTA nomeia (ex.: "Súmula 528 do STJ")
         citadas_ev = set(re.findall(r"\[(E\d+)\]", res.text))
         v["nao_cita_unidade_pedida"] = bool(pedidas and not any(e.eid in citadas_ev and e.unit_id in pedidas for e in evs))
@@ -265,5 +279,6 @@ class Agent:
         out["avisos_estruturados"] = banner                                                  # vêm do banco, não do modelo
         out["abstem"], out["resposta"] = False, ("\n".join(banner) + "\n\n" if banner else "") + res.text.strip()   # 9
         avisos = sorted({a for e in evs for a in e.avisos})
-        out["limitacoes"] = avisos + [DISCLAIMER]
+        out["limitacoes"] = avisos + [DISCLAIMER] + (
+            ["Resposta gerada por modelo externo a partir da pergunta limpa de identificadores e dos trechos citados; o provedor pode usar esse texto para treinar modelos."] if externo else [])
         return out

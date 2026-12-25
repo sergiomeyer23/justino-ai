@@ -15,6 +15,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
   const [esferas, setEsferas] = useState<Esfera[]>(inicial?.esferas ?? []);
   const pub = publico(); // versão publicada: só trechos, sem opção de IA
   const [modo, setModo] = useState<"agente" | "trechos">("trechos") // a IA só é escolhida pela pessoa, e só se o servidor confirmar o modelo;
+  const [aceiteExterno, setAceiteExterno] = useState(false);
   const [status, setStatus] = useState<StatusApi | null>(null);
   const [falhaStatus, setFalhaStatus] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
@@ -49,7 +50,9 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
     el.scrollIntoView?.({ block: "start", behavior: calmo ? "auto" : "smooth" });
   }, [resp]);
 
-  const modeloOk = status?.modelo.disponivel === true;
+  const externo = status?.modelo.externo === true;
+  const modeloOk = externo ? status?.modelo.configurado === true : status?.modelo.disponivel === true;
+  const mostrarModo = !pub || externo; // publicada: IA só aparece se o servidor ligou o modelo externo de propósito
   const etapa = modo === "agente" ? "Procurando as fontes e gerando a resposta" : "Procurando no acervo";
   const demora =
     modo === "agente" && seg > 20
@@ -71,7 +74,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
     setConsultaFeita(q);
     ctl.current = new AbortController();
     try {
-      const r = await api.perguntar(q, esferas, modo, ctl.current.signal);
+      const r = await api.perguntar(q, esferas, modo, ctl.current.signal, aceiteExterno);
       setResp(r);
       hist.adicionar({
         tipo: "pergunta", consulta: q, esferas, modo: r.modo, abstem: r.abstem, resposta: r.resposta, motivo: r.motivo_abstencao,
@@ -91,7 +94,7 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
         {pub ? "Mostramos os trechos de leis, súmulas e normas do acervo que mais combinam com a pergunta, sempre com a fonte. Não é parecer jurídico." : "Respostas vêm de leis, súmulas e normas do acervo local, sempre com a fonte. Não é parecer jurídico."}
       </p>
       {falhaStatus && <p role="alert" className="caixa critico">{falhaStatus}</p>}
-      {!pub && status && !modeloOk && (
+      {!pub && !externo && status && !modeloOk && (
         <p role="status" className="caixa atencao">
           O modelo de linguagem local não está disponível agora. Você ainda pode usar o modo “Só trechos do acervo”, que não precisa dele.
         </p>
@@ -110,22 +113,28 @@ export function Perguntar({ inicial }: { inicial?: { consulta: string; esferas: 
           ))}
         </div>
         <FiltroEsferas nome="esferas" valor={esferas} onChange={setEsferas} />
-        {!pub && <fieldset>
+        {mostrarModo && <fieldset>
           <legend>Tipo de resposta</legend>
           <div className="opcoes">
             <label className="opcao">
               <input type="radio" name="modo" checked={modo === "agente"} onChange={() => setModo("agente")} disabled={!modeloOk} />
-              Resposta escrita pela IA local (mais lenta)
+              {externo ? "Resposta escrita pela IA externa" : "Resposta escrita pela IA local (mais lenta)"}
             </label>
             <label className="opcao">
               <input type="radio" name="modo" checked={modo === "trechos"} onChange={() => setModo("trechos")} />
               Só trechos do acervo (rápido)
             </label>
           </div>
-          {modo === "agente" && <p className="muted pequeno" style={{ margin: 0 }}>O modelo roda só no processador deste computador. Nos testes da Fase 3 levou de 18 s (mediana) a 58 s (máximo).</p>}
+          {modo === "agente" && !externo && <p className="muted pequeno" style={{ margin: 0 }}>O modelo roda só no processador deste computador. Nos testes da Fase 3 levou de 18 s (mediana) a 58 s (máximo).</p>}
+          {modo === "agente" && externo && (
+            <label className="opcao">
+              <input type="checkbox" checked={aceiteExterno} onChange={(e) => setAceiteExterno(e.target.checked)} />
+              Entendo que a pergunta, limpa de identificadores (CPF, e-mail, telefone, processo), e os trechos citados saem para o provedor externo, que pode usá-los para treinar modelos. Se a limpeza não tiver certeza, a IA não é chamada.
+            </label>
+          )}
         </fieldset>}
         <div className="acoes">
-          <button type="submit" disabled={carregando || texto.trim().length < 2}>{carregando ? "Consultando…" : "Perguntar"}</button>
+          <button type="submit" disabled={carregando || texto.trim().length < 2 || (modo === "agente" && externo && !aceiteExterno)}>{carregando ? "Consultando…" : "Perguntar"}</button>
           {carregando && (
             <button type="button" className="secundario" onClick={() => ctl.current?.abort()}>Cancelar</button>
           )}

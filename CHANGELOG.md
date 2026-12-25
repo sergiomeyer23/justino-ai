@@ -4,6 +4,16 @@
 
 Como o número sobe: [`docs/lancar-versao.md`](docs/lancar-versao.md). O acervo, os bancos e os vetores não fazem parte de nenhuma versão: não estão no repositório.
 
+## [0.6.0] - 25/12/2026
+
+Modelo externo opcional (desligado por padrão). Ter a versão no código não quer dizer que ela esteja no ar.
+
+- Novo provedor `externo:<modelo>` (API compatível com OpenAI, HTTPS obrigatório, chave só em variável de ambiente), ligado apenas com `JUSTINO_LLM_BASE_URL`, `JUSTINO_LLM_API_KEY` e `JUSTINO_LLM_EXTERNO_ACEITE=1`. Sem isso, nada muda: local continua Ollama/só-trechos e a versão publicada continua só-trechos.
+- Antes de sair, a pergunta passa pela limpeza de identificadores (`src/justino/privacidade.py`): CPF/CNPJ com dígito verificador conferido, e-mail, telefone, CEP, RG, processo (CNJ) e nome rotulado viram marcadores. Na incerteza (número suspeito), o modelo externo não é chamado e o sistema se abstém com o motivo.
+- A persona privada nunca vai para o provedor externo; os trechos citados também são limpos.
+- Quem pergunta precisa aceitar explicitamente (tela e API `aceite_externo`), com aviso de que o provedor pode usar o texto para treinar modelos. Detalhes e limites em [`docs/modelo-externo.md`](docs/modelo-externo.md).
+- Limite conhecido: nome próprio sem rótulo não é detectável por regras; a limpeza reduz risco, não garante anonimato.
+
 ## [0.5.2] - 21/12/2026
 
 Correções e documentação. Ter a versão no código não quer dizer que ela esteja no ar.

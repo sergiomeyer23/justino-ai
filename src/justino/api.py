@@ -2,7 +2,9 @@
 
 Execução local:  JUSTINO_DB=data/justino.db uvicorn justino.api:app --host 127.0.0.1 --port 8000 --no-access-log
 Uso local: sem autenticação, NÃO expor na internet. Versão publicada (JUSTINO_PRODUCAO=1, ver docs/deploy-gratis.md): código de acesso em toda rota,
-limite por minuto, só trechos, só o host do servidor. O acervo só é lido aqui; o navegador nunca fala com o banco.
+limite por minuto e só trechos, salvo se o modelo externo for ligado de propósito (JUSTINO_LLM=externo:<modelo> +
+JUSTINO_LLM_BASE_URL + JUSTINO_LLM_API_KEY + JUSTINO_LLM_EXTERNO_ACEITE=1): aí a IA só responde com código de acesso,
+aceite de quem pergunta e pergunta limpa de identificadores (ver privacidade.py). O acervo só é lido aqui; o navegador nunca fala com o banco.
 
 Rotas v1 (usadas pela interface web): /api/status, /api/perguntar, /api/busca, /api/unidade/{id}, /api/norma/{id}, /api/feedback.
 Rotas legadas (protótipo da Fase 2, mantidas): /health, /search, /answer.
@@ -36,7 +38,7 @@ from .advanced import ESFERAS, Directed
 from .agent import Agent
 from .answer import Gate, answer, unit_warnings
 from .integrity import STJ_SEM_CANCELAMENTO, unit_legal_status
-from .llm import OllamaProvider
+from .llm import ExternoProvider, OllamaProvider
 from .retrieval import Corpus, Lexical
 
 VERSION = __version__
@@ -107,7 +109,7 @@ class _Estado:
     def agent(self) -> Agent:
         prov = self.backend.provider()
         if prov is None:
-            raise ErroApi(409, "modelo_indisponivel", "Nenhum modelo local configurado. Use o modo de trechos (sem geração de texto).")
+            raise ErroApi(409, "modelo_indisponivel", "Nenhum modelo configurado. Use o modo de trechos (sem geração de texto).")
         if self._agent is None or self._agent.provider is not prov:
             self._agent = Agent(self.corpus, self.directed, prov)
         return self._agent
@@ -159,14 +161,26 @@ class Backend:
         if self._prov_gen != self.gen:
             arg = self._provider_arg
             if arg == "env":
-                nome = "none" if Acesso.producao() else os.environ.get("JUSTINO_LLM", "ollama:qwen2.5:1.5b")   # publicada: modo trechos travado
+                nome = os.environ.get("JUSTINO_LLM", "ollama:qwen2.5:1.5b")
+                if Acesso.producao() and not nome.startswith("externo:"):
+                    nome = "none"   # publicada: trechos, salvo modelo externo ligado de propósito (abaixo)
                 if nome in ("", "none"):
                     arg = None
                 elif nome.startswith("ollama:"):
                     arg = OllamaProvider(nome.split(":", 1)[1], os.environ.get("JUSTINO_OLLAMA_URL", "http://localhost:11434"),
                                          timeout=int(os.environ.get("JUSTINO_LLM_TIMEOUT", "180")))
+                elif nome.startswith("externo:"):
+                    if os.environ.get("JUSTINO_LLM_EXTERNO_ACEITE") != "1":
+                        raise ErroApi(500, "configuracao",
+                                      "Modelo externo desligado: defina JUSTINO_LLM_EXTERNO_ACEITE=1 só se aceita que a pergunta limpa e os trechos citados saiam para o provedor, que pode usá-los para treinar modelos.")
+                    try:
+                        arg = ExternoProvider(nome.split(":", 1)[1], os.environ.get("JUSTINO_LLM_BASE_URL", ""),
+                                              os.environ.get("JUSTINO_LLM_API_KEY", ""),
+                                              timeout=int(os.environ.get("JUSTINO_LLM_TIMEOUT", "120")))
+                    except ValueError as e:
+                        raise ErroApi(500, "configuracao", str(e)) from None
                 else:
-                    raise ErroApi(500, "configuracao", "JUSTINO_LLM deve ser 'none' ou 'ollama:<modelo>'.")
+                    raise ErroApi(500, "configuracao", "JUSTINO_LLM deve ser 'none', 'ollama:<modelo>' ou 'externo:<modelo>'.")
             self._prov, self._prov_gen = arg, self.gen
         return self._prov
 
@@ -191,6 +205,7 @@ class PerguntaIn(BaseModel):
     pergunta: str = Field(min_length=2, max_length=500)
     esferas: list[str] | None = Field(default=None, max_length=4)
     modo: str = Field(default="agente", pattern="^(agente|trechos)$")
+    aceite_externo: bool = False   # obrigatório quando o modelo é externo: a pergunta limpa pode treinar o modelo do provedor
 
 
 class BuscaIn(BaseModel):
@@ -317,10 +332,11 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
         disp = None
         if prov is not None and hasattr(prov, "disponivel"):
             disp = await be.run(prov.disponivel)
-        elif prov is not None:
-            disp = True
+        elif prov is not None and not getattr(prov, "externo", False):
+            disp = True   # externo: não testamos o provedor a cada status; disponivel fica None (não verificado)
         return {"versao": VERSION, "aviso": AVISO_EXPERIMENTAL, "acervo": acervo, "recuperacao": be.modo_recuperacao(), "esferas": sorted(ESFERAS),
-                "modelo": {"nome": getattr(prov, "name", None), "disponivel": disp, "configurado": prov is not None},
+                "modelo": {"nome": getattr(prov, "name", None), "disponivel": disp, "configurado": prov is not None,
+                           "externo": bool(getattr(prov, "externo", False))},
                 "feedback": {"gravavel": _feedback_gravavel(be)}, "depuracao": be.debug, "sem_validacao_juridica": True,
                 "acervo_atual_ate": None, "nota_atualidade": "O acervo não é declarado atualizado; confira a fonte oficial."}
 
@@ -328,7 +344,11 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
     async def api_perguntar(body: PerguntaIn):
         esf = _esferas(body.esferas)
         t0 = time.perf_counter()
-        if body.modo == "trechos" or be.acesso.producao():   # versão publicada: nunca gera texto, só trechos
+        prov_externo = bool(getattr(be.provider(), "externo", False)) if body.modo == "agente" else False
+        if body.modo == "agente" and prov_externo and not body.aceite_externo:
+            raise ErroApi(422, "aceite_externo_necessario",
+                          "Para a resposta escrita pela IA externa, confirme o aceite: a pergunta, limpa de identificadores, e os trechos citados saem para o provedor, que pode usá-los para treinar modelos. Sem aceite, use o modo só-trechos.")
+        if body.modo == "trechos" or (be.acesso.producao() and not prov_externo):   # publicada sem modelo externo: só trechos
             def f():
                 e = be.estado()
                 hits = e.directed.search(body.pergunta, k=10, esferas=esf)
@@ -345,7 +365,7 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
         else:
             prov = be.provider()
             if prov is None:
-                raise ErroApi(409, "modelo_indisponivel", "Nenhum modelo local configurado. Use o modo de trechos (sem geração de texto).")
+                raise ErroApi(409, "modelo_indisponivel", "Nenhum modelo configurado. Use o modo de trechos (sem geração de texto).")
             if hasattr(prov, "disponivel") and not await be.run(prov.disponivel):
                 raise ErroApi(503, "modelo_indisponivel", "O modelo local não está respondendo (o Ollama está ligado e o modelo instalado?). Use o modo de trechos.")
             if not be.gerando.acquire(blocking=False):
@@ -359,6 +379,7 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
                     v = r.get("validacao")
                     falha = bool(v and not v.get("aprovada"))
                     o = {"modo": "agente", "abstem": r["abstem"], "motivo_abstencao": r["motivo_abstencao"], "resposta": r["resposta"], "fontes": fontes,
+                         "privacidade": r.get("privacidade"),
                          "referencias_consultadas": _referencias(e.gate.check(body.pergunta)["referencias"]), "avisos": r.get("avisos_estruturados", []),
                          "limitacoes": r["limitacoes"], "validacao": _validacao_publica(v), "categoria_abstencao": _categoria(r.get("status_referencias", []), r["motivo_abstencao"], falha) if r["abstem"] else None,
                          "modelo": r["modelo"], "latencia_llm_s": r["latencia_llm_s"], "intencao": r.get("intencao"), "filtros": {"esferas": esf},
@@ -370,8 +391,8 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
                     be.gerando.release()
             try:
                 out = await be.run(g)
-            except OSError as ex:   # Ollama caiu ou estourou o tempo no meio da geração
-                raise ErroApi(504 if isinstance(ex, TimeoutError) else 503, "modelo_falhou", "O modelo local não terminou a resposta. Tente o modo de trechos.") from None
+            except OSError as ex:   # modelo caiu ou estourou o tempo no meio da geração
+                raise ErroApi(504 if isinstance(ex, TimeoutError) else 503, "modelo_falhou", "O modelo não terminou a resposta. Tente o modo de trechos.") from None
         out["tempo_s"] = round(time.perf_counter() - t0, 2)
         out["aviso"] = AVISO_EXPERIMENTAL
         out["resposta_id"] = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")

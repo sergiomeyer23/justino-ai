@@ -76,6 +76,7 @@ export interface Resposta {
   aviso: string;
   resposta_id: string;
   filtros: { esferas: Esfera[] | null };
+  privacidade?: { externo: boolean; removidos: Record<string, number>; bloqueado: boolean } | null;
 }
 
 export interface Busca {
@@ -136,7 +137,7 @@ export interface StatusApi {
   };
   recuperacao: string;
   esferas: Esfera[];
-  modelo: { nome: string | null; disponivel: boolean | null; configurado: boolean };
+  modelo: { nome: string | null; disponivel: boolean | null; configurado: boolean; externo?: boolean };
   feedback: { gravavel: boolean };
   depuracao: boolean;
   nota_atualidade: string;

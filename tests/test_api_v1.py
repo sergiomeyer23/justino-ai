@@ -25,7 +25,7 @@ def client(db, tmp_path, provider=None, **kw):
 
 def test_status_sem_modelo_nao_inventa_nada(db, tmp_path):
     r = client(db, tmp_path).get("/api/status").json()
-    assert r["modelo"] == {"nome": None, "disponivel": None, "configurado": False}
+    assert r["modelo"] == {"nome": None, "disponivel": None, "configurado": False, "externo": False}
     assert r["acervo"]["normas"] == 8 and r["sem_validacao_juridica"] is True and "experimental" in r["aviso"]
     assert r["acervo_atual_ate"] is None
     assert "confianca" not in json.dumps(r).lower()
