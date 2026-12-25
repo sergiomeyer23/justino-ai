@@ -205,11 +205,27 @@ class Agent:
         criticas = [e for e in evs if e.eid in citadas_eids and (e.status or {}).get("classe") in CLASSES_CRITICAS]
         contradiz_status = bool(criticas and RE_AFIRMA_VIGOR.search(corpo) and not RE_NEGA_VIGOR.search(corpo))
         nao_sabe = "NÃO HÁ EVIDÊNCIA SUFICIENTE" in resposta.upper()
-        ok = bool(citados or nao_sabe) and not invalidos and not sem_suporte and not vazamento and ancorada >= MIN_ANCORAGEM and not eco and not contradiz_status and not copia_exemplo and not sem_apoio_local
+        # Números com unidade (prazo, percentual, valor) precisam existir na evidência ou na pergunta.
+        # Nasceu do teste da rodada 3: o modelo trocou "dez dias" por "10 dias úteis" e duplicou a multa de 40%.
+        fonte_numeros = " ".join(e.texto for e in evs) + " " + pergunta
+        _extenso = {"um": "1", "dois": "2", "três": "3", "tres": "3", "quatro": "4", "cinco": "5", "seis": "6",
+                    "sete": "7", "oito": "8", "nove": "9", "dez": "10", "quinze": "15", "vinte": "20",
+                    "trinta": "30", "quarenta": "40", "sessenta": "60", "noventa": "90"}
+        fonte_norm = fonte_numeros.lower()
+        for palavra, digito in _extenso.items():
+            fonte_norm = re.sub(rf"\b{palavra}\b", digito, fonte_norm)
+        numeros_sem_suporte: list[str] = []
+        for valor, unidade in re.findall(r"(\d+(?:[.,]\d+)?)\s*(dias?|meses|mês|anos?|%|por\s+cento)", corpo.lower()):
+            if not re.search(rf"\b{re.escape(valor)}\b", fonte_norm):
+                numeros_sem_suporte.append(f"{valor} {unidade}")
+        if re.search(r"dias?\s+úteis", corpo.lower()) and "úteis" not in fonte_numeros.lower():
+            numeros_sem_suporte.append("dias úteis (evidência não diz úteis)")
+        ok = bool(citados or nao_sabe) and not invalidos and not sem_suporte and not vazamento and ancorada >= MIN_ANCORAGEM and not eco and not contradiz_status and not copia_exemplo and not sem_apoio_local and not numeros_sem_suporte
         return {"aprovada": ok, "citacoes_validas": sorted(set(citados) - set(invalidos)), "citacoes_invalidas": invalidos,
                 "referencias_sem_suporte": sorted(set(sem_suporte)), "referencias_so_mencionadas": sorted(set(so_mencionadas)), "sem_citacao": not citados and not nao_sabe, "vazamento_de_persona": vazamento,
                 "declarou_falta_de_evidencia": nao_sabe, "ancoragem_lexical": round(ancorada, 2),
-                "eco_da_pergunta": eco, "contradiz_status_critico": contradiz_status, "copia_do_exemplo": copia_exemplo, "citacao_sem_apoio_na_evidencia": sem_apoio_local}
+                "eco_da_pergunta": eco, "contradiz_status_critico": contradiz_status, "copia_do_exemplo": copia_exemplo, "citacao_sem_apoio_na_evidencia": sem_apoio_local,
+                "numeros_sem_suporte": sorted(set(numeros_sem_suporte))}
 
     # -- fluxo completo --------------------------------------------------------------------------
     def ask(self, pergunta: str, esferas: list[str] | None = None, promulgada_ate: str | None = None, debug: bool = False) -> dict:

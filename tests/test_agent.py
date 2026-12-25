@@ -173,3 +173,16 @@ def test_citacao_trocada_frase_de_uma_evidencia_atribuida_a_outra_e_barrada(corp
     assert ruim["citacao_sem_apoio_na_evidencia"] == ["E1"] and not ruim["aprovada"]
     bom = ag.validate("Compete ao juiz federal do local da apreensão da droga processar o tráfico internacional. [E1]", [e1, e2], "O que diz a súmula 528?")
     assert bom["citacao_sem_apoio_na_evidencia"] == [] and bom["aprovada"]
+
+
+def test_prazo_inventado_e_barrado(corpus):
+    # Regressão da rodada 3: evidência diz "cinco anos", modelo responde "10 dias úteis".
+    ag, _ = mk(corpus, lambda s, u: "O prazo é de 10 dias úteis [E1].")
+    r = ag.ask("Qual o prazo de prescrição de cinco anos?")
+    assert r["abstem"] and r["validacao"]["numeros_sem_suporte"]
+
+
+def test_numero_da_evidencia_passa(corpus):
+    ag, _ = mk(corpus, lambda s, u: "O prazo de prescrição é de 5 anos [E1].")
+    r = ag.ask("Qual o prazo de prescrição?")
+    assert r["validacao"]["numeros_sem_suporte"] == []
