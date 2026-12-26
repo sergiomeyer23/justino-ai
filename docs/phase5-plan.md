@@ -1,7 +1,7 @@
 # Justino AI · Fase 5 · Plano de execução
 
 Data da proposta: 26 de dezembro de 2026
-Status: em execução — baseline feita em 26/12/2026 (ver phase5-baseline.md); tarefas 5.1–5.7 pendentes
+Status: em execução — baseline e tarefa 5.1 feitas em 26/12/2026 (ver phase5-baseline.md e phase5-5.1-avaliacao.md); tarefas 5.2–5.7 pendentes
 
 ## 1. Objetivo
 
