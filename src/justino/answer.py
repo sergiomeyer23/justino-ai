@@ -40,10 +40,14 @@ class Gate:
     disponível: uma norma só mencionada NÃO tem o conteúdo no acervo.
     """
 
-    def __init__(self, corpus: Corpus, aliases: list | None = None):
+    def __init__(self, corpus: Corpus, aliases: list | None = None, lexicon=None):
         self.c = corpus
         self.aliases = aliases if aliases is not None else load_aliases()
         self.resolver = NormResolver(corpus.con)
+        # Fase 5.2 (flag, desligado por padrão): com léxico, a frase leiga conta
+        # como coberta quando o termo legal dela aparece no trecho — senão a
+        # busca acha o trecho certo e o Gate abstém por vocabulário diferente.
+        self.lexicon = lexicon
 
     def check(self, q: str, hits: list[Hit] | None = None) -> dict:
         parsed = R.parse(q, self.aliases)
@@ -111,6 +115,17 @@ class Gate:
             refs = refs + do_trecho if do_trecho else []
         return {_n(t)[:5] for ref in refs for t in query_tokens(ref)}
 
+    def termos_sinonimos(self, q: str, texto: str) -> set[str]:
+        """Radicais das frases leigas cuja tradução legal aparece no trecho."""
+        if self.lexicon is None:
+            return set()
+        alvo = _stems(texto)
+        out: set[str] = set()
+        for frase, termos in self.lexicon.matches(q):
+            if any(_n(t)[:5] in alvo for termo in termos for t in query_tokens(termo)):
+                out |= {_n(t)[:5] for t in query_tokens(frase)}
+        return out
+
 
 def _ids_artigo(a: R.ArtRef, r: Resolucao) -> list[str]:
     return [f"{nid}:art.{a.artigo.replace('-', '')}" for nid in r.norm_ids]
@@ -157,8 +172,10 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
                       "status_juridico": ({k: st[k] for k in ("classe", "vigencia", "fonte", "verificado_em")} if st else None), "contexto": describe_unit(u)})
     abstain = reason is not None
     if not abstain and min_cov is not None and cites:
-        cobertos = gate.termos_citados(q, cites[0]["unit_id"]) if gate else frozenset()
-        abstain = coverage(q, cites[0]["trecho"] + " " + cites[0]["norma"], cobertos) < min_cov
+        texto_top = cites[0]["trecho"] + " " + cites[0]["norma"]
+        cobertos = (gate.termos_citados(q, cites[0]["unit_id"]) |
+                    gate.termos_sinonimos(q, texto_top)) if gate else frozenset()
+        abstain = coverage(q, texto_top, cobertos) < min_cov
         if abstain:
             reason = "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo."
     if not cites:

@@ -81,9 +81,9 @@ def ndcg_graduado(ranked: list[str], ganhos: dict[str, int], k: int = 10) -> flo
     return dcg / ideal if ideal else 0.0
 
 
-def medir(corpus: Corpus, itens: list[dict]) -> dict:
-    lex = Lexical(corpus)
-    gate = Gate(corpus)
+def medir(corpus: Corpus, itens: list[dict], buscador=None, gate: Gate | None = None) -> dict:
+    lex = buscador if buscador is not None else Lexical(corpus)
+    gate = gate if gate is not None else Gate(corpus)
     textos = dict(corpus.con.execute("SELECT unit_id,text FROM units"))
     casos = []
     for it in itens:

@@ -72,21 +72,62 @@ def dedupe_units(pairs: list[tuple[str, float]], k: int) -> list[Hit]:
 
 
 class Lexical:
-    """A) BM25 sobre FTS5 (tokenizer unicode61, sem acentos)."""
+    """A) BM25 sobre FTS5 (tokenizer unicode61, sem acentos — a normalização de
+    acentos na indexação e na consulta já vem do tokenizer `remove_diacritics 2`).
+
+    Fase 5.2, tudo atrás de flag e desligado por padrão (padrão = baseline):
+    - `pesos`: (titulo, ementa, heading, rotulo, corpo) no bm25() do FTS5,
+      buscando nessas colunas em vez de só `index_text`. Exige banco ingerido
+      com as colunas por campo; em banco antigo, cai para a baseline e marca
+      `self.sem_colunas=True`.
+    - `radical`: consulta radicalizada contra a cópia `corpo_tratado`.
+      Medido isolado no dev, piorou — fica disponível, não recomendado.
+    - `lexicon`: expansão por sinônimos controlados (config/sinonimos.json),
+      termos acrescentados em OR à consulta. Aceita objeto com `.terms(q)`
+      (advanced.Lexicon) para não criar dependência circular.
+    """
 
     name = "A_lexical_bm25"
 
-    def __init__(self, corpus: Corpus):
+    def __init__(self, corpus: Corpus, pesos: tuple[float, ...] | None = None,
+                 radical: bool = False, lexicon=None):
         self.c = corpus
+        self.pesos = pesos
+        self.radical = radical
+        self.lexicon = lexicon
+        cols = {r[1] for r in corpus.con.execute("PRAGMA table_info(chunks_fts)")}
+        self.sem_colunas = not {"titulo", "corpo", "corpo_tratado"} <= cols
+        if pesos is not None and len(pesos) != 5:
+            raise ValueError("pesos deve ser (titulo, ementa, heading, rotulo, corpo)")
+
+    def _match(self, toks: list[str]) -> tuple[str, str]:
+        """(expressão MATCH, pesos bm25) conforme as flags."""
+        terms = " OR ".join('"' + t.replace('"', "") + '"' for t in toks)
+        if self.sem_colunas:
+            return terms, ""
+        if self.radical:
+            return f"corpo_tratado : ({terms})", "0,0,0,0,0,0,1"
+        if self.pesos is not None:
+            w = ",".join(str(x) for x in self.pesos)
+            return f"{{titulo ementa heading rotulo corpo}} : ({terms})", f"0,{w},0"
+        return f"index_text : ({terms})", "1,0,0,0,0,0,0"
 
     def search(self, q: str, k: int = 10, depth: int = 100) -> list[Hit]:
         toks = query_tokens(q)
+        if self.lexicon is not None:
+            for termo in self.lexicon.terms(q):
+                toks += [t for t in query_tokens(termo) if t not in toks]
+        if self.radical:
+            from .consulta import radical as _radical
+
+            toks = list(dict.fromkeys(_radical(t) for t in toks))
         if not toks:
             return []
-        match = " OR ".join('"' + t.replace('"', "") + '"' for t in toks)
+        match, pesos = self._match(toks)
+        bm = f"bm25(chunks_fts{',' + pesos if pesos else ''})"
         rows = self.c.con.execute(
-            "SELECT c.chunk_id, c.unit_id, bm25(chunks_fts) FROM chunks_fts JOIN chunks c ON c.chunk_id = chunks_fts.rowid "
-            "WHERE chunks_fts MATCH ? ORDER BY bm25(chunks_fts) LIMIT ?", (match, depth)).fetchall()
+            f"SELECT c.chunk_id, c.unit_id, {bm} FROM chunks_fts JOIN chunks c ON c.chunk_id = chunks_fts.rowid "
+            f"WHERE chunks_fts MATCH ? ORDER BY {bm} LIMIT ?", (match, depth)).fetchall()
         return dedupe_units([(u, -s) for _, u, s in rows], k)
 
 

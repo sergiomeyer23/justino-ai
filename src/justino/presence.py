@@ -105,7 +105,9 @@ class NormResolver:
         if not ref.numero:
             return 0, []
         d = ref.numero
-        q = f'"{d[:-3]} {d[-3:]}" OR "{d}"' if len(d) > 3 else f'"{d}"'
+        # index_text: coluna da baseline; sem o filtro, as colunas por campo da
+        # Fase 5.2 (titulo etc.) gerariam menções falsas
+        q = f'index_text : ("{d[:-3]} {d[-3:]}" OR "{d}")' if len(d) > 3 else f'index_text : "{d}"'
         rows = self.con.execute(
             "SELECT c.unit_id, c.text, n.titulo, n.norm_id FROM chunks_fts JOIN chunks c ON c.chunk_id=chunks_fts.rowid "
             "JOIN units u ON u.unit_id=c.unit_id JOIN norms n ON n.norm_id=u.norm_id WHERE chunks_fts MATCH ? LIMIT ?", (q, scan)).fetchall()

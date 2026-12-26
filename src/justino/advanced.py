@@ -31,24 +31,49 @@ MIN_TEMA = 0.35    # fração do tema que o trecho precisa ter para combinar (o 
 
 
 class Lexicon:
-    def __init__(self, entries: list[dict]):
-        self.rules: list[tuple[re.Pattern, list[str]]] = []
+    """Sinônimos controlados leigo -> termo legal (config/sinonimos.json).
+
+    Cada entrada precisa de `justificativa`. `pares_proibidos` lista institutos
+    que NÃO podem ser expandidos um pelo outro (ex.: prescrição ≠ decadência,
+    furto ≠ roubo): se uma entrada mapear um lado para o outro, o carregamento
+    falha — expansão errada mistura institutos diferentes (plano Fase 5.2).
+    """
+
+    def __init__(self, entries: list[dict], pares_proibidos: list[dict] | None = None):
+        self.rules: list[tuple[re.Pattern, str, list[str]]] = []
+        proibidos = [(R.fold(p["a"]), R.fold(p["b"])) for p in (pares_proibidos or [])]
         for e in entries:
+            if not e.get("justificativa"):
+                raise ValueError(f"entrada de sinônimo sem justificativa: {e.get('leigo')}")
+            leigo_f = [R.fold(f) for f in e["leigo"]]
+            termos_f = [R.fold(t) for t in e["termos"]]
+            for a, b in proibidos:
+                if (any(a in f for f in leigo_f) and any(b in t for t in termos_f)) or \
+                   (any(b in f for f in leigo_f) and any(a in t for t in termos_f)):
+                    raise ValueError(f"par proibido em sinônimos: {a} x {b} em {e['leigo']}")
             for frase in e["leigo"]:
                 pat = re.compile(rf"(?<![\wÀ-ÿ]){re.escape(R.fold(frase))}(?![\wÀ-ÿ])")
-                self.rules.append((pat, e["termos"]))
+                self.rules.append((pat, frase, e["termos"]))
 
     @classmethod
     def load(cls, path: str | Path | None = None) -> "Lexicon":
         d = json.loads(Path(path or LEXICON_PATH).read_text(encoding="utf8"))
-        return cls(d["entradas"])
+        return cls(d["entradas"], d.get("pares_proibidos"))
+
+    def matches(self, q: str) -> list[tuple[str, list[str]]]:
+        """(frase leiga encontrada, termos legais) por entrada que casa."""
+        f = R.fold(q)
+        out, vistos = [], set()
+        for pat, frase, termos in self.rules:
+            if pat.search(f) and frase not in vistos:
+                vistos.add(frase)
+                out.append((frase, termos))
+        return out
 
     def terms(self, q: str) -> list[str]:
-        f = R.fold(q)
         out: list[str] = []
-        for pat, termos in self.rules:
-            if pat.search(f):
-                out += [t for t in termos if t not in out]
+        for _frase, termos in self.matches(q):
+            out += [t for t in termos if t not in out]
         return out
 
     def expand(self, q: str) -> str:
@@ -138,7 +163,7 @@ class Directed:
         toks = query_tokens(tema)
         if not toks:
             return []
-        match = " OR ".join(f'"{t}"' for t in toks)
+        match = "index_text : (" + " OR ".join(f'"{t}"' for t in toks) + ")"
         linhas = self.c.con.execute(
             "SELECT c.unit_id, u.text FROM chunks_fts JOIN chunks c ON c.chunk_id=chunks_fts.rowid JOIN units u ON u.unit_id=c.unit_id "
             f"WHERE chunks_fts MATCH ? AND u.norm_id IN ({','.join('?' * len(normas))}) ORDER BY bm25(chunks_fts) LIMIT 50",

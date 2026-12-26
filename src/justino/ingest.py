@@ -18,6 +18,7 @@ from pathlib import Path
 from . import integrity
 from . import ocr_ingest as oi
 from . import segment as seg
+from .consulta import tratado
 from .legal import annotate_unit, norm_short_name
 
 SCHEMA = """
@@ -29,9 +30,15 @@ CREATE TABLE IF NOT EXISTS units(
   unit_id TEXT PRIMARY KEY, norm_id TEXT REFERENCES norms(norm_id), kind TEXT, label TEXT, heading TEXT,
   text TEXT, situacao TEXT, flags TEXT, meta TEXT);
 CREATE TABLE IF NOT EXISTS chunks(
-  chunk_id INTEGER PRIMARY KEY, unit_id TEXT REFERENCES units(unit_id), idx INTEGER, text TEXT, index_text TEXT);
-CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(index_text, content='chunks', content_rowid='chunk_id',
-  tokenize='unicode61 remove_diacritics 2');
+  chunk_id INTEGER PRIMARY KEY, unit_id TEXT REFERENCES units(unit_id), idx INTEGER, text TEXT, index_text TEXT,
+  titulo TEXT, ementa TEXT, heading TEXT, rotulo TEXT, corpo TEXT, corpo_tratado TEXT);
+-- Fase 5.2: colunas por campo p/ BM25 com pesos. `index_text` continua sendo a
+-- coluna da baseline (prefixo nome+rótulo+trecho); as demais só entram atrás de
+-- flag em retrieval.Lexical. `corpo` é o trecho sem prefixo; `corpo_tratado` é a
+-- cópia radicalizada (consulta.py). O texto oficial é `units.text`/`chunks.text`,
+-- nunca alterado por tratamento de busca.
+CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(index_text, titulo, ementa, heading, rotulo, corpo, corpo_tratado,
+  content='chunks', content_rowid='chunk_id', tokenize='unicode61 remove_diacritics 2');
 CREATE TABLE IF NOT EXISTS sources(
   path TEXT PRIMARY KEY, sha256 TEXT, bytes INTEGER, role TEXT, note TEXT);
 """
@@ -329,7 +336,9 @@ def write_db(norms, units, db_path: str) -> sqlite3.Connection:
         for i, piece in enumerate(chunk_text(u.text)):
             cid += 1
             idx_text = f"{short} {u.label}. {piece}"
-            con.execute("INSERT INTO chunks VALUES(?,?,?,?,?)", (cid, u.unit_id, i, piece, idx_text))
+            con.execute("INSERT INTO chunks VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                        (cid, u.unit_id, i, piece, idx_text, norm.titulo or "", norm.ementa or "",
+                         u.heading or "", u.label or "", piece, tratado(f"{u.label} {piece}")))
     con.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
     con.commit()
     return con

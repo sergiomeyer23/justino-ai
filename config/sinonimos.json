@@ -1,45 +1,734 @@
 {
-  "_aviso": "Léxico de sinônimos escrito pelo autor do projeto. NÃO é fonte oficial e NÃO foi validado por jurista. Serve só para expandir a consulta (linguagem leiga -> termo do texto legal) e é avaliado empiricamente: entra no sistema só se melhorar a recuperação no conjunto de desenvolvimento independente. Congelado antes de olhar o conjunto de teste.",
-  "versao": 1,
+  "_aviso": "Léxico de sinônimos escrito pelo autor do projeto, ampliado na Fase 5.2. NÃO é fonte oficial e NÃO foi validado por jurista (revisão jurídica pendente). Serve só para expandir a consulta (linguagem leiga -> termo do texto legal) atrás de flag; entra no padrão só se melhorar o conjunto de desenvolvimento sem piorar referência exata. Cada entrada tem justificativa; pares_proibidos nunca se expandem um pelo outro.",
+  "versao": 2,
   "entradas": [
-    {"leigo": ["mandar embora", "demitir", "demissão", "demitido", "despedir", "ser mandado embora"], "termos": ["dispensa", "rescisão", "justa causa"]},
-    {"leigo": ["demissão sem motivo", "demitido sem motivo"], "termos": ["dispensa sem justa causa", "aviso prévio"]},
-    {"leigo": ["pedir demissão", "pedi demissão"], "termos": ["pedido de demissão", "rescisão"]},
-    {"leigo": ["calote", "dívida não paga", "não pagar", "não pagou"], "termos": ["inadimplemento", "mora", "obrigação"]},
-    {"leigo": ["despejo", "despejar", "inquilino", "aluguel"], "termos": ["locação", "locatário", "despejo"]},
-    {"leigo": ["pensão", "pensão alimentícia", "pagar pensão"], "termos": ["alimentos", "alimentando"]},
-    {"leigo": ["herança", "herdeiros", "testamento"], "termos": ["sucessão", "herdeiros", "legítima"]},
-    {"leigo": ["multa de trânsito", "carteira cassada", "bater o carro"], "termos": ["infração", "trânsito", "habilitação"]},
-    {"leigo": ["comprei e veio com defeito", "produto com defeito", "garantia da loja"], "termos": ["vício do produto", "fornecedor", "consumidor"]},
-    {"leigo": ["propaganda enganosa", "me enganaram na compra"], "termos": ["publicidade enganosa", "oferta", "consumidor"]},
-    {"leigo": ["roubo", "assalto"], "termos": ["roubo", "subtração", "violência ou grave ameaça"]},
-    {"leigo": ["furto", "roubaram sem violência"], "termos": ["furto", "subtração"]},
-    {"leigo": ["matar", "homicídio", "assassinato"], "termos": ["homicídio", "matar alguém"]},
-    {"leigo": ["bater na mulher", "violência doméstica", "agressão em casa"], "termos": ["violência doméstica e familiar", "medida protetiva"]},
-    {"leigo": ["prender", "prisão em flagrante", "ser preso"], "termos": ["prisão", "flagrante", "liberdade"]},
-    {"leigo": ["advogado de graça", "defensor público", "assistência gratuita"], "termos": ["assistência jurídica", "gratuita", "defensoria"]},
-    {"leigo": ["processar", "entrar na justiça", "ação judicial"], "termos": ["ação", "propor", "juízo"]},
-    {"leigo": ["prazo para recorrer", "recorrer"], "termos": ["recurso", "prazo", "interposição"]},
-    {"leigo": ["prescrição", "prazo para cobrar", "perdeu o prazo"], "termos": ["prescrição", "prazo prescricional", "decadência"]},
-    {"leigo": ["danos morais", "indenização por dano moral", "ofensa à honra"], "termos": ["dano moral", "indenização", "reparação"]},
-    {"leigo": ["indenização", "pagar prejuízo", "reparar o dano"], "termos": ["reparação", "dano", "responsabilidade civil"]},
-    {"leigo": ["licitação", "concorrência pública", "compra do governo"], "termos": ["licitação", "contratação pública", "contrato administrativo"]},
-    {"leigo": ["funcionário público", "servidor", "concurso público"], "termos": ["servidor público", "cargo público", "concurso"]},
-    {"leigo": ["roubo de dados", "vazamento de dados", "dados pessoais"], "termos": ["proteção de dados pessoais", "tratamento de dados", "titular"]},
-    {"leigo": ["imposto", "cobrar imposto", "tributo"], "termos": ["tributo", "contribuinte", "crédito tributário"]},
-    {"leigo": ["IPTU", "imposto da casa"], "termos": ["imposto sobre a propriedade predial e territorial urbana"]},
-    {"leigo": ["lei do município", "lei da cidade", "lei de Cascavel"], "termos": ["município", "Cascavel", "lei municipal"]},
-    {"leigo": ["prefeito", "vereador", "câmara de vereadores"], "termos": ["chefe do poder executivo municipal", "vereadores", "câmara municipal"]},
-    {"leigo": ["lei revogada", "não vale mais", "ainda vale"], "termos": ["revogação", "vigência", "revogada"]},
-    {"leigo": ["aposentadoria", "me aposentar"], "termos": ["aposentadoria", "previdência", "benefício"]},
-    {"leigo": ["férias", "13º salário", "décimo terceiro"], "termos": ["férias", "gratificação natalina", "remuneração"]},
-    {"leigo": ["hora extra", "horas extras"], "termos": ["horas extraordinárias", "jornada de trabalho", "adicional"]},
-    {"leigo": ["grávida", "gestante", "licença maternidade"], "termos": ["gestante", "licença-maternidade", "estabilidade"]},
-    {"leigo": ["criança", "menor de idade", "adolescente"], "termos": ["criança", "adolescente", "menor"]},
-    {"leigo": ["escola", "matrícula", "vaga na creche"], "termos": ["educação", "ensino", "matrícula"]},
-    {"leigo": ["plano de saúde", "negou o procedimento", "SUS"], "termos": ["saúde", "plano de saúde", "assistência"]},
-    {"leigo": ["casamento", "união estável", "namorado"], "termos": ["casamento", "união estável", "entidade familiar"]},
-    {"leigo": ["divórcio", "separar", "separação"], "termos": ["dissolução do casamento", "divórcio", "separação"]},
-    {"leigo": ["guarda dos filhos", "ficar com os filhos"], "termos": ["guarda", "poder familiar", "filhos"]}
+    {
+      "leigo": [
+        "mandar embora",
+        "demitir",
+        "demissão",
+        "demitido",
+        "despedir",
+        "ser mandado embora",
+        "mandado embora",
+        "fui demitido",
+        "me demitiram"
+      ],
+      "termos": [
+        "dispensa",
+        "rescisão",
+        "justa causa"
+      ],
+      "justificativa": "CLT fala em dispensa/rescisão; leigo diz mandar embora/demitir."
+    },
+    {
+      "leigo": [
+        "demissão sem motivo",
+        "demitido sem motivo"
+      ],
+      "termos": [
+        "dispensa sem justa causa",
+        "aviso prévio"
+      ],
+      "justificativa": "Sem motivo = sem justa causa na CLT."
+    },
+    {
+      "leigo": [
+        "pedir demissão",
+        "pedi demissão"
+      ],
+      "termos": [
+        "pedido de demissão",
+        "rescisão"
+      ],
+      "justificativa": "Pedido de demissão é o termo da CLT para a iniciativa do empregado."
+    },
+    {
+      "leigo": [
+        "calote",
+        "dívida não paga",
+        "não pagar",
+        "não pagou"
+      ],
+      "termos": [
+        "inadimplemento",
+        "mora",
+        "obrigação"
+      ],
+      "justificativa": "Inadimplemento/mora são os termos do Código Civil para não pagar."
+    },
+    {
+      "leigo": [
+        "despejo",
+        "despejar",
+        "inquilino",
+        "aluguel"
+      ],
+      "termos": [
+        "locação",
+        "locatário",
+        "despejo"
+      ],
+      "justificativa": "Lei do Inquilinato: locação, locatário e ação de despejo."
+    },
+    {
+      "leigo": [
+        "pensão",
+        "pensão alimentícia",
+        "pagar pensão"
+      ],
+      "termos": [
+        "alimentos",
+        "alimentando"
+      ],
+      "justificativa": "Código Civil chama de alimentos; pensão é o uso comum."
+    },
+    {
+      "leigo": [
+        "herança",
+        "herdeiros",
+        "testamento"
+      ],
+      "termos": [
+        "sucessão",
+        "herdeiros",
+        "legítima"
+      ],
+      "justificativa": "Sucessão/legítima são os termos do Código Civil."
+    },
+    {
+      "leigo": [
+        "multa de trânsito",
+        "carteira cassada",
+        "bater o carro"
+      ],
+      "termos": [
+        "infração",
+        "trânsito",
+        "habilitação"
+      ],
+      "justificativa": "CTB fala em infração e habilitação."
+    },
+    {
+      "leigo": [
+        "comprei e veio com defeito",
+        "produto com defeito",
+        "garantia da loja"
+      ],
+      "termos": [
+        "vício do produto",
+        "fornecedor",
+        "consumidor"
+      ],
+      "justificativa": "CDC chama defeito de vício do produto."
+    },
+    {
+      "leigo": [
+        "propaganda enganosa",
+        "me enganaram na compra"
+      ],
+      "termos": [
+        "publicidade enganosa",
+        "oferta",
+        "consumidor"
+      ],
+      "justificativa": "CDC: publicidade enganosa e oferta."
+    },
+    {
+      "leigo": [
+        "roubo",
+        "assalto"
+      ],
+      "termos": [
+        "roubo",
+        "subtração",
+        "violência ou grave ameaça"
+      ],
+      "justificativa": "CP art. 157: subtração com violência ou grave ameaça; não confundir com furto."
+    },
+    {
+      "leigo": [
+        "furto",
+        "roubaram sem violência"
+      ],
+      "termos": [
+        "furto",
+        "subtração"
+      ],
+      "justificativa": "CP art. 155: subtração sem violência; não confundir com roubo."
+    },
+    {
+      "leigo": [
+        "matar",
+        "homicídio",
+        "assassinato"
+      ],
+      "termos": [
+        "homicídio",
+        "matar alguém"
+      ],
+      "justificativa": "CP art. 121: homicídio, matar alguém."
+    },
+    {
+      "leigo": [
+        "bater na mulher",
+        "violência doméstica",
+        "agressão em casa"
+      ],
+      "termos": [
+        "violência doméstica e familiar",
+        "medida protetiva"
+      ],
+      "justificativa": "Lei Maria da Penha: violência doméstica e familiar, medida protetiva."
+    },
+    {
+      "leigo": [
+        "prender",
+        "prisão em flagrante",
+        "ser preso"
+      ],
+      "termos": [
+        "prisão",
+        "flagrante",
+        "liberdade"
+      ],
+      "justificativa": "CPP: prisão em flagrante e liberdade provisória."
+    },
+    {
+      "leigo": [
+        "advogado de graça",
+        "defensor público",
+        "assistência gratuita"
+      ],
+      "termos": [
+        "assistência jurídica",
+        "gratuita",
+        "defensoria"
+      ],
+      "justificativa": "CF/Defensoria: assistência jurídica integral e gratuita."
+    },
+    {
+      "leigo": [
+        "processar",
+        "entrar na justiça",
+        "ação judicial"
+      ],
+      "termos": [
+        "ação",
+        "propor",
+        "juízo"
+      ],
+      "justificativa": "Propor ação em juízo é a forma técnica."
+    },
+    {
+      "leigo": [
+        "prazo para recorrer",
+        "recorrer"
+      ],
+      "termos": [
+        "recurso",
+        "prazo",
+        "interposição"
+      ],
+      "justificativa": "Recurso e interposição são os termos processuais."
+    },
+    {
+      "leigo": [
+        "prescrição",
+        "prazo para cobrar",
+        "perdeu o prazo"
+      ],
+      "termos": [
+        "prescrição",
+        "prazo prescricional"
+      ],
+      "justificativa": "Prescrição extingue a pretensão; NÃO é decadência (extingue o direito) — par proibido."
+    },
+    {
+      "leigo": [
+        "danos morais",
+        "indenização por dano moral",
+        "ofensa à honra"
+      ],
+      "termos": [
+        "dano moral",
+        "indenização",
+        "reparação"
+      ],
+      "justificativa": "Dano moral e reparação são os termos do Código Civil."
+    },
+    {
+      "leigo": [
+        "indenização",
+        "pagar prejuízo",
+        "reparar o dano"
+      ],
+      "termos": [
+        "reparação",
+        "dano",
+        "responsabilidade civil"
+      ],
+      "justificativa": "Responsabilidade civil: reparação do dano."
+    },
+    {
+      "leigo": [
+        "licitação",
+        "concorrência pública",
+        "compra do governo"
+      ],
+      "termos": [
+        "licitação",
+        "contratação pública",
+        "contrato administrativo"
+      ],
+      "justificativa": "Lei 14.133: licitação e contratação pública."
+    },
+    {
+      "leigo": [
+        "funcionário público",
+        "servidor",
+        "concurso público"
+      ],
+      "termos": [
+        "servidor público",
+        "cargo público",
+        "concurso"
+      ],
+      "justificativa": "Servidor/cargo público são os termos constitucionais."
+    },
+    {
+      "leigo": [
+        "roubo de dados",
+        "vazamento de dados",
+        "dados pessoais"
+      ],
+      "termos": [
+        "proteção de dados pessoais",
+        "tratamento de dados",
+        "titular"
+      ],
+      "justificativa": "LGPD: tratamento de dados pessoais e titular."
+    },
+    {
+      "leigo": [
+        "imposto",
+        "cobrar imposto",
+        "tributo"
+      ],
+      "termos": [
+        "tributo",
+        "contribuinte",
+        "crédito tributário"
+      ],
+      "justificativa": "CTN: tributo, contribuinte e crédito tributário são os termos genéricos."
+    },
+    {
+      "leigo": [
+        "IPTU",
+        "imposto da casa"
+      ],
+      "termos": [
+        "imposto sobre a propriedade predial e territorial urbana"
+      ],
+      "justificativa": "Nome constitucional do imposto predial urbano; alíquota é municipal, fora do acervo federal."
+    },
+    {
+      "leigo": [
+        "lei do município",
+        "lei da cidade",
+        "lei de Cascavel"
+      ],
+      "termos": [
+        "município",
+        "Cascavel",
+        "lei municipal"
+      ],
+      "justificativa": "Aponta para esfera municipal; sem a lei no acervo, o Gate deve abster."
+    },
+    {
+      "leigo": [
+        "prefeito",
+        "vereador",
+        "câmara de vereadores"
+      ],
+      "termos": [
+        "chefe do poder executivo municipal",
+        "vereadores",
+        "câmara municipal"
+      ],
+      "justificativa": "Termos da Lei Orgânica/CF para executivo e legislativo municipal."
+    },
+    {
+      "leigo": [
+        "lei revogada",
+        "não vale mais",
+        "ainda vale"
+      ],
+      "termos": [
+        "revogação",
+        "vigência",
+        "revogada"
+      ],
+      "justificativa": "Revogação e vigência são os termos da LINDB."
+    },
+    {
+      "leigo": [
+        "aposentadoria",
+        "me aposentar"
+      ],
+      "termos": [
+        "aposentadoria",
+        "previdência",
+        "benefício"
+      ],
+      "justificativa": "Previdência/benefício são os termos da Lei 8.213."
+    },
+    {
+      "leigo": [
+        "férias",
+        "13º salário",
+        "décimo terceiro"
+      ],
+      "termos": [
+        "férias",
+        "gratificação natalina",
+        "remuneração"
+      ],
+      "justificativa": "13º é gratificação natalina na CLT/CF."
+    },
+    {
+      "leigo": [
+        "hora extra",
+        "horas extras"
+      ],
+      "termos": [
+        "horas extraordinárias",
+        "jornada de trabalho",
+        "adicional"
+      ],
+      "justificativa": "CLT: horas extraordinárias e jornada de trabalho."
+    },
+    {
+      "leigo": [
+        "grávida",
+        "gestante",
+        "licença maternidade"
+      ],
+      "termos": [
+        "gestante",
+        "licença-maternidade",
+        "estabilidade"
+      ],
+      "justificativa": "Gestante/licença-maternidade/estabilidade são os termos da CLT/ADCT."
+    },
+    {
+      "leigo": [
+        "criança",
+        "menor de idade",
+        "adolescente"
+      ],
+      "termos": [
+        "criança",
+        "adolescente",
+        "menor"
+      ],
+      "justificativa": "ECA: criança e adolescente; menor é termo residual."
+    },
+    {
+      "leigo": [
+        "escola",
+        "matrícula",
+        "vaga na creche"
+      ],
+      "termos": [
+        "educação",
+        "ensino",
+        "matrícula"
+      ],
+      "justificativa": "Educação/ensino/matrícula são os termos da LDB/CF."
+    },
+    {
+      "leigo": [
+        "plano de saúde",
+        "negou o procedimento",
+        "SUS"
+      ],
+      "termos": [
+        "saúde",
+        "plano de saúde",
+        "assistência"
+      ],
+      "justificativa": "Saúde e assistência são os termos da Lei 8.080/planos."
+    },
+    {
+      "leigo": [
+        "casamento",
+        "união estável",
+        "namorado"
+      ],
+      "termos": [
+        "casamento",
+        "união estável",
+        "entidade familiar"
+      ],
+      "justificativa": "União estável e entidade familiar são os termos do Código Civil/CF."
+    },
+    {
+      "leigo": [
+        "divórcio",
+        "separar",
+        "separação"
+      ],
+      "termos": [
+        "dissolução do casamento",
+        "divórcio",
+        "separação"
+      ],
+      "justificativa": "Dissolução do casamento é o termo do Código Civil."
+    },
+    {
+      "leigo": [
+        "guarda dos filhos",
+        "ficar com os filhos"
+      ],
+      "termos": [
+        "guarda",
+        "poder familiar",
+        "filhos"
+      ],
+      "justificativa": "Guarda e poder familiar são os termos do Código Civil/ECA."
+    },
+    {
+      "leigo": [
+        "me arrependi",
+        "arrependi da compra",
+        "devolver o produto",
+        "compra pela internet",
+        "comprei pela internet",
+        "comprar pela internet"
+      ],
+      "termos": [
+        "desistir do contrato",
+        "prazo de reflexão",
+        "fora do estabelecimento comercial"
+      ],
+      "justificativa": "CDC art. 49: desistir do contrato em 7 dias fora do estabelecimento; leigo diz arrependi/devolver."
+    },
+    {
+      "leigo": [
+        "conta que já paguei",
+        "cobrança indevida",
+        "me liga cobrando",
+        "cobrar na frente dos outros",
+        "expor o devedor"
+      ],
+      "termos": [
+        "cobrança de débitos",
+        "constrangimento",
+        "ameaça",
+        "expor a ridículo"
+      ],
+      "justificativa": "CDC art. 42 veda cobrança com constrangimento/ameaça/exposição ao ridículo."
+    },
+    {
+      "leigo": [
+        "sem tirar descanso",
+        "descanso do serviço",
+        "descanso anual",
+        "um ano sem férias"
+      ],
+      "termos": [
+        "férias anuais remuneradas",
+        "período aquisitivo"
+      ],
+      "justificativa": "CLT arts. 129-130: férias anuais após período aquisitivo; leigo diz descanso."
+    },
+    {
+      "leigo": [
+        "bateu no meu carro",
+        "não quer pagar o prejuízo",
+        "causou dano",
+        "prejuízo"
+      ],
+      "termos": [
+        "ato ilícito",
+        "reparar o dano",
+        "indenização"
+      ],
+      "justificativa": "CC arts. 186/927: ato ilícito obriga a reparar o dano."
+    },
+    {
+      "leigo": [
+        "dono quer me tirar",
+        "me tirar de lá",
+        "tirar do apartamento",
+        "sair do imóvel alugado"
+      ],
+      "termos": [
+        "locação",
+        "denúncia do contrato",
+        "retomada do imóvel",
+        "despejo"
+      ],
+      "justificativa": "Lei do Inquilinato: denúncia/retomada/despejo são as formas de encerrar a locação."
+    },
+    {
+      "leigo": [
+        "ficar longe de mim",
+        "me ameaçando",
+        "ex me ameaça",
+        "medida de proteção"
+      ],
+      "termos": [
+        "medida protetiva de urgência",
+        "afastamento do agressor",
+        "proibição de aproximação"
+      ],
+      "justificativa": "Lei Maria da Penha art. 22: afastamento e proibição de aproximação."
+    },
+    {
+      "leigo": [
+        "sem conseguir trabalhar",
+        "afastado do trabalho por doença",
+        "incapaz de trabalhar"
+      ],
+      "termos": [
+        "auxílio por incapacidade temporária",
+        "incapacidade para o trabalho",
+        "segurado"
+      ],
+      "justificativa": "Lei 8.213 art. 59: auxílio por incapacidade temporária (antigo auxílio-doença)."
+    },
+    {
+      "leigo": [
+        "blitz",
+        "bebeu e dirigiu",
+        "dirigir depois de beber",
+        "tomar cerveja e dirigir"
+      ],
+      "termos": [
+        "influência de álcool",
+        "suspensão do direito de dirigir",
+        "embriaguez"
+      ],
+      "justificativa": "CTB art. 165: dirigir sob influência de álcool, suspensão do direito de dirigir."
+    },
+    {
+      "leigo": [
+        "caí num golpe",
+        "golpe",
+        "promessa de prêmio",
+        "me convenceu a transferir"
+      ],
+      "termos": [
+        "estelionato",
+        "vantagem ilícita",
+        "induzir em erro",
+        "fraude"
+      ],
+      "justificativa": "CP art. 171: estelionato é induzir em erro para vantagem ilícita."
+    },
+    {
+      "leigo": [
+        "pelo posto de saúde",
+        "posto de saúde negou",
+        "tratamento de graça",
+        "remédio negado"
+      ],
+      "termos": [
+        "assistência integral",
+        "Sistema Único de Saúde",
+        "assistência farmacêutica"
+      ],
+      "justificativa": "Lei 8.080 art. 7º: integralidade da assistência no SUS."
+    },
+    {
+      "leigo": [
+        "sacar o FGTS",
+        "firma depositava",
+        "empresa depositava",
+        "fundo de garantia"
+      ],
+      "termos": [
+        "movimentação da conta vinculada",
+        "despedida sem justa causa",
+        "Fundo de Garantia"
+      ],
+      "justificativa": "Lei 8.036 art. 20: movimentação da conta vinculada, ex. despedida sem justa causa."
+    },
+    {
+      "leigo": [
+        "veio quebrado",
+        "loja não resolveu",
+        "não consertou"
+      ],
+      "termos": [
+        "vício de qualidade",
+        "substituição do produto",
+        "restituição da quantia paga",
+        "abatimento do preço"
+      ],
+      "justificativa": "CDC art. 18: opções do consumidor quando o vício não é sanado em 30 dias."
+    },
+    {
+      "leigo": [
+        "apagar meus dados",
+        "excluir meus dados",
+        "tirar meus dados"
+      ],
+      "termos": [
+        "eliminação dos dados pessoais",
+        "revogação do consentimento",
+        "titular"
+      ],
+      "justificativa": "LGPD art. 18: eliminação de dados e revogação do consentimento pelo titular."
+    },
+    {
+      "leigo": [
+        "acumular com aposentadoria",
+        "receber os dois benefícios",
+        "juntar os benefícios"
+      ],
+      "termos": [
+        "acumulação",
+        "benefício de prestação continuada",
+        "vedada a acumulação"
+      ],
+      "justificativa": "LOAS art. 20: BPC não pode ser acumulado com outro benefício."
+    },
+    {
+      "leigo": [
+        "horas suplementares",
+        "compensação de jornada"
+      ],
+      "termos": [
+        "horas extraordinárias",
+        "compensação de horários",
+        "jornada de trabalho"
+      ],
+      "justificativa": "CLT art. 59: horas suplementares/extraordinárias e compensação de horários."
+    }
+  ],
+  "pares_proibidos": [
+    {
+      "a": "prescrição",
+      "b": "decadência",
+      "justificativa": "Prescrição extingue a pretensão; decadência extingue o próprio direito. Expandir um pelo outro mistura prazos de natureza diferente."
+    },
+    {
+      "a": "furto",
+      "b": "roubo",
+      "justificativa": "Furto é subtração sem violência (CP 155); roubo exige violência ou grave ameaça (CP 157)."
+    },
+    {
+      "a": "locador",
+      "b": "locatário",
+      "justificativa": "Locador é o dono; locatário é o inquilino. Inverter muda quem tem o direito."
+    },
+    {
+      "a": "usuário de droga",
+      "b": "traficante",
+      "justificativa": "Lei 11.343 trata uso (art. 28) e tráfico (art. 33) de forma oposta."
+    }
   ]
 }
