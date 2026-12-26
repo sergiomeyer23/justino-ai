@@ -30,7 +30,7 @@ def main() -> int:
     casos = [json.loads(l) for l in (RAIZ / "avaliacao" / "perguntas-fixas.jsonl").read_text(encoding="utf8").splitlines() if l.strip()]
     with saida.open("w", encoding="utf8") as fh:
         for caso in casos:
-            msgs = para_chat(caso)["messages"][:2]  # system + user, sem a resposta
+            msgs = para_chat({**caso, "resposta": "", "fonte": "avaliacao", "licenca": "propria-sintetica"})["messages"][:2]
             ids = tok.apply_chat_template(msgs, add_generation_prompt=True, enable_thinking=False,
                                           return_dict=True, return_tensors="pt").to(modelo.device)
             gerado = modelo.generate(**ids, max_new_tokens=250, do_sample=False)
