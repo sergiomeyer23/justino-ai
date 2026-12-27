@@ -138,7 +138,14 @@ def _shingles(text: str, n: int = 8) -> set[tuple[str, ...]]:
 
 
 class Agent:
-    def __init__(self, corpus: Corpus, retriever, provider: LLMProvider, persona: str | None = None, k: int = 4):
+    def __init__(self, corpus: Corpus, retriever, provider: LLMProvider, persona: str | None = None, k: int = 4,
+                 verificador: bool | None = None):
+        # Fase 5.7: verificador de afirmações por frase, experimental e DESLIGADO por padrão
+        # (só liga com JUSTINO_VERIFICADOR=1 ou verificador=True explícito em teste).
+        if verificador is None:
+            from .verificador import ligado
+            verificador = ligado()
+        self.verificador = verificador
         self.c, self.provider, self.k = corpus, provider, k
         self.retriever = retriever if isinstance(retriever, Directed) else Directed(retriever, corpus)
         self.gate = Gate(corpus)
@@ -275,9 +282,19 @@ class Agent:
         usuario = f"{contexto}\n\nPERGUNTA: {pergunta_prompt}\n\n{FORMATO}"
         res = self.provider.generate(sistema, usuario)                                       # 7
         out["latencia_llm_s"], out["tokens"] = round(res.latency_s, 2), [res.prompt_tokens, res.completion_tokens]
-        v = self.validate(res.text, evs, pergunta_prompt)                                       # 8
+        texto_resposta = res.text
+        if self.verificador:   # 7b (5.7, flag desligada por padrão): remove frase sem sustentação antes de validar
+            from .verificador import verificar_resposta
+            verif = verificar_resposta(res.text, evs, pergunta_prompt)
+            out["verificacao_frases"] = {"removidas": verif["removidas"], "cai_para_so_trechos": verif["cai_para_so_trechos"],
+                                         "frases": verif["frases"]}
+            if verif["cai_para_so_trechos"]:
+                out["motivo_abstencao"] = "Nenhuma frase da resposta escrita se sustentou nos trechos citados; vale o modo só trechos."
+                return out
+            texto_resposta = verif["texto"]
+        v = self.validate(texto_resposta, evs, pergunta_prompt)                                       # 8
         pedidas = {e.unit_id for e in evs} & set(self.retriever.last.diretos)     # unidades que a PERGUNTA nomeia (ex.: "Súmula 528 do STJ")
-        citadas_ev = set(re.findall(r"\[(E\d+)\]", res.text))
+        citadas_ev = set(re.findall(r"\[(E\d+)\]", texto_resposta))
         v["nao_cita_unidade_pedida"] = bool(pedidas and not any(e.eid in citadas_ev and e.unit_id in pedidas for e in evs))
         if v["nao_cita_unidade_pedida"]:   # respondeu usando só outro trecho (observado em teste real com o modelo de 1,5B)
             v["aprovada"] = False
@@ -290,11 +307,11 @@ class Agent:
             out["motivo_abstencao"] = ("A resposta gerada não se apoiou no dispositivo que a pergunta pediu e foi descartada (fail-closed)." if v["nao_cita_unidade_pedida"]
                                        else "A resposta gerada não passou na validação de referências e foi descartada (fail-closed).")
             return out
-        citadas = set(re.findall(r"\[(E\d+)\]", res.text))
+        citadas = set(re.findall(r"\[(E\d+)\]", texto_resposta))
         banner = [f"{e.norma} {e.rotulo}: " + AVISO_POR_CLASSE[(e.status or {}).get("classe")] for e in evs
                   if e.eid in citadas and (e.status or {}).get("classe") in CLASSES_CRITICAS + ("parcialmente_revogada", "alterada")]
         out["avisos_estruturados"] = banner                                                  # vêm do banco, não do modelo
-        out["abstem"], out["resposta"] = False, ("\n".join(banner) + "\n\n" if banner else "") + res.text.strip()   # 9
+        out["abstem"], out["resposta"] = False, ("\n".join(banner) + "\n\n" if banner else "") + texto_resposta.strip()   # 9
         avisos = sorted({a for e in evs for a in e.avisos})
         out["limitacoes"] = avisos + [DISCLAIMER] + (
             ["Resposta gerada por modelo externo a partir da pergunta limpa de identificadores e dos trechos citados; o provedor pode usar esse texto para treinar modelos."] if externo else [])
