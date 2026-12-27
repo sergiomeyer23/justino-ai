@@ -1,0 +1,346 @@
+{
+ "gerado_em": "2026-12-26",
+ "banco": "data/justino-fase5.db",
+ "normas": 86,
+ "unidades": 13093,
+ "perguntas_busca": 196,
+ "por_detector": {
+  "marcador_conversao": {
+   "peso": 10,
+   "descricao": "marcador do documento-fonte vazado no texto",
+   "unidades": 0,
+   "ocorrencias": 0,
+   "normas": {}
+  },
+  "caractere_substituicao": {
+   "peso": 10,
+   "descricao": "U+FFFD: byte que não decodificou",
+   "unidades": 0,
+   "ocorrencias": 0,
+   "normas": {}
+  },
+  "mojibake": {
+   "peso": 8,
+   "descricao": "UTF-8 lido como latin-1/cp1252",
+   "unidades": 0,
+   "ocorrencias": 0,
+   "normas": {}
+  },
+  "controle": {
+   "peso": 8,
+   "descricao": "caractere de controle no texto",
+   "unidades": 0,
+   "ocorrencias": 0,
+   "normas": {}
+  },
+  "artigo_letra_no_numero": {
+   "peso": 10,
+   "descricao": "'Art. l97': letra no lugar do dígito, artigo some da citação",
+   "unidades": 1,
+   "ocorrencias": 1,
+   "normas": {
+    "BR-DL-2848": 1
+   }
+  },
+  "digito_letra_misturado": {
+   "peso": 6,
+   "descricao": "número com letra misturada (ex.: ano 'l995')",
+   "unidades": 2,
+   "ocorrencias": 2,
+   "normas": {
+    "BR-DL-2848": 1,
+    "BR-LEI-9472": 1
+   }
+  },
+  "artigo_espaco_ponto": {
+   "peso": 7,
+   "descricao": "'Art . 1º': o segmentador não reconhece o artigo",
+   "unidades": 1,
+   "ocorrencias": 71,
+   "normas": {
+    "BR-LEI-7357": 71
+   }
+  },
+  "aspas_duplicadas": {
+   "peso": 3,
+   "descricao": "aspas curvas duplicadas, típico de OCR/conversão antiga",
+   "unidades": 1,
+   "ocorrencias": 37,
+   "normas": {
+    "BR-LEI-7357": 37
+   }
+  },
+  "hifen_quebra_linha": {
+   "peso": 2,
+   "descricao": "palavra partida por hífen no fim da linha",
+   "unidades": 1,
+   "ocorrencias": 1,
+   "normas": {
+    "BR-DL-5452": 1
+   }
+  },
+  "espaco_antes_pontuacao": {
+   "peso": 1,
+   "descricao": "espaço antes de pontuação (comum em tabela; cosmético)",
+   "unidades": 831,
+   "ocorrencias": 1652,
+   "normas": {
+    "BR-LEI-10741": 232,
+    "BR-DL-3689": 120,
+    "BR-LEI-7357": 71,
+    "BR-LEI-14620": 69,
+    "BR-DL-2848": 56,
+    "BR-LEI-13709": 54,
+    "BR-LC-123": 47,
+    "BR-LEI-8036": 46,
+    "BR-DL-5452": 45,
+    "BR-LEI-13105": 43,
+    "BR-LEI-6938": 41,
+    "BR-LEI-8213": 40,
+    "BR-LEI-10406": 38,
+    "BR-LEI-11101": 35,
+    "BR-LEI-8212": 34,
+    "BR-LEI-9503": 33,
+    "BR-LEI-14601": 33,
+    "BR-LEI-6015": 31,
+    "BR-CF1988": 30,
+    "BR-LEI-4737": 29,
+    "BR-LEI-6404": 29,
+    "BR-LEI-12010": 28,
+    "BR-LEI-8429": 28,
+    "BR-LEI-12651": 23,
+    "BR-LEI-4380": 21,
+    "BR-LEI-4591": 20,
+    "BR-LEI-11343": 18,
+    "BR-LEI-14133": 17,
+    "BR-LEI-9656": 17,
+    "BR-LEI-6766": 16,
+    "BR-LEI-9472": 16,
+    "BR-LEI-14597": 16,
+    "BR-LEI-5172": 15,
+    "BR-LEI-8069": 14,
+    "BR-LEI-8078": 13,
+    "BR-LEI-7210": 13,
+    "BR-LEI-7998": 13,
+    "BR-LC-101": 12,
+    "BR-LEI-9394": 11,
+    "BR-LEI-8742": 11,
+    "BR-LEI-7347": 10,
+    "BR-LEI-9613": 10,
+    "BR-LEI-9099": 10,
+    "BR-LEI-9605": 9,
+    "BR-LEI-12305": 9,
+    "BR-LEI-8072": 9,
+    "BR-LEI-10257": 8,
+    "BR-LEI-12527": 8,
+    "BR-LEI-9427": 8,
+    "BR-LEI-8245": 8,
+    "BR-LEI-12965": 8,
+    "BR-LEI-8080": 6,
+    "BR-LEI-13465": 5,
+    "BR-LEI-11340": 5,
+    "BR-LC-35": 5,
+    "BR-LEI-10826": 4,
+    "BR-LEI-5474": 4,
+    "BR-LEI-9307": 4,
+    "BR-LEI-7783": 4,
+    "BR-LEI-9782": 4,
+    "BR-LEI-8906": 3,
+    "BR-LEI-12846": 3,
+    "BR-LEI-5478": 3,
+    "BR-DL-3365": 3,
+    "BR-LEI-8560": 3,
+    "BR-LEI-9279": 3,
+    "BR-LEI-11445": 3,
+    "BR-LEI-9514": 2,
+    "BR-LEI-6830": 2,
+    "BR-LEI-13140": 2,
+    "BR-LEI-13146": 1,
+    "BR-LEI-13874": 1,
+    "BR-LEI-13869": 1,
+    "BR-LEI-11795": 1,
+    "BR-LEI-9610": 1,
+    "BR-LEI-9433": 1,
+    "BR-LC-166": 1,
+    "BR-LEI-12016": 1,
+    "BR-LEI-9784": 1
+   }
+  }
+ },
+ "numeros_suspeitos_total": 3,
+ "unidades_stopword_baixo": [],
+ "marcador_nos_arquivos_brutos": {
+  "lei-do-cheque-lei-7-357-1985.md": 3
+ },
+ "normas_sem_artigos": [
+  "BR-LEI-7357"
+ ],
+ "fila": [
+  {
+   "unit_id": "BR-LEI-7357:cab",
+   "norm_id": "BR-LEI-7357",
+   "titulo": "Lei do Cheque (Lei 7.357/1985)",
+   "rotulo": "Cabeçalho",
+   "kind": "cabecalho",
+   "chars": 26826,
+   "hash_texto": "1134ee26ad3ea904d159f9032aece0d3c8bf8c24868a060c5b34f6a70e963a70",
+   "sem_artigos_na_norma": true,
+   "achados": [
+    {
+     "detector": "artigo_espaco_ponto",
+     "peso": 7,
+     "ocorrencias": 71,
+     "exemplos": [
+      " Emissão e da Forma do Cheque Art . 1º O cheque contém: I - a den",
+      "nica ou processo equivalente. Art . 2º O título, a que falte qual"
+     ]
+    },
+    {
+     "detector": "aspas_duplicadas",
+     "peso": 3,
+     "ocorrencias": 37,
+     "exemplos": [
+      "que contém: I - a denominação ‘’cheque’’ inscrita no contexto ",
+      "ém: I - a denominação ‘’cheque’’ inscrita no contexto do títul"
+     ]
+    }
+   ],
+   "numeros_suspeitos": [],
+   "aparicoes_busca_top10": 10,
+   "esperada_em_avaliacao": 3,
+   "prazos_valores": 0,
+   "prioridade": {
+    "total": 320.0,
+    "parcelas": {
+     "ruido": 255,
+     "busca": 30,
+     "importancia": 35,
+     "numeros": 0.0
+    }
+   },
+   "estado": "aguardando_revisao",
+   "trilha": null,
+   "posicao": 1
+  },
+  {
+   "unit_id": "BR-DL-2848:art.196",
+   "norm_id": "BR-DL-2848",
+   "titulo": "Código Penal (Decreto-Lei 2.848/1940)",
+   "rotulo": "Art. 196",
+   "kind": "artigo",
+   "chars": 788,
+   "hash_texto": "1b89dfd34a8dccd0cfa875445abe4019d32a37fbc31c742c90fdb25705dd93f0",
+   "sem_artigos_na_norma": false,
+   "achados": [
+    {
+     "detector": "artigo_letra_no_numero",
+     "peso": 10,
+     "ocorrencias": 1,
+     "exemplos": [
+      "ontra a liberdade de trabalho Art. l97. Constranger alguém, mediant"
+     ]
+    },
+    {
+     "detector": "digito_letra_misturado",
+     "peso": 6,
+     "ocorrencias": 1,
+     "exemplos": [
+      " a liberdade de trabalho Art. l97. Constranger alguém, mediante"
+     ]
+    }
+   ],
+   "numeros_suspeitos": [
+    "l97."
+   ],
+   "aparicoes_busca_top10": 2,
+   "esperada_em_avaliacao": 2,
+   "prazos_valores": 1,
+   "prioridade": {
+    "total": 49.25,
+    "parcelas": {
+     "ruido": 16,
+     "busca": 6,
+     "importancia": 25,
+     "numeros": 2.25
+    }
+   },
+   "estado": "aguardando_revisao",
+   "trilha": null,
+   "posicao": 2
+  },
+  {
+   "unit_id": "BR-LEI-9472:art.210",
+   "norm_id": "BR-LEI-9472",
+   "titulo": "Lei de Telecomunicações (Lei 9.472/1997)",
+   "rotulo": "Art. 210",
+   "kind": "artigo",
+   "chars": 331,
+   "hash_texto": "f564f0c81e8b458760d4b4433d1c253322b87fd02c5d31546179eb045438f7b6",
+   "sem_artigos_na_norma": false,
+   "achados": [
+    {
+     "detector": "digito_letra_misturado",
+     "peso": 6,
+     "ocorrencias": 1,
+     "exemplos": [
+      "5, nº 9.074, de 7 de julho de l995, e suas alterações."
+     ]
+    }
+   ],
+   "numeros_suspeitos": [
+    "l995,"
+   ],
+   "aparicoes_busca_top10": 1,
+   "esperada_em_avaliacao": 0,
+   "prazos_valores": 0,
+   "prioridade": {
+    "total": 16.0,
+    "parcelas": {
+     "ruido": 6,
+     "busca": 3,
+     "importancia": 5,
+     "numeros": 2.0
+    }
+   },
+   "estado": "aguardando_revisao",
+   "trilha": null,
+   "posicao": 3
+  },
+  {
+   "unit_id": "BR-DL-5452:art.580",
+   "norm_id": "BR-DL-5452",
+   "titulo": "Consolidação das Leis do Trabalho (Decreto-Lei 5.452/1943)",
+   "rotulo": "Art. 580",
+   "kind": "artigo",
+   "chars": 3764,
+   "hash_texto": "622d9c3b70bafa4370522dc58f6229e32751629346d47c07f962a7d708b17288",
+   "sem_artigos_na_norma": false,
+   "achados": [
+    {
+     "detector": "hifen_quebra_linha",
+     "peso": 2,
+     "ocorrencias": 1,
+     "exemplos": [
+      "0 até 1.500 vezes o maior valor- de-referência 0,2% 3 - acima de"
+     ]
+    }
+   ],
+   "numeros_suspeitos": [],
+   "aparicoes_busca_top10": 2,
+   "esperada_em_avaliacao": 0,
+   "prazos_valores": 2,
+   "prioridade": {
+    "total": 13.5,
+    "parcelas": {
+     "ruido": 2,
+     "busca": 6,
+     "importancia": 5,
+     "numeros": 0.5
+    }
+   },
+   "estado": "aguardando_revisao",
+   "trilha": null,
+   "posicao": 4
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "coletado_em": "2026-12-26",
+ "fonte": "normas.leg.br (Congresso Nacional), versão atual declarada pela fonte",
+ "metodo": "CER (Levenshtein/chars da fonte) do trecho armazenado contra o mesmo trecho na fonte oficial atual, espaços colapsados",
+ "itens": [
+  {
+   "unit_id": "BR-LEI-7357:cab",
+   "numero": "7357",
+   "ancora_inicio": "Capítulo I",
+   "ancora_fim": "chancela mecânica",
+   "motivo": "Lei do Cheque: 'Art . N' e aspas duplicadas; nenhum artigo reconhecido",
+   "urn": "urn:lex:br:federal:lei:1985-09-02;7357",
+   "fonte": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1985-09-02;7357",
+   "coletado_em": "2026-12-26",
+   "versao_fonte": "Publicação Original [Lei nº 7.357 de 02/09/1985]  [Diário Oficial da União  de 03/09/1985] (p. 12897, col. 1)",
+   "cer_armazenado_x_fonte": {
+    "distancia": 0,
+    "chars_referencia": 645,
+    "chars_hipotese": 645,
+    "cer": 0.0
+   },
+   "hash_trecho_armazenado": "e28902f927f5e0d207171db56def2f922e9063eb1e18af4d8c88ceeffd541f9a",
+   "hash_trecho_fonte": "e28902f927f5e0d207171db56def2f922e9063eb1e18af4d8c88ceeffd541f9a",
+   "fonte_tem_o_mesmo_ruido": true
+  },
+  {
+   "unit_id": "BR-DL-2848:art.196",
+   "numero": "2848",
+   "ancora_inicio": "Atentado contra a liberdade de trabalho",
+   "ancora_fim": "durante certo período",
+   "motivo": "Código Penal: 'Art. l97' caiu dentro do art. 196",
+   "urn": "urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+   "fonte": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+   "coletado_em": "2026-12-26",
+   "versao_fonte": "Compilação Monovigente na CD [Decreto-Lei nº 2.848 de 07/12/1940] ",
+   "cer_armazenado_x_fonte": {
+    "distancia": 0,
+    "chars_referencia": 226,
+    "chars_hipotese": 226,
+    "cer": 0.0
+   },
+   "hash_trecho_armazenado": "1a8712442ef88939c48a2fa3c85c8f00665c31e062a9c736e21295cdcf3604d8",
+   "hash_trecho_fonte": "1a8712442ef88939c48a2fa3c85c8f00665c31e062a9c736e21295cdcf3604d8",
+   "fonte_tem_o_mesmo_ruido": true
+  },
+  {
+   "unit_id": "BR-LEI-9472:art.210",
+   "numero": "9472",
+   "ancora_inicio": "nº 9.074",
+   "ancora_fim": "suas alterações",
+   "motivo": "Lei 9.472: ano 'l995' com letra no lugar do dígito",
+   "urn": "urn:lex:br:federal:lei:1997-07-16;9472",
+   "fonte": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1997-07-16;9472",
+   "coletado_em": "2026-12-26",
+   "versao_fonte": "Compilação Monovigente na CD [Lei nº 9.472 de 16/07/1997] ",
+   "cer_armazenado_x_fonte": {
+    "distancia": 0,
+    "chars_referencia": 50,
+    "chars_hipotese": 50,
+    "cer": 0.0
+   },
+   "hash_trecho_armazenado": "53c522e42db5598fc8be0914a64703cbf2ae8c1b1fb26c2c51d8711d46c26457",
+   "hash_trecho_fonte": "53c522e42db5598fc8be0914a64703cbf2ae8c1b1fb26c2c51d8711d46c26457",
+   "fonte_tem_o_mesmo_ruido": true
+  }
+ ]
+}
