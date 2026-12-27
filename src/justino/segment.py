@@ -107,25 +107,75 @@ def _slug_numero(numero: str) -> str:
     return re.sub(r"\D", "", numero)
 
 
+_NIVEL_HEADING = {"PARTE": 0, "LIVRO": 1, "TÍTULO": 2, "CAPÍTULO": 3,
+                  "SEÇÃO": 4, "SUBSEÇÃO": 5, "DISPOSIÇÕES": 3}
+
+
+def _heading_descritivo(s: str) -> bool:
+    """A linha de heading já traz nome além do número? ('TÍTULO I DAS PESSOAS')"""
+    resto = re.sub(r"^(PARTE|LIVRO|TÍTULO|CAPÍTULO|SEÇÃO|SUBSEÇÃO|DISPOSIÇÕES)\b"
+                   r"[\s\-–—]*(GERAIS|FINAIS|PRELIMINARES|TRANSITÓRIAS|ESPECIAL|GERAL|ÚNICO|"
+                   r"[IVXLCDM]+|\d+|E)*", "", s, flags=re.I)
+    return len(re.findall(r"[A-Za-zÀ-ÿ]{3,}", resto)) > 0
+
+
+def _eh_subtitulo(s: str) -> bool:
+    """Linha logo após um heading que é o nome dele ('DA AUSÊNCIA', 'Da Curadoria...').
+
+    Conservador: curta, sem ponto final de frase, caixa alta ou título
+    começando por preposição. A linha continua também no corpo/cabeçalho
+    (texto oficial exibido não muda); aqui ela só entra na trilha.
+    """
+    if not (3 <= len(s) < 120) or ART_RE.match(s) or s.endswith((".", ";", ":", ",")):
+        return False
+    letras = [c for c in s if c.isalpha()]
+    if len(letras) < 3:
+        return False
+    if sum(c.isupper() for c in letras) / len(letras) > 0.7:
+        return True
+    return bool(re.match(r"^(Da|Do|Das|Dos|De|Disposições)\s+[A-ZÀ-Ú]", s)) and \
+        not re.search(r"\b(é|são|fica|deverá|poderá|será)\b", s, re.I)
+
+
 def split_articles(lines: list[str]) -> tuple[list[str], list[tuple[str, str, list[str], str]]]:
-    """Divide linhas em (cabeçalho, [(art_id, rótulo, linhas, hierarquia)])."""
+    """Divide linhas em (cabeçalho, [(art_id, rótulo, linhas, trilha)]).
+
+    Fase 5.4: a trilha é a pilha hierárquica completa (PARTE > LIVRO >
+    TÍTULO > CAPÍTULO > SEÇÃO > SUBSEÇÃO), com o subtítulo descritivo
+    quando ele vem na linha seguinte ao heading. Antes guardava só os
+    dois últimos headings, o que gerava trilhas erradas do tipo
+    'CAPÍTULO II > CAPÍTULO III' (anterior + atual, sem nome nenhum).
+    """
     header: list[str] = []
     arts: list[tuple[str, str, list[str], str]] = []
-    heading: list[str] = []
+    pilha: list[tuple[int, str]] = []  # (nível, texto do heading)
+    pendente_subtitulo = False
     for ln in lines:
         s = ln.strip()
         if not s:
             continue
         m = ART_RE.match(s)
         if m:
+            pendente_subtitulo = False
             num = m.group(1).replace(".", "") + (m.group(2) or "")
-            arts.append((num, f"Art. {num}", [s], " > ".join(heading[-2:])))
+            arts.append((num, f"Art. {num}", [s], " > ".join(t for _, t in pilha)))
             continue
-        if HEAD_RE.match(s) and len(s) < 160:
-            heading.append(s)
+        hm = HEAD_RE.match(s)
+        if hm and len(s) < 160:
+            nivel = _NIVEL_HEADING[hm.group(1).upper()]
+            while pilha and pilha[-1][0] >= nivel:
+                pilha.pop()
+            pilha.append((nivel, s))
+            pendente_subtitulo = not _heading_descritivo(s)
             if not arts:
                 header.append(s)
             continue
+        if pendente_subtitulo:
+            pendente_subtitulo = False
+            if _eh_subtitulo(s) and pilha:
+                nivel, texto = pilha[-1]
+                pilha[-1] = (nivel, f"{texto} {s}")
+                # sem `continue`: a linha segue para cabeçalho/corpo como antes
         if not arts:
             header.append(s)
         else:

@@ -55,6 +55,17 @@ class Corpus:
         k = ["unit_id", "norm_id", "kind", "label", "heading", "text", "situacao", "flags", "norma", "esfera", "nivel", "fonte", "baixado_em"]
         return dict(zip(k, r))
 
+    def remissoes(self, unit_id: str) -> list[dict]:
+        """Remissões da unidade (Fase 5.4); banco antigo sem a tabela -> []."""
+        try:
+            rows = self.con.execute(
+                "SELECT tipo,mencao,destino_unit_id,resolvida,motivo FROM remissoes "
+                "WHERE unit_id=? ORDER BY rowid", (unit_id,)).fetchall()
+        except sqlite3.OperationalError:
+            return []
+        return [{"tipo": t, "mencao": m, "destino_unit_id": d,
+                 "resolvida": bool(r), "motivo": mo or None} for t, m, d, r, mo in rows]
+
     def chunk_texts(self) -> list[tuple[int, str]]:
         return [(r[0], r[1]) for r in self.con.execute("SELECT chunk_id, index_text FROM chunks ORDER BY chunk_id")]
 
@@ -85,32 +96,45 @@ class Lexical:
     - `lexicon`: expansão por sinônimos controlados (config/sinonimos.json),
       termos acrescentados em OR à consulta. Aceita objeto com `.terms(q)`
       (advanced.Lexicon) para não criar dependência circular.
+    - `contexto` (Fase 5.4): inclui a coluna `contexto` (trilha hierárquica
+      + destino das remissões resolvidas) na busca com pesos, com
+      `peso_contexto`. Em banco sem a coluna, ignora e marca
+      `self.sem_contexto=True` (caminho de volta).
     """
 
     name = "A_lexical_bm25"
 
     def __init__(self, corpus: Corpus, pesos: tuple[float, ...] | None = None,
-                 radical: bool = False, lexicon=None):
+                 radical: bool = False, lexicon=None, contexto: bool = False,
+                 peso_contexto: float = 1.0):
         self.c = corpus
         self.pesos = pesos
         self.radical = radical
         self.lexicon = lexicon
+        self.contexto = contexto
+        self.peso_contexto = peso_contexto
         cols = {r[1] for r in corpus.con.execute("PRAGMA table_info(chunks_fts)")}
         self.sem_colunas = not {"titulo", "corpo", "corpo_tratado"} <= cols
+        self.sem_contexto = "contexto" not in cols
         if pesos is not None and len(pesos) != 5:
             raise ValueError("pesos deve ser (titulo, ementa, heading, rotulo, corpo)")
 
     def _match(self, toks: list[str]) -> tuple[str, str]:
-        """(expressão MATCH, pesos bm25) conforme as flags."""
+        """(expressão MATCH, pesos bm25) conforme as flags.
+        Colunas FTS: index_text,titulo,ementa,heading,rotulo,corpo,corpo_tratado,contexto."""
         terms = " OR ".join('"' + t.replace('"', "") + '"' for t in toks)
         if self.sem_colunas:
             return terms, ""
+        extra = "" if self.sem_contexto else ",0"  # peso da coluna contexto quando ela existe
         if self.radical:
-            return f"corpo_tratado : ({terms})", "0,0,0,0,0,0,1"
+            return f"corpo_tratado : ({terms})", "0,0,0,0,0,0,1" + extra
         if self.pesos is not None:
             w = ",".join(str(x) for x in self.pesos)
-            return f"{{titulo ementa heading rotulo corpo}} : ({terms})", f"0,{w},0"
-        return f"index_text : ({terms})", "1,0,0,0,0,0,0"
+            if self.contexto and not self.sem_contexto:
+                return (f"{{titulo ementa heading rotulo corpo contexto}} : ({terms})",
+                        f"0,{w},0,{self.peso_contexto}")
+            return f"{{titulo ementa heading rotulo corpo}} : ({terms})", f"0,{w},0" + extra
+        return f"index_text : ({terms})", "1,0,0,0,0,0,0" + extra
 
     def search(self, q: str, k: int = 10, depth: int = 100) -> list[Hit]:
         toks = query_tokens(q)

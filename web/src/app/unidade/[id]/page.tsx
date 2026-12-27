@@ -32,13 +32,34 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <Selo status={u.status} />
         <span className="muted pequeno">Esfera: {u.esfera}</span>
       </div>
-      {u.titulo && <p className="muted">{u.titulo}</p>}
+      {u.trilha && u.trilha.length > 0 ? (
+        <p className="muted pequeno" aria-label="Trilha hierárquica">{u.trilha.join(" › ")}</p>
+      ) : (
+        u.titulo && <p className="muted">{u.titulo}</p>
+      )}
       {u.avisos.length > 0 && (
         <div className={`caixa ${u.status?.gravidade === "critico" ? "critico" : "atencao"}`} role="note">
           <ul>{u.avisos.map((a) => <li key={a}>{a}</li>)}</ul>
         </div>
       )}
       <div className="texto-legal cartao">{u.texto}</div>
+      {u.remissoes && u.remissoes.length > 0 && (
+        <section aria-label="Remissões" style={{ marginBottom: "1rem" }}>
+          <h2>Remissões</h2>
+          <ul>
+            {u.remissoes.map((r, i) => (
+              <li key={i}>
+                {r.resolvida && r.destino_unit_id && r.destino_unit_id !== u.unit_id ? (
+                  <Link href={linkUnidade(r.destino_unit_id)}>{r.mencao}</Link>
+                ) : (
+                  <span>{r.mencao}</span>
+                )}
+                {!r.resolvida && <span className="muted pequeno"> (não resolvida no acervo)</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="meta" style={{ marginBottom: "1rem" }}>
         {u.baixado_em && <span>Texto obtido em {u.baixado_em}</span>}
         {oficial ? <a href={oficial} rel="noopener noreferrer nofollow" target="_blank">Fonte oficial (abre em nova aba)</a> : <span>Sem link oficial no acervo</span>}

@@ -452,7 +452,14 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
             st = unit_legal_status(e.corpus.con, unit_id)
             ordem = [r[0] for r in e.corpus.con.execute("SELECT unit_id FROM units WHERE norm_id=? ORDER BY rowid", (u["norm_id"],))]
             i = ordem.index(unit_id)
+            # Fase 5.4: trilha hierárquica, remissões e artigo pai (a unidade
+            # citável já é o artigo inteiro; expandir = texto completo dele,
+            # sem misturar com trilha/remissão, que vão em campos próprios)
+            trilha = [p.strip() for p in (u["heading"] or "").split(">") if p.strip()]
+            pai = ({"unit_id": u["unit_id"], "rotulo": u["label"], "texto": u["text"]}
+                   if u["kind"] == "artigo" else None)
             return {"unit_id": u["unit_id"], "norm_id": u["norm_id"], "norma": u["norma"], "rotulo": u["label"], "titulo": u["heading"] or None, "tipo": u["kind"],
+                    "trilha": trilha, "artigo_pai": pai, "remissoes": e.corpus.remissoes(unit_id),
                     "esfera": u["esfera"], "texto": u["text"], "status": status_publico(st), "avisos": unit_warnings(u, st), "link_oficial": _fonte_http(u["fonte"]),
                     "baixado_em": u["baixado_em"] or None, "anterior": ordem[i - 1] if i else None, "proxima": ordem[i + 1] if i + 1 < len(ordem) else None,
                     "aviso": AVISO_EXPERIMENTAL}

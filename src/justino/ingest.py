@@ -31,13 +31,18 @@ CREATE TABLE IF NOT EXISTS units(
   text TEXT, situacao TEXT, flags TEXT, meta TEXT);
 CREATE TABLE IF NOT EXISTS chunks(
   chunk_id INTEGER PRIMARY KEY, unit_id TEXT REFERENCES units(unit_id), idx INTEGER, text TEXT, index_text TEXT,
-  titulo TEXT, ementa TEXT, heading TEXT, rotulo TEXT, corpo TEXT, corpo_tratado TEXT);
+  titulo TEXT, ementa TEXT, heading TEXT, rotulo TEXT, corpo TEXT, corpo_tratado TEXT, contexto TEXT);
+CREATE TABLE IF NOT EXISTS remissoes(
+  unit_id TEXT REFERENCES units(unit_id), tipo TEXT, mencao TEXT,
+  destino_unit_id TEXT, resolvida INTEGER, motivo TEXT);
 -- Fase 5.2: colunas por campo p/ BM25 com pesos. `index_text` continua sendo a
 -- coluna da baseline (prefixo nome+rótulo+trecho); as demais só entram atrás de
 -- flag em retrieval.Lexical. `corpo` é o trecho sem prefixo; `corpo_tratado` é a
--- cópia radicalizada (consulta.py). O texto oficial é `units.text`/`chunks.text`,
--- nunca alterado por tratamento de busca.
-CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(index_text, titulo, ementa, heading, rotulo, corpo, corpo_tratado,
+-- cópia radicalizada (consulta.py). Fase 5.4: `heading` guarda a trilha
+-- hierárquica completa e `contexto` a cópia indexável trilha+remissões
+-- resolvidas (trilha.py); tabela `remissoes` guarda resolvidas e marcadas.
+-- O texto oficial é `units.text`/`chunks.text`, nunca alterado por busca.
+CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(index_text, titulo, ementa, heading, rotulo, corpo, corpo_tratado, contexto,
   content='chunks', content_rowid='chunk_id', tokenize='unicode61 remove_diacritics 2');
 CREATE TABLE IF NOT EXISTS sources(
   path TEXT PRIMARY KEY, sha256 TEXT, bytes INTEGER, role TEXT, note TEXT);
@@ -323,22 +328,36 @@ def write_db(norms, units, db_path: str) -> sqlite3.Connection:
         byid[n.norm_id] = n
         con.execute("INSERT OR REPLACE INTO norms VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (n.norm_id, n.titulo, n.tipo, n.esfera, n.nivel, n.numero, n.data, n.ementa, n.fonte, n.baixado_em, n.versao_texto, n.revogada, n.source_file, json.dumps(n.extra, ensure_ascii=False)))
-    cid = 0
+    # Fase 5.4: remissões resolvidas/marcadas antes de gravar (contexto de busca)
+    from .trilha import contexto_busca, resolver_remissoes
+
+    validas = []
     seen_units = set()
     for u in units:
         if u.unit_id in seen_units or u.norm_id not in byid:
             continue
         seen_units.add(u.unit_id)
+        validas.append(u)
+    remissoes = resolver_remissoes(validas, byid)
+    rem_por_unidade: dict[str, list] = {}
+    for r in remissoes:
+        rem_por_unidade.setdefault(r.unit_id, []).append(r)
+        con.execute("INSERT INTO remissoes VALUES(?,?,?,?,?,?)",
+                    (r.unit_id, r.tipo, r.mencao, r.destino_unit_id, int(r.resolvida), r.motivo))
+    unidades_por_id = {u.unit_id: u for u in validas}
+    cid = 0
+    for u in validas:
         norm = byid[u.norm_id]
         situacao, flags = annotate_unit(norm, u)
         con.execute("INSERT INTO units VALUES(?,?,?,?,?,?,?,?,?)", (u.unit_id, u.norm_id, u.kind, u.label, u.heading, u.text, situacao, json.dumps(flags, ensure_ascii=False), json.dumps(u.meta, ensure_ascii=False)))
         short = norm_short_name(norm)
+        contexto = contexto_busca(u, rem_por_unidade.get(u.unit_id, []), unidades_por_id, byid)
         for i, piece in enumerate(chunk_text(u.text)):
             cid += 1
             idx_text = f"{short} {u.label}. {piece}"
-            con.execute("INSERT INTO chunks VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            con.execute("INSERT INTO chunks VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                         (cid, u.unit_id, i, piece, idx_text, norm.titulo or "", norm.ementa or "",
-                         u.heading or "", u.label or "", piece, tratado(f"{u.label} {piece}")))
+                         u.heading or "", u.label or "", piece, tratado(f"{u.label} {piece}"), contexto))
     con.execute("INSERT INTO chunks_fts(chunks_fts) VALUES('rebuild')")
     con.commit()
     return con

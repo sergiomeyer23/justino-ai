@@ -91,12 +91,23 @@ export interface Busca {
   aviso: string;
 }
 
+export interface Remissao {
+  tipo: string;
+  mencao: string;
+  destino_unit_id: string | null;
+  resolvida: boolean;
+  motivo: string | null;
+}
+
 export interface Unidade {
   unit_id: string;
   norm_id: string;
   norma: string;
   rotulo: string;
   titulo: string | null;
+  trilha?: string[];
+  artigo_pai?: { unit_id: string; rotulo: string; texto: string } | null;
+  remissoes?: Remissao[];
   tipo: string;
   esfera: string;
   texto: string;
