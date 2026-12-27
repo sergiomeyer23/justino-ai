@@ -108,6 +108,14 @@ export interface Unidade {
   trilha?: string[];
   artigo_pai?: { unit_id: string; rotulo: string; texto: string } | null;
   remissoes?: Remissao[];
+  vigencia?: {
+    estado: "confirmada" | "nao_verificada" | "divergencia_aguardando_revisao" | "revogada" | string;
+    urn: string | null;
+    versao_texto: string | null;
+    fonte: string | null;
+    verificado_em: string | null;
+    observacao: string | null;
+  } | null;
   tipo: string;
   esfera: string;
   texto: string;

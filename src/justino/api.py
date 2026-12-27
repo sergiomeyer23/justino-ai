@@ -38,6 +38,7 @@ from .advanced import ESFERAS, Directed
 from .agent import Agent
 from .answer import Gate, answer, unit_warnings
 from .integrity import STJ_SEM_CANCELAMENTO, unit_legal_status
+from .vigencia import estado_dispositivo
 from .llm import ExternoProvider, OllamaProvider
 from .retrieval import Corpus, Lexical
 
@@ -460,6 +461,9 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
                    if u["kind"] == "artigo" else None)
             return {"unit_id": u["unit_id"], "norm_id": u["norm_id"], "norma": u["norma"], "rotulo": u["label"], "titulo": u["heading"] or None, "tipo": u["kind"],
                     "trilha": trilha, "artigo_pai": pai, "remissoes": e.corpus.remissoes(unit_id),
+                    # Fase 5.5: vigência versionada do dispositivo (selo só com prova registrada)
+                    "vigencia": (lambda v: {**v, "fonte": _fonte_segura(v.get("fonte"))} if v else None)(
+                        estado_dispositivo(e.corpus.con, unit_id)),
                     "esfera": u["esfera"], "texto": u["text"], "status": status_publico(st), "avisos": unit_warnings(u, st), "link_oficial": _fonte_http(u["fonte"]),
                     "baixado_em": u["baixado_em"] or None, "anterior": ordem[i - 1] if i else None, "proxima": ordem[i + 1] if i + 1 < len(ordem) else None,
                     "aviso": AVISO_EXPERIMENTAL}
