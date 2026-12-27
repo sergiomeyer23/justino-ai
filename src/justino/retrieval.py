@@ -176,6 +176,67 @@ class Hybrid:
         return rrf([a, b], k=k, c=self.c, weights=self.w)
 
 
+RERANK_MODELS = {
+    # licença verificada em 26/12/2026 no registro do fastembed/model card:
+    # compatível com uso comercial do dono. jina-reranker-v2 é CC-BY-NC: fora.
+    "bge-v2-m3-int8": ("BAAI/bge-reranker-v2-m3-int8", "apache-2.0"),
+    "bge-base": ("BAAI/bge-reranker-base", "mit"),
+    "ms-marco-l6": ("Xenova/ms-marco-MiniLM-L-6-v2", "apache-2.0"),  # inglês; só referência leve
+}
+
+
+class Reranked:
+    """RRF + reranqueador cross-encoder leve sobre os top-`depth` da base (Fase 5.3).
+
+    Atrás de flag: só entra se instanciado explicitamente. `scorer` injetável
+    (callable(q, docs)->scores) para teste sem baixar modelo; sem ele, carrega
+    o TextCrossEncoder do fastembed na primeira busca. Se o modelo falhar,
+    devolve a ordem da base (caminho de volta, nunca quebra a busca).
+    Referência exata não passa por aqui: quem pina o direto é o Directed por fora.
+    """
+
+    def __init__(self, base, corpus: Corpus, model: str = "bge-v2-m3-int8",
+                 depth: int = 30, scorer=None):
+        if scorer is None and model not in RERANK_MODELS:
+            raise ValueError(f"reranqueador desconhecido ou sem licença comercial verificada: {model}")
+        self.base, self.c, self.depth = base, corpus, depth
+        self.model, self._scorer = model, scorer
+        self.name = f"R_rerank_{model}_{getattr(base, 'name', 'base')}"
+        self.falhou = False
+        self._textos: dict[str, str] | None = None
+
+    def _doc(self, unit_id: str) -> str:
+        if self._textos is None:
+            self._textos = {
+                u: f"{norma} {label} {heading} {text}"[:700]  # ~200 tokens: cross-encoder lê par pergunta+trecho; truncar corta latência
+                for u, label, heading, text, norma in self.c.con.execute(
+                    "SELECT u.unit_id,u.label,u.heading,u.text,n.titulo "
+                    "FROM units u JOIN norms n USING(norm_id)")}
+        return self._textos.get(unit_id, "")
+
+    def _scores(self, q: str, docs: list[str]) -> list[float]:
+        if self._scorer is None:
+            from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+            enc = TextCrossEncoder(model_name=RERANK_MODELS[self.model][0])
+            self._scorer = lambda qq, dd: list(enc.rerank(qq, dd))  # noqa: E731
+        return list(self._scorer(q, docs))
+
+    def search(self, q: str, k: int = 10) -> list[Hit]:
+        cand = self.base.search(q, k=max(self.depth, k))
+        if len(cand) <= 1:
+            return cand[:k]
+        try:
+            scores = self._scores(q, [self._doc(h.unit_id) for h in cand])
+            if len(scores) != len(cand):
+                raise ValueError("reranqueador devolveu nº de scores != candidatos")
+        except Exception:
+            self.falhou = True
+            return cand[:k]
+        ordem = sorted(range(len(cand)), key=lambda i: -scores[i])
+        return [Hit(cand[i].unit_id, float(scores[i])) for i in ordem[:k]]
+
+
 # ---- variante D (experimental): referência estrutural explícita ("art. 186 do Código Civil", "súmula 239") ----
 RE_SUM = re.compile(r"s[úu]mula(?:\s+vinculante)?\s+(?:n[º°o.]*\s*)?(\d+)", re.I)
 

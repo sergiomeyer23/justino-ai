@@ -99,7 +99,13 @@ class _Estado:
         if not os.path.exists(db):
             raise ErroApi(503, "banco_ausente", "Banco do acervo não encontrado. Rode a ingestão (python -m justino.ingest).")
         self.corpus = Corpus(db)
-        self.gate = Gate(self.corpus)
+        # modos 5.2/5.3: Gate conta frase leiga como coberta via léxico de sinônimos
+        if backend.modo_recuperacao() in ("A52", "C52_minilm"):
+            from .advanced import Lexicon
+
+            self.gate = Gate(self.corpus, lexicon=Lexicon.load())
+        else:
+            self.gate = Gate(self.corpus)
         base = backend.base_retriever(self.corpus)
         self.base = base
         self.directed = Directed(base, self.corpus)
@@ -151,6 +157,24 @@ class Backend:
         mode = self.modo_recuperacao()
         if mode == "A":
             return Lexical(corpus)
+        if mode in ("A52", "C52_minilm"):
+            # Fase 5.2/5.3: combinado pesos+sinônimos (Directed envolve por fora);
+            # C52 = RRF lexical×denso 3:1, padrão recomendado na 5.3. Sem matriz/
+            # modelo, cai para só palavras — caminho de volta, nunca quebra.
+            from .advanced import Lexicon
+
+            lex = Lexical(corpus, pesos=(3, 3, 2, 2, 1), lexicon=Lexicon.load())
+            if mode == "A52":
+                return lex
+            try:
+                from .embed import MODELS
+                from .retrieval import Dense, Hybrid
+
+                den = Dense(corpus, os.path.join(os.environ.get("JUSTINO_INDEX", "data/index"),
+                                                 "emb_minilm.npy"), MODELS["minilm"], "minilm")
+                return Hybrid(lex, den, weights=[3, 1])
+            except Exception:
+                return lex
         from .embed import MODELS   # ex.: C_minilm, B_minilm; exige data/index/emb_*.npy
         from .retrieval import Dense, Hybrid
         kind, tag = mode.split("_")
