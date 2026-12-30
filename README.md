@@ -47,7 +47,7 @@ Para iniciar a API e a interface sem modelo, execute
 JUSTINO_LLM=none scripts/run_local.sh
 ```
 
-Abra http://127.0.0.1:3210 após o build, escolha o modo de trechos e pergunte **artigo 49 do CDC**. Abra a fonte para conferir o texto. Para experimentar linguagem comum, tente “Pedi demissão e a empresa quer descontar o aviso prévio”. A busca combina palavras da pergunta com termos jurídicos relacionados. Pode omitir artigos ou mostrar trechos irrelevantes. Encerre com Ctrl+C.
+Abra http://127.0.0.1:3210 após o build, escolha o modo de trechos e pergunte **artigo 49 do CDC**. Abra a fonte para conferir o texto. A busca usa palavras-chave. Perguntas em linguagem comum podem deixar de localizar o artigo esperado ou trazer trechos irrelevantes. Encerre com Ctrl+C.
 
 Se a porta 8000 estiver ocupada, use `JUSTINO_API_PORT=18123 JUSTINO_LLM=none scripts/run_local.sh`. Para consultar diretamente a API na porta padrão, em outro terminal, execute
 
@@ -65,7 +65,7 @@ Para testar e medir a busca padrão sem servidor ou modelo, use
 
 A avaliação usa o gabarito do diagnóstico de 30/12/2026. Conta o alvo entre as quatro fontes exibidas em 22 relatos, a primeira fonte em 5 referências e a abstenção em 10 perguntas sem fonte. Cinco testes de integração exigem a coleção privada e são pulados com a base pública.
 
-Variáveis: `JUSTINO_DB`, `JUSTINO_LLM` (`ollama:<modelo>`, `externo:<modelo>` ou `none`; o externo é opcional, desligado por padrão e exige aceite — ver [`docs/modelo-externo.md`](docs/modelo-externo.md)), `JUSTINO_FEEDBACK_DB`, `JUSTINO_WEB_PORT`, `JUSTINO_API_PORT`. Em `web/`: `npm ci`, `npm test`, `npm run typecheck`, `npm audit`. No modo padrão tudo escuta só em `127.0.0.1` e **não há autenticação: não exponha na internet**. Para publicar para convidados (só trechos, código de acesso e limite por minuto, com `JUSTINO_PRODUCAO=1`), veja [`docs/deploy-gratis.md`](docs/deploy-gratis.md). Um exemplo de configuração está em `web/.env.example`.
+Variáveis: `JUSTINO_DB`, `JUSTINO_LLM` (`ollama:<modelo>`, `externo:<modelo>` ou `none`; o externo é opcional, desligado por padrão e exige aceite — ver [`docs/modelo-externo.md`](docs/modelo-externo.md)), `JUSTINO_FEEDBACK_DB`, `JUSTINO_WEB_PORT`, `JUSTINO_API_PORT`. Em `web/`: `npm ci`, `npm test`, `npm run typecheck`, `npm run build`, `npm audit`. No modo padrão tudo escuta só em `127.0.0.1` e **não há autenticação: não exponha na internet**. Para publicar para convidados (só trechos, código de acesso e limite por minuto, com `JUSTINO_PRODUCAO=1`), veja [`docs/deploy-gratis.md`](docs/deploy-gratis.md). Um exemplo de configuração está em `web/.env.example`.
 
 Avaliação: ver [`docs/environment.md`](docs/environment.md) e `eval/`.
 
