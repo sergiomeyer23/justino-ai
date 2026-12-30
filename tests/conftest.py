@@ -39,3 +39,18 @@ def corpus(tmp_path_factory):
     norms, units = make_norms_units()
     write_db(norms, units, db).close()
     return Corpus(db)
+
+
+@pytest.fixture(scope="module")
+def acervo_privado(request):
+    """Identifica a coleção original pela abrangência, sem testar o resultado esperado."""
+    import sqlite3
+    from contextlib import closing
+    from pathlib import Path
+
+    db = Path(request.module.DB)
+    if not db.is_file():
+        pytest.skip("acervo privado ausente (sem banco local)")
+    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as con:
+        if not con.execute("SELECT 1 FROM norms WHERE esfera IN ('municipal','estadual','tribunal') LIMIT 1").fetchone():
+            pytest.skip("teste exige o acervo privado original com legislação local e súmulas")
