@@ -158,7 +158,8 @@ def unit_warnings(u: dict, st: dict | None) -> list[str]:
     return warn
 
 
-def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, min_cov: float | None = None, top_n: int = 3, foco: str = "") -> dict:
+def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, min_cov: float | None = None, top_n: int = 3,
+           foco: str = "", similaridade: float | None = None) -> dict:
     chk = gate.check(q, hits) if gate else {"referencias": [], "motivo": None, "avisos": []}
     reason = chk["motivo"]
     cites = []
@@ -176,6 +177,17 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
         cobertos = (gate.termos_citados(q, cites[0]["unit_id"]) |
                     gate.termos_sinonimos(q, texto_top)) if gate else frozenset()
         abstain = coverage(q, texto_top, cobertos) < min_cov
+        if similaridade is not None:
+            # O cosseno E5 não é uma probabilidade. Para relatos longos,
+            # aceite proximidade alta mesmo com pouca sobreposição literal.
+            if similaridade >= 0.853 and len(set(query_tokens(q))) >= 4:
+                abstain = False
+            # Não ignore nomes próprios sem apoio nas fontes recuperadas.
+            nomes = re.findall(r"(?<=[a-zà-ÿ] )([A-ZÀ-Þ][a-zà-ÿ]{2,})\b", q)
+            evidencia = _n(" ".join(c["trecho"] + " " + c["norma"] for c in cites))
+            palavras = set(re.findall(r"\w+", evidencia))
+            if similaridade < 0.84 or any(_n(nome) not in palavras for nome in nomes):
+                abstain = True
         if abstain and foco:
             # Exige também vocabulário da pergunta original no trecho literal.
             trecho = cites[0]["trecho"]

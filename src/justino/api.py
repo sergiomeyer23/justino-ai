@@ -42,6 +42,7 @@ from .vigencia import estado_dispositivo
 from .llm import ExternoProvider, OllamaProvider
 from .retrieval import Corpus, Lexical, rrf
 from .refs import parse
+from .semantica import carregar
 from .temas import tema
 
 VERSION = __version__
@@ -116,16 +117,25 @@ class _Estado:
         self.backend = backend
 
     def buscar(self, q: str, k: int, esferas: list[str] | None):
-        original = self.directed.search(q, k=k, esferas=esferas)
         if self.backend.modo_recuperacao() != "A" or not parse(q, self.gate.aliases).vazio():
-            return original, ""
+            return self.directed.search(q, k=k, esferas=esferas), "", None
+
+        indice = self.backend.indice(self.corpus)
+        if indice is not None:
+            lexicais = self.directed.search(q, k=50, esferas=esferas)
+            densos = indice.buscar(q, esferas, 50)
+            if densos:
+                hits = rrf([densos, lexicais], k=k, c=1, weights=[2.5, 1])
+                return hits, "", densos[0].score
+            return lexicais[:k], "", None
+
+        # Compatibilidade com instalações sem o índice local.
+        original = self.directed.search(q, k=k, esferas=esferas)
         foco = tema(q)
         if not foco:
-            return original, ""
+            return original, "", None
         relacionados = self.directed.search(foco, k=k, esferas=esferas)
-        # Relatos incluem detalhes raros que dominam BM25. Preferir o tema,
-        # preservando o bônus para resultados presentes nas duas listas.
-        return rrf([relacionados, original], k=k, c=3, weights=[2, 1]), foco
+        return rrf([relacionados, original], k=k, c=3, weights=[2, 1]), foco, None
 
     def agent(self) -> Agent:
         prov = self.backend.provider()
@@ -150,6 +160,9 @@ class Backend:
         self._prov = None
         self._prov_gen = -1
         self._fb_lock = threading.Lock()
+        self._indice_lock = threading.Lock()
+        self._indice_gen = -1
+        self._indice = None
         self.iniciado = time.time()
 
     # -- configuração lida na hora (permite testes e troca de ambiente) -----------------------
@@ -222,6 +235,14 @@ class Backend:
                     raise ErroApi(500, "configuracao", "JUSTINO_LLM deve ser 'none', 'ollama:<modelo>' ou 'externo:<modelo>'.")
             self._prov, self._prov_gen = arg, self.gen
         return self._prov
+
+    def indice(self, corpus):
+        # Uma sessão ONNX compartilhada, sem compartilhar conexões SQLite.
+        with self._indice_lock:
+            if self._indice_gen != self.gen:
+                self._indice = carregar(self.db(), corpus)
+                self._indice_gen = self.gen
+            return self._indice
 
     def estado(self) -> _Estado:
         e = getattr(self.local, "e", None)
@@ -390,8 +411,9 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
         if body.modo == "trechos" or (be.acesso.producao() and not prov_externo):   # publicada sem modelo externo: só trechos
             def f():
                 e = be.estado()
-                hits, foco = e.buscar(body.pergunta, k=10, esferas=esf)
-                r = answer(e.corpus, body.pergunta, hits, gate=e.gate, min_cov=MIN_COV, top_n=4, foco=foco)
+                hits, foco, similaridade = e.buscar(body.pergunta, k=10, esferas=esf)
+                r = answer(e.corpus, body.pergunta, hits, gate=e.gate, min_cov=MIN_COV, top_n=4,
+                           foco=foco, similaridade=similaridade)
                 fontes = [_fonte_unidade(e.corpus, c["unit_id"], f"E{i}", c["avisos"]) for i, c in enumerate(r["citacoes"], 1)]
                 for x in fontes:
                     if x:
@@ -443,7 +465,7 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
 
         def f():
             e = be.estado()
-            hits, _ = e.buscar(body.q, k=body.k, esferas=esf)
+            hits, _, _ = e.buscar(body.q, k=body.k, esferas=esf)
             ex = e.directed.last
             chk = e.gate.check(body.q)
             res = []
