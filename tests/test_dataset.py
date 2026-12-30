@@ -19,7 +19,7 @@ def test_dataset_structure():
     assert all(q["revisao_juridica_humana"] == "pendente" for q in qs)
 
 
-@pytest.mark.skipif(not DB.exists(), reason="acervo local ausente (não versionado)")
+@pytest.mark.usefixtures("acervo_privado")
 def test_references_exist_in_corpus():
     r = subprocess.run([sys.executable, str(ROOT / "eval/verify_dataset.py")], capture_output=True, text=True, cwd=ROOT)
     assert "falhas: 0" in r.stdout, r.stdout[-800:]

@@ -4,7 +4,9 @@
 
 O Justino é um protótipo experimental que busca e cita trechos de leis e súmulas brasileiras disponíveis no seu acervo. Ele mostra as referências, avisa quando a vigência não foi verificada e sinaliza quando não consegue localizar o que foi citado. A versão publicada exige código de acesso e exibe trechos do acervo. O Justino ainda não passou por validação jurídica. Confira os trechos nas fontes oficiais e consulte um profissional habilitado antes de usá-los.
 
-## Estado (Fase 4, 21/12/2026)
+Para começar, siga a [instalação pública e consulta local](#instalação-pública-e-consulta-local).
+
+## Histórico da Fase 4 (acervo privado, 21/12/2026)
 
 **Não é validado juridicamente.** Não houve revisão de jurista nem conjunto de perguntas independente. Detalhes e ressalvas em [`docs/phase3-report.md`](docs/phase3-report.md) e, para a interface, [`docs/phase4-report.md`](docs/phase4-report.md).
 
@@ -27,29 +29,45 @@ O Justino é um protótipo experimental que busca e cita trechos de leis e súmu
 |---|---|
 | código (`src/justino`), testes, scripts, esquema do banco, dataset e resultados de avaliação, documentação, inventário sanitizado das fontes | os **textos** do acervo jurídico (recuperado ou complementar), bancos de dados com o acervo, vetores, conversas e instruções de personalidade do projeto original, credenciais e caminhos locais |
 
-O acervo precisa ser obtido das fontes oficiais (Planalto, STF, STJ, Assembleia Legislativa do Paraná, Câmara Municipal de Cascavel) e colocado em `data/raw/` e `data/supplementary/`. O inventário em [`docs/source-inventory.json`](docs/source-inventory.json) lista os arquivos esperados e seus SHA-256 (os arquivos recuperados podem diferir de uma nova coleta).
+## Instalação pública e consulta local
 
-## Como rodar
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements-lock.txt && .venv/bin/pip install -e . --no-deps
-.venv/bin/python -m pytest -q                       # testes (dados sintéticos; o teste do banco real é pulado sem acervo)
-.venv/bin/python -m justino.ingest --data data --db data/justino.db     # com o acervo em data/
-.venv/bin/python -m justino.embed minilm            # opcional: vetores (≈10 min em 8 CPUs)
-```
-
-### Interface web (local)
-
-Requisitos: Python do passo acima, Node 22+, banco `data/justino.db` (acervo obtido por você). Para respostas escritas por IA, o [Ollama](https://ollama.com) local com um modelo (padrão `qwen2.5:1.5b`); sem ele a interface funciona no modo "só trechos".
+Use Linux com Bash, Python 3.13 com venv e SQLite FTS5, Node 22+ com npm e acesso à internet. Na raiz de um clone limpo, execute uma vez
 
 ```bash
-scripts/run_local.sh                # API em 127.0.0.1:8000 + interface em http://127.0.0.1:3210
-JUSTINO_LLM=none scripts/run_local.sh   # sem modelo de linguagem
+scripts/instalar.sh
 ```
 
-Variáveis: `JUSTINO_DB`, `JUSTINO_LLM` (`ollama:<modelo>`, `externo:<modelo>` ou `none`; o externo é opcional, desligado por padrão e exige aceite — ver [`docs/modelo-externo.md`](docs/modelo-externo.md)), `JUSTINO_FEEDBACK_DB`, `JUSTINO_WEB_PORT`, `JUSTINO_API_PORT`. Em `web/`: `npm ci`, `npm test`, `npm run typecheck`, `npm audit`. No modo padrão tudo escuta só em `127.0.0.1` e **não há autenticação: não exponha na internet**. Para publicar para convidados (só trechos, código de acesso e limite por minuto, com `JUSTINO_PRODUCAO=1`), veja [`docs/deploy-gratis.md`](docs/deploy-gratis.md). Um exemplo de configuração está em `web/.env.example`.
+O script instala as dependências em `.venv` e `web/node_modules`, coleta as **86 normas federais** do catálogo em normas.leg.br, cria o banco SQLite e aplica o registro de vigência versionado em `config/vigencia_federal.json`. A instalação não atualiza esse registro. Uma coleta parcial pode ser retomada repetindo o comando. O instalador preserva um banco já existente e encerra com aviso.
 
-Avaliação: ver [`docs/environment.md`](docs/environment.md) e `eval/`.
+Na coleta testada foram 13.094 unidades e 22.225 trechos. A Lei do Cheque ficou sem artigos reconhecidos. A base pública inclui a Lei 14.133 e não inclui súmulas nem legislação estadual ou municipal. Os números históricos acima e o [inventário](docs/source-inventory.json) se referem à coleção privada.
+
+Para iniciar a API e a interface sem modelo, execute
+
+```bash
+JUSTINO_LLM=none scripts/run_local.sh
+```
+
+Abra http://127.0.0.1:3210 após o build, escolha o modo de trechos e pergunte **artigo 49 do CDC**. Abra a fonte para conferir o texto. A busca usa palavras-chave. Perguntas em linguagem comum podem deixar de localizar o artigo esperado ou trazer trechos irrelevantes. Encerre com Ctrl+C.
+
+Se a porta 8000 estiver ocupada, use `JUSTINO_API_PORT=18123 JUSTINO_LLM=none scripts/run_local.sh`. Para consultar diretamente a API na porta padrão, em outro terminal, execute
+
+```bash
+curl -sS http://127.0.0.1:8000/api/perguntar -H 'Content-Type: application/json' \
+  -d '{"pergunta":"artigo 49 do CDC","modo":"trechos"}'
+```
+
+Para testar e medir a busca padrão sem servidor ou modelo, use
+
+```bash
+.venv/bin/python -m pytest -q -rs
+.venv/bin/python scripts/avaliar_busca.py
+```
+
+A avaliação usa o gabarito do diagnóstico de 30/12/2026. Conta o alvo entre as quatro fontes exibidas em 22 relatos, a primeira fonte em 5 referências e a abstenção em 10 perguntas sem fonte. Cinco testes de integração exigem a coleção privada e são pulados com a base pública.
+
+Variáveis: `JUSTINO_DB`, `JUSTINO_LLM` (`ollama:<modelo>`, `externo:<modelo>` ou `none`; o externo é opcional, desligado por padrão e exige aceite — ver [`docs/modelo-externo.md`](docs/modelo-externo.md)), `JUSTINO_FEEDBACK_DB`, `JUSTINO_WEB_PORT`, `JUSTINO_API_PORT`. Em `web/`: `npm ci`, `npm test`, `npm run typecheck`, `npm run build`, `npm audit`. No modo padrão tudo escuta só em `127.0.0.1` e **não há autenticação: não exponha na internet**. Para publicar para convidados (só trechos, código de acesso e limite por minuto, com `JUSTINO_PRODUCAO=1`), veja [`docs/deploy-gratis.md`](docs/deploy-gratis.md). Um exemplo de configuração está em `web/.env.example`.
+
+Para as avaliações históricas, ver [`docs/environment.md`](docs/environment.md) e `eval/`.
 
 ## Documentação
 
@@ -63,7 +81,7 @@ Licença: [uso não comercial](LICENSE), **só para o código original** deste r
 
 Justino is an experimental prototype that searches and quotes excerpts of Brazilian laws and court precedents ("súmulas") available in its corpus. It shows the references, warns when validity has not been verified and says when it cannot locate what was cited. The published version requires an access code and shows corpus excerpts. Justino has not been legally validated. Check the excerpts against official sources and consult a qualified professional before using them.
 
-### Status (Phase 4, 2026-12-21)
+### Historical results (private corpus, Phase 4, 2026-12-21)
 
 **Not legally validated.** No lawyer review and no independent question set yet. Details (in Portuguese): [`docs/phase3-report.md`](docs/phase3-report.md).
 
@@ -84,13 +102,13 @@ Justino is an experimental prototype that searches and quotes excerpts of Brazil
 |---|---|
 | source code, tests, scripts, DB schema, evaluation dataset and results, documentation, sanitized source inventory | the legal **texts** (recovered or supplementary), databases and vectors built from them, the original project's conversations and personality instructions, credentials, local paths |
 
-Obtain the corpus from the official sources and place it under `data/raw/` and `data/supplementary/`. See [`docs/source-inventory.json`](docs/source-inventory.json) for expected files and SHA-256 hashes.
+Run `scripts/instalar.sh` from a clean checkout to install the public corpus of 86 federal laws. It excludes local laws and court precedents. Start with `JUSTINO_LLM=none scripts/run_local.sh` and open http://127.0.0.1:3210.
 
 ### Web interface (Phase 4)
 A local Next.js + TypeScript UI in `web/`, connected to the real FastAPI backend: chat, direct corpus search, traceable sources, sphere filters, validity/incomplete-document warnings, abstention handling, feedback, browser-local history and a diagnostics panel. It is **experimental and not legally validated**; it shows **no confidence score** (no validated methodology). By default it runs locally with no authentication (`scripts/run_local.sh`); do not expose it. A controlled publication for invited users (excerpts only, access code, rate limit, `JUSTINO_PRODUCAO=1`) is described in `docs/deploy-gratis.md`. See `docs/phase4-report.md` (Portuguese).
 
 ### Run
 
-Same commands as above. Answers are either **extractive** (verbatim excerpts with citations and warnings) or, optionally, generated by a **local** model (loopback only). **No corpus text is sent to external services** (embedding models are downloaded once and run locally).
+Follow the [public installation instructions](#instalação-pública-e-consulta-local) above. The default setup uses keyword search and returns excerpts with citations and warnings. It requires no model.
 
 License: [non-commercial use](LICENSE), **original code only**, from 0.7.1 onward: study and personal use are allowed; **commercial use is reserved to the copyright holder** (Sérgio Gabriel Meyer Camargo) unless he authorizes it in writing. Versions up to 0.7.0 were published under Apache-2.0 and remain under it for those who obtained them at the time. The legal corpus, the original conversations and the personality are not covered or distributed (see [`NOTICE`](NOTICE)).

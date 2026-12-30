@@ -169,12 +169,12 @@ def test_links_oficiais_so_http(corpus, db, tmp_path):
     assert c.get("/api/norma/FED-LEI-8078").json()["link_oficial"] is None   # no banco sintético não há fonte
 
 
-REAL = __import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "justino.db"
+DB = __import__("pathlib").Path(__file__).resolve().parents[1] / "data" / "justino.db"
 
 
-@pytest.mark.skipif(not REAL.exists(), reason="banco real (privado, fora do git) não está nesta máquina")
+@pytest.mark.usefixtures("acervo_privado")
 def test_banco_real_busca_direta_e_sumula_cancelada(tmp_path):
-    c = client(str(REAL), tmp_path)
+    c = client(str(DB), tmp_path)
     r = c.post("/api/busca", json={"q": "art. 5 da Constituição Federal"}).json()
     assert r["resultados"][0]["unit_id"] == "BR-CF1988:art.5" and r["resultados"][0]["direto"] is True
     s = c.post("/api/perguntar", json={"pergunta": "Súmula 528 do STJ", "modo": "trechos"}).json()
