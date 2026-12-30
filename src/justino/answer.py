@@ -158,7 +158,7 @@ def unit_warnings(u: dict, st: dict | None) -> list[str]:
     return warn
 
 
-def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, min_cov: float | None = None, top_n: int = 3) -> dict:
+def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, min_cov: float | None = None, top_n: int = 3, foco: str = "") -> dict:
     chk = gate.check(q, hits) if gate else {"referencias": [], "motivo": None, "avisos": []}
     reason = chk["motivo"]
     cites = []
@@ -176,6 +176,13 @@ def answer(corpus: Corpus, q: str, hits: list[Hit], gate: Gate | None = None, mi
         cobertos = (gate.termos_citados(q, cites[0]["unit_id"]) |
                     gate.termos_sinonimos(q, texto_top)) if gate else frozenset()
         abstain = coverage(q, texto_top, cobertos) < min_cov
+        if abstain and foco:
+            # Exige também vocabulário da pergunta original no trecho literal.
+            trecho = cites[0]["trecho"]
+            comuns = {_n(t)[:5] for t in query_tokens(q) if len(t) >= 4} & _stems(trecho)
+            tema_presente = _stems(foco) & _stems(trecho)
+            abstain = (not comuns.intersection(tema_presente) or len(tema_presente) < 3
+                       or coverage(foco, trecho) < max(min_cov, 0.5))
         if abstain:
             reason = "Os trechos recuperados cobrem pouco da pergunta; não há evidência suficiente no acervo."
     if not cites:

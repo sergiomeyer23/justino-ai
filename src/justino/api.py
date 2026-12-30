@@ -40,7 +40,9 @@ from .answer import Gate, answer, unit_warnings
 from .integrity import STJ_SEM_CANCELAMENTO, unit_legal_status
 from .vigencia import estado_dispositivo
 from .llm import ExternoProvider, OllamaProvider
-from .retrieval import Corpus, Lexical
+from .retrieval import Corpus, Lexical, rrf
+from .refs import parse
+from .temas import tema
 
 VERSION = __version__
 MIN_COV = float(os.environ.get("JUSTINO_MIN_COVERAGE", "0.35"))  # limiar escolhido no conjunto dev (ver docs/phase2-report.md)
@@ -112,6 +114,18 @@ class _Estado:
         self.directed = Directed(base, self.corpus)
         self._agent: Agent | None = None
         self.backend = backend
+
+    def buscar(self, q: str, k: int, esferas: list[str] | None):
+        original = self.directed.search(q, k=k, esferas=esferas)
+        if self.backend.modo_recuperacao() != "A" or not parse(q, self.gate.aliases).vazio():
+            return original, ""
+        foco = tema(q)
+        if not foco:
+            return original, ""
+        relacionados = self.directed.search(foco, k=k, esferas=esferas)
+        # Relatos incluem detalhes raros que dominam BM25. Preferir o tema,
+        # preservando o bônus para resultados presentes nas duas listas.
+        return rrf([relacionados, original], k=k, c=3, weights=[2, 1]), foco
 
     def agent(self) -> Agent:
         prov = self.backend.provider()
@@ -376,8 +390,8 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
         if body.modo == "trechos" or (be.acesso.producao() and not prov_externo):   # publicada sem modelo externo: só trechos
             def f():
                 e = be.estado()
-                hits = e.directed.search(body.pergunta, k=10, esferas=esf)
-                r = answer(e.corpus, body.pergunta, hits, gate=e.gate, min_cov=MIN_COV, top_n=4)
+                hits, foco = e.buscar(body.pergunta, k=10, esferas=esf)
+                r = answer(e.corpus, body.pergunta, hits, gate=e.gate, min_cov=MIN_COV, top_n=4, foco=foco)
                 fontes = [_fonte_unidade(e.corpus, c["unit_id"], f"E{i}", c["avisos"]) for i, c in enumerate(r["citacoes"], 1)]
                 for x in fontes:
                     if x:
@@ -429,7 +443,7 @@ def create_app(db: str | None = None, provider="env", feedback_db: str | None = 
 
         def f():
             e = be.estado()
-            hits = e.directed.search(body.q, k=body.k, esferas=esf)
+            hits, _ = e.buscar(body.q, k=body.k, esferas=esf)
             ex = e.directed.last
             chk = e.gate.check(body.q)
             res = []
