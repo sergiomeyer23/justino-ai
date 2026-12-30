@@ -41,13 +41,17 @@ O script instala as dependências em `.venv` e `web/node_modules`, coleta as **8
 
 Na coleta testada foram 13.094 unidades e 22.225 trechos. A Lei do Cheque ficou sem artigos reconhecidos. A base pública inclui a Lei 14.133 e não inclui súmulas nem legislação estadual ou municipal. Os números históricos acima e o [inventário](docs/source-inventory.json) se referem à coleção privada.
 
-Para iniciar a API e a interface sem modelo, execute
+O instalador baixa do Hugging Face o [multilingual-e5-small quantizado](https://huggingface.co/Xenova/multilingual-e5-small) e o tokenizador (cerca de 135 MB, SHA-256 verificado). Em CPU, reserve mais alguns minutos para indexar os artigos. Os arquivos ficam em `data/e5` ao lado do banco. A consulta roda localmente, sem chave, serviço pago ou envio de perguntas ao modelo remoto.
+
+Se o download falhar ou o índice faltar ou divergir do banco, o servidor avisa no log e usa a busca lexical anterior (BM25 e expansão temática, mais sensível à formulação da pergunta). Para preparar um banco existente ou refazer o índice, execute `.venv/bin/python -m justino.semantica data/justino.db` e reinicie a API. Se houver erro de SHA-256, mova o arquivo indicado para fora de `data/e5` antes de repetir.
+
+Para iniciar a API e a interface sem modelo gerador, execute
 
 ```bash
 JUSTINO_LLM=none scripts/run_local.sh
 ```
 
-Abra http://127.0.0.1:3210 após o build, escolha o modo de trechos e pergunte **artigo 49 do CDC**. Abra a fonte para conferir o texto. Para experimentar linguagem comum, tente “Pedi demissão e a empresa quer descontar o aviso prévio”. A busca combina palavras da pergunta com termos jurídicos relacionados. Pode omitir artigos ou mostrar trechos irrelevantes. Encerre com Ctrl+C.
+Abra http://127.0.0.1:3210 após o build, escolha o modo de trechos e pergunte **artigo 49 do CDC**. Abra a fonte para conferir o texto. Para experimentar linguagem comum, tente “Pedi demissão e a empresa quer descontar o aviso prévio”. No modo de trechos, a busca combina BM25 com similaridade semântica entre o relato e o início dos artigos. Referências explícitas mantêm a busca dirigida. Pode omitir artigos ou mostrar trechos irrelevantes. Encerre com Ctrl+C.
 
 Se a porta 8000 estiver ocupada, use `JUSTINO_API_PORT=18123 JUSTINO_LLM=none scripts/run_local.sh`. Para consultar diretamente a API na porta padrão, em outro terminal, execute
 
@@ -56,7 +60,7 @@ curl -sS http://127.0.0.1:8000/api/perguntar -H 'Content-Type: application/json'
   -d '{"pergunta":"artigo 49 do CDC","modo":"trechos"}'
 ```
 
-Para testar e medir a busca padrão sem servidor ou modelo, use
+Para testar e medir a busca padrão sem servidor ou modelo gerador, use
 
 ```bash
 .venv/bin/python -m pytest -q -rs
